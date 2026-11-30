@@ -104,6 +104,7 @@ if section == "🔬 Research Lab":
             "🎯 Direction 2: Two-Shocks Rebalancing",
             "📐 Proposal H1–H6 Tables",
             "🧪 Robustness Tests",
+            "🎯 NVIDIA Hearing Watch",
             "🧠 Federated AI Intelligence",
             "🤝 M&A / LBO Research Lab",
         ],
@@ -170,6 +171,9 @@ elif page == "📐 Proposal H1–H6 Tables":
 elif page == "🧪 Robustness Tests":
     from modules import robustness
     robustness.render()
+elif page == "🎯 NVIDIA Hearing Watch":
+    from modules import nvda_watch
+    nvda_watch.render()
 
 # ── Courses (Personal Finance Teaching) ──
 elif page == "COURSE:💰 Course Home":

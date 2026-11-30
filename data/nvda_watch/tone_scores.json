@@ -1,0 +1,69 @@
+{
+ "scores": [
+  {
+   "date": "2026-11-23",
+   "headline": "Nvidia board reinstates Jensen Huang as CEO after Trump says he personally intervened; decision cites input from senior US government officials",
+   "id": 1,
+   "hawkish": 40,
+   "risk_direction": "escalate",
+   "confidence": 0.8
+  },
+  {
+   "date": "2026-11-24",
+   "headline": "Senate Democrats, led by Chuck Schumer, vow to use every power to investigate Trump administration, Huang and Nvidia executives over reinstatement",
+   "id": 2,
+   "hawkish": 85,
+   "risk_direction": "escalate",
+   "confidence": 0.9
+  },
+  {
+   "date": "2026-11-25",
+   "headline": "Senate Banking Committee schedules public hearing on AI export controls; Huang listed as sole witness for December 3 session",
+   "id": 3,
+   "hawkish": 90,
+   "risk_direction": "escalate",
+   "confidence": 0.95
+  },
+  {
+   "date": "2026-11-27",
+   "headline": "Warren demands disclosure of which officials lobbied the board; bipartisan push grows to attach MATCH Act export-control bill to 2027 defense authorization",
+   "id": 4,
+   "hawkish": 95,
+   "risk_direction": "escalate",
+   "confidence": 0.9
+  },
+  {
+   "date": "2026-11-28",
+   "headline": "Netherlands publicly opposes MATCH Act unilateral export controls, lobbying European partners to keep the bill out of the NDAA",
+   "id": 5,
+   "hawkish": -20,
+   "risk_direction": "de-escalate",
+   "confidence": 0.7
+  },
+  {
+   "date": "2026-11-30",
+   "headline": "Nvidia opens first GTC in Washington without Huang keynote; analysts say hearing week is a stress test for the entire AI trade",
+   "id": 6,
+   "hawkish": 50,
+   "risk_direction": "escalate",
+   "confidence": 0.6
+  },
+  {
+   "date": "2026-11-30",
+   "headline": "Trump defends reinstatement again at Mar-a-Lago, calls Huang's return a second term and says market reaction proves the decision right",
+   "id": 7,
+   "hawkish": -30,
+   "risk_direction": "de-escalate",
+   "confidence": 0.5
+  },
+  {
+   "date": "2026-11-30",
+   "headline": "S&P places Nvidia on CreditWatch negative over governance; shares still about 16 times trailing earnings near all-time profitability scores",
+   "id": 8,
+   "hawkish": 60,
+   "risk_direction": "escalate",
+   "confidence": 0.8
+  }
+ ],
+ "note": "LLM regulatory-risk tone: +100 = max risk increase for NVDA, -100 = risk reduction; scored 2026-12-01"
+}
