@@ -9,9 +9,10 @@ Data layering (graceful degradation):
   quotes) -> raw event-day returns; the market-adjusted section disables
   itself rather than faking numbers.
 
-Tone layer: headlines scored offline with the lab's LLM pipeline
-(five-layer audit lineage, scored 2026-12-01); scores are bundled JSON so
-the page works without any API key on Streamlit Cloud.
+Tone layer: headlines scored offline by a single-model pass of the
+lab's LLM-tone pipeline (scored 2026-12-01; the FOMC-statement pipeline
+adds multi-model consensus layers not used here); scores are bundled JSON
+so the page works without any API key on Streamlit Cloud.
 """
 import json
 import os
@@ -141,7 +142,7 @@ def render():
     off_peak = (last / peak - 1) * 100  # peak = max close in the loaded window
     c1, c2, c3 = st.columns(3)
     c1.metric("Last close", f"${last:.2f}")
-    c2.metric("Off 3-month peak", f"{off_peak:.1f}%")
+    c2.metric("Off window peak", f"{off_peak:.1f}%")
     c3.metric("Next market event", "12/3 Senate hearing" if mode == "LIVE"
               else "see timeline")
 
@@ -166,11 +167,8 @@ def render():
                       yaxis_title="NVDA close ($)",
                       legend=dict(orientation="h", y=1.08))
     st.plotly_chart(fig, use_container_width=True)
-    ev_rows = [d for d, _ in EVENTS if d in df.index or d >= str(df.index.max().date())]
-    st.caption("Red dashes: event dates. "
-               + " · ".join(l for d, l in EVENTS
-                            if "12" in d or d in ("2026-11-12", "2026-11-20",
-                                                  "2026-11-23", "2026-11-24")))
+    st.caption("Red dashes: event dates. Events: "
+               + " · ".join(f"{d[5:]} {l}" for d, l in EVENTS))
 
     # ── event study ──
     st.markdown("---")
@@ -204,8 +202,9 @@ def render():
             sc[["date", "headline", "hawkish", "risk_direction",
                 "confidence"]],
             use_container_width=True, hide_index=True)
-        st.caption(tone["note"] + ". Pipeline lineage: the same five-layer "
-                   "LLM-tone audit used for FOMC statements; offline-scored "
+        st.caption(tone["note"] + ". Single-model pass of the lab's "
+                   "LLM-tone pipeline (the FOMC version adds multi-model "
+                   "consensus and audit layers not run here); offline-scored "
                    "so no API key is needed on Cloud.")
 
     # ── scenarios ──
