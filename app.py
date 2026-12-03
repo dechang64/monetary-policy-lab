@@ -106,6 +106,7 @@ if section == "🔬 Research Lab":
             "🧪 Robustness Tests",
             "🎯 NVIDIA Hearing Watch",
             "🕯️ Buffett Memorial",
+            "📡 Literature Radar",
             "🧠 Federated AI Intelligence",
             "🤝 M&A / LBO Research Lab",
         ],
@@ -178,6 +179,9 @@ elif page == "🎯 NVIDIA Hearing Watch":
 elif page == "🕯️ Buffett Memorial":
     from modules import buffett_memorial
     buffett_memorial.render()
+elif page == "📡 Literature Radar":
+    from modules import literature_radar_page
+    literature_radar_page.render()
 
 # ── Courses (Personal Finance Teaching) ──
 elif page == "COURSE:💰 Course Home":
