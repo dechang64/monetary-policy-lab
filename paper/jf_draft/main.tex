@@ -188,14 +188,34 @@ be comparable to theirs, and our flows specification includes their argument
 as a design constraint.
 
 The second is the real-economy and portfolio consequences of policy news.
-\cite{KROENCKE_2024} document risk-on/risk-off shifts in fund flows around
+\cite{KROENCKE_2021} document risk-on/risk-off shifts in fund flows around
 FOMC meetings and are the closest paper to ours; our contribution relative to
 theirs is the explicit MP-versus-CBI decomposition (they study the combined
 surprise), the risk-ladder interaction, and the unwind result.
 \cite{BANEGAS_2022} estimate flow responses to monetary-policy shocks by fund
 strategy using a factor-augmented VAR shock; \cite{BROOKS_2018} document
-bond-fund outflows after rate hikes with a lag. Neither separates the
+post-FOMC announcement drift in bond markets, consistent with slow
+adjustment after the announcement day. Neither separates the
 information component, which is precisely where our results live.
+
+Two concurrent strands are closest in spirit. \cite{SCHMIDT_2026} study
+bilateral cross-border flows and find that positive CBI shocks trigger a
+global risk-on rebalancing --- US investors increase foreign equity
+holdings while foreign investors shift into US equities --- which is our
+risk-ladder result seen from the international margin; our contribution is
+the domestic seven-class decomposition with the MP null as a designed
+counterfactual. And the JK decomposition we use as our headline has itself
+been extended: \cite{JAROCINSKI_KARADI_2025} show that under imperfect
+information the high-frequency surprise also contains a Fed-response-to-news
+(FRN) component, identified jointly with MP and CBI across announcement
+types. Our headline uses their 2020 two-component series; the
+three-component extension is a natural next step for the flow margin, and
+their finding that CBI effects survive at daily and monthly frequencies
+supports treating CBI as a first-order driver rather than a
+contamination term. Separately, \cite{MARTINEZ_SINCLAIR_2026} document that
+monetary-policy surprises are systematically larger around SEP meetings ---
+direct evidence that surprise measures absorb central-bank information, the
+same contamination our decomposition is designed to isolate.
 
 The third is the measurement of statement tone. Dictionary scores
 \citep{LOUGHRAN_MCDONALD_2011} and LLM-based scores
@@ -281,13 +301,13 @@ this (\S\ref{sec:hypotheses}).
 
 Under rational expectations, the announcement-day price response to an FOMC statement is the market's Bayesian posterior update about the policy path and the state of the economy, given everything the market knew before the statement. This has a consequence that drives the whole paper: the \emph{market's} reaction is the sufficient statistic for the news content of the communication. Any analyst-side measure of what the statement ``said'' --- dictionary scores, LLM scores, human readings --- is an attempt to reconstruct that news from the text alone, and is informative about the text, not about the market's information set.
 
-The central bank's statement enters this inversion twice. First, through the \emph{decision} channel: the target-rate innovation relative to the market's prior. Second, through the \emph{information} channel: the statement reveals the committee's private assessment of the economy, which is valuable to investors independent of the current decision (Coibion, Gorodnichenko, and Ulig 2022; Jarociński and Karadi 2020). We call the market's extraction of this second component the \textbf{central-bank-information (CBI) shock}. CBI is, by construction, the market's inference about the central bank's information set --- not a property of the text. This distinction disciplines every measurement choice that follows: a shock variable that correlates with the \emph{text} is not the market's inversion outcome, and the empirical content of Section 7 rests precisely on keeping text-measures and inversion-measures separate.
+The central bank's statement enters this inversion twice. First, through the \emph{decision} channel: the target-rate innovation relative to the market's prior. Second, through the \emph{information} channel: the statement reveals the committee's private assessment of the economy, which is valuable to investors independent of the current decision \citep{ROMER_ROMER_2000, JAROCINSKI_KARADI_2020}. We call the market's extraction of this second component the \textbf{central-bank-information (CBI) shock}. CBI is, by construction, the market's inference about the central bank's information set --- not a property of the text. This distinction disciplines every measurement choice that follows: a shock variable that correlates with the \emph{text} is not the market's inversion outcome, and the empirical content of Section 7 rests precisely on keeping text-measures and inversion-measures separate.
 
 \subsection{Pillar 2: From measurement window to shock decomposition}\label{pillar-2-from-measurement-window-to-shock-decomposition}
 
-Kuttner (2001) established the measurement principle: identify policy news from asset-price movements in a narrow window around the announcement, because those prices aggregate the market's information faster than any textual analysis. Bauer and Swanson (2023) sharpened it into an oracle argument --- under RE, the \emph{true} policy surprise equals the market's price response up to a risk-premium correction, so any independently measured ``surprise'' that disagrees with prices is mismeasured, not the market.
+Kuttner (2001) established the measurement principle: identify policy news from asset-price movements in a narrow window around the announcement, because those prices aggregate the market's information faster than any textual analysis. \cite{BAUER_SWANSON_2023} sharpened it into an oracle argument --- under RE, the \emph{true} policy surprise equals the market's price response up to a risk-premium correction, so any independently measured ``surprise'' that disagrees with prices is mismeasured, not the market.
 
-Jarociński and Karadi (2020) then showed that the price response itself carries a sign structure that separates two economically distinct events: a conventional monetary shock (MP) and an information shock (CBI) in the Coibion--Gorodnichenko--Ulig sense --- the central bank revealing information about the economy rather than about its reaction function. MP and CBI move rates in the same direction but equity prices in opposite directions.
+Jarociński and Karadi (2020) then showed that the price response itself carries a sign structure that separates two economically distinct events: a conventional monetary shock (MP) and an information shock (CBI) in the Romer--Romer sense --- the central bank revealing information about the economy rather than about its reaction function. MP and CBI move rates in the same direction but equity prices in opposite directions.
 
 Our \emph{sign-rule} baseline implements the JK idea with a deliberately
 transparent inversion rule. Let $\Delta S$ be the same-day CRSP value-weighted
@@ -305,7 +325,7 @@ the transparent rule as the baseline for provenance, the official series for
 inference.
 \subsection{Pillar 3: Arbitrage pricing and the risk-compensation channel}\label{pillar-3-arbitrage-pricing-and-the-risk-compensation-channel}
 
-If communication shocks are risks, they must be compensated. The arbitrage-pricing view (Ross 1976) predicts that the cross-section of \emph{portfolio} risk premia loads on the shock factors: a factor priced for investors must appear in expected returns, and --- in the mutual-fund margin we observe --- in reallocation flows as investors traverse the risk ladder (Metcalfe, Bhojraj, and Mozes 2020). Pillar 3 delivers the paper's portfolio predictions: a factor whose realization is observable at the announcement must show up in (i) risk-premium pricing and (ii) fund flows that re-tilt portfolios along the risk ladder.
+If communication shocks are risks, they must be compensated. The arbitrage-pricing view \citep{ROSS_1976} predicts that the cross-section of \emph{portfolio} risk premia loads on the shock factors: a factor priced for investors must appear in expected returns, and --- in the mutual-fund margin we observe --- in reallocation flows as investors traverse the risk ladder. Pillar 3 delivers the paper's portfolio predictions: a factor whose realization is observable at the announcement must show up in (i) risk-premium pricing and (ii) fund flows that re-tilt portfolios along the risk ladder.
 
 \subsection{Testable implications}\label{testable-implications}
 
@@ -327,7 +347,12 @@ We compress the pillars into the smallest structure that generates T1--T5. Let t
 
 \textbf{Proposition 2 (regime-dependent text relevance).} Tone \(\hat t\) has incremental price content, \(\partial p / \partial \hat t \neq 0\) holding \((m, c)\) fixed, if and only if \(\tau_t\) is informative about \(\theta\) --- i.e., when the paradigm makes words carry state information (forward guidance; explicit reactions functions). In action-centric paradigms \(\tau_t \to \infty\) and the text is dead. This is T2 and its FG-regime prediction.
 
-\textbf{Proposition 3 (flows as residual demand).} Let investors of type \(k\) (risk rank \(r_k\)) hold claims on factor portfolios; a hawkish information update raises the required compensation on high-\(r_k\) factors, so optimal reallocation satisfies \(f_k \propto -r_k \, c\) for information news and \(f_k \perp r_k\) for pure action news --- T4's ladder and risk-neutrality of MP flows --- with flow response at the monthly horizon an order of magnitude smaller than the price response because \(c\) is already in the price (T3). \emph{Proof idea:} first-order condition of mean-variance demand with heterogeneous factor loadings; derivation in Appendix C. \#\# 3.0 Institutional background: the statement as an instrument
+\textbf{Proposition 3 (flows as residual demand).} Let investors of type \(k\) (risk rank \(r_k\)) hold claims on factor portfolios; a hawkish information update raises the required compensation on high-\(r_k\) factors, so optimal reallocation satisfies \(f_k \propto -r_k \, c\) for information news and \(f_k \perp r_k\) for pure action news --- T4's ladder and risk-neutrality of MP flows --- with flow response at the monthly horizon an order of magnitude smaller than the price response because \(c\) is already in the price (T3). \emph{Proof idea:} first-order condition of mean-variance demand with heterogeneous factor loadings; derivation in Appendix C. Under the sign convention of \S\ref{sec:twokinds}
+(positive CBI = favourable news), the same condition reads \(f_k \propto
++r_k\, c\) with \(c\) the favourable-information component; we state it in
+hawkish form for compactness.
+
+\subsection{Institutional background: the statement as an instrument}\label{sec:instbg}
 
 The press release's role changed four times in ways that matter for what a text measure can capture. In \textbf{February 1994} the FOMC began announcing its decision immediately --- before that, markets inferred the move from the open-market desk's operations. In \textbf{2000--2002} the post-meeting statement acquired the balance-of-risks paragraph, giving the committee a forward-looking sentence whose words, not actions, were the news. In \textbf{2005} the statement was restructured around the committee's assessment of the economy, deliberately shortening the action description --- the modern text-first form. In \textbf{August 2011} the committee adopted calendar-based forward guidance (``at least through mid-2013''), making \emph{words about the path} the operative instrument at the zero lower bound; the August 2020 framework review (flexible average inflation targeting) formalized state-contingent guidance again.
 
@@ -352,12 +377,19 @@ Statements are scraped from the Federal Reserve's press-release pages (2006--202
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Dictionary tone.} LM hawkish-minus-dovish word counts per 100 words (\texttt{tone100\ =\ sentiment\ ×\ 100}). Naming discipline: this variable is never called ``sentiment'' (the codebook reserves that word out of the paper entirely to avoid collision with the investor-sentiment literature).
+  \textbf{Dictionary tone.} LM hawkish-minus-dovish word counts per 100 words (\texttt{tone100\ =\ sentiment\ ×\ 100}). Naming discipline: the regression variable is \emph{tone}; ``sentiment'' appears in the text only where quoting the codebook variable name or earlier drafts, and never for the directional hawkishness score.
 \item
   \textbf{LLM score.} A rebuilt measure that reads the full statement text and returns a −100\ldots+100 stance score with a one-line justification (161/161 statements scored; Section 7 reports its construction and the five-layer audit).
 \end{itemize}
 
-{[}SYSTEM\_NOTE: Content compressed. Read the full version if needed.{]}on share changes; the flow window must start at the meeting month or later (\texttt{gap\ ≤\ 3} calendar months); point-in-time Morningstar classification at the aggregation date; and flows bounded at 50\% of TNA to contain outliers. The panel aggregates to 1,099 fund-month observations across seven asset classes (government bonds, corporate bonds, real assets, large-cap equity, developed-market equity, emerging-market equity, small-cap equity) over 157 meeting months.
+Fund-level screens complete the flow construction: funds must report
+monthly share changes; the flow window must start at the meeting month or
+later (\texttt{gap\ ≤\ 3} calendar months); point-in-time Morningstar
+classification at the aggregation date; and flows bounded at 50\% of TNA to
+contain outliers. The panel aggregates to 1,099 fund-month observations
+across seven asset classes (government bonds, corporate bonds, real assets,
+large-cap equity, developed-market equity, emerging-market equity,
+small-cap equity) over 157 meeting months.
 
 \paragraph{One name, one definition}\label{one-name-one-definition}
 
@@ -589,6 +621,17 @@ variance exactly where the policy regime changes. This measurement failure
 explains why dictionary-based tone effects look episodic in the literature,
 and is the practical argument for LLM-based scoring in this literature.
 
+Three concurrent working papers bear on the same margin. LLM-based
+identification of policy shocks from FOMC staff documents (Aruoba and
+coauthors, SSRN abstract 7560498) and an LLM reading of Federal Reserve
+communications by a Federal Reserve Board team (Crane, Haberkorn, Hu, Lee,
+and Sokolinskiy, SSRN abstract 7513339) both locate recoverable policy
+information in official text; a new high-frequency risk-appetite measure
+around FOMC meetings (Bauer, Schmeling, and Schrimpf, 2026, FRBSF WP
+2026-20) connects announcement-window surprises to risk-taking. None of
+the three studies the mutual-fund flow margin that is our dependent
+variable, so the contributions are complementary.
+
 \paragraph{The rebuilt LLM measure}\label{the-rebuilt-llm-measure}
 
 An earlier draft used an LLM score proxied from meeting metadata; it is retired. The rebuilt measure reads the full statement text and returns a −100\ldots+100 stance score with a one-line justification (161/161 statements). Properties:
@@ -605,7 +648,7 @@ An earlier draft used an LLM score proxied from meeting metadata; it is retired.
 
 \paragraph{Divergence is resolution loss, not bias}\label{divergence-is-resolution-loss-not-bias}
 
-Eleven statements show \textbar z(LLM) − z(tone)\textbar{} \textgreater{} 2. On those statements the dictionary output is nearly constant (std = 1.10, mean +2.77) while the LLM separates directions sharply (std ≈ 71): Operation{[}SYSTEM\_NOTE: Content compressed. Read the full version if needed.{]}lve the direction from the words at all.
+Eleven statements show \textbar z(LLM) − z(tone)\textbar{} \textgreater{} 2. On those statements the dictionary output is nearly constant (std = 1.10, mean +2.77) while the LLM separates directions sharply (std ≈ 71): Operation Twist (2011-09-21) is the clearest example --- the dictionary cannot resolve the direction from the words at all, while every model family reads the maturity-extension operation as easing.
 
 \paragraph{The five-layer audit}\label{the-five-layer-audit}
 
@@ -627,12 +670,12 @@ LLM measures invite a legitimate objection --- hallucination. We therefore porte
 
 The audit caught exactly one real error: on the Operation Twist statement (2011-09-21) the main router returned +85 (hawkish) once; three reruns returned −70 each time, and all four vendor families independently returned strongly dovish scores (−60 to −90). ``Extend the average maturity of its holdings'' is an easing operation; the correction stands, the score file carries the audit note, and the Section 4 correlations moved r = 0.335 → 0.351.
 
-\begin{figure}
-\centering
-\caption{Score compression}
-\end{figure}
-
-Figure 4: dictionary tone (horizontal) against the LLM score (vertical). The dictionary compresses the 161 statements into a narrow band while the LLM score spans the full range; the eleven flagged paradigm-shift statements (diamonds) sit where the dictionary is flattest --- four consecutive 2020 QE statements at tone ≈ 3.1--3.5 are scored −75 to −85 by the committee of models.
+The scatter of dictionary tone against the LLM score makes the same point
+visually: the dictionary compresses the 161 statements into a narrow band
+while the LLM score spans the full range; the eleven flagged paradigm-shift
+statements sit where the dictionary is flattest --- four consecutive 2020
+QE statements at tone ≈ 3.1--3.5 are scored −75 to −85 by the committee of
+models.
 
 \paragraph{Positioning.} Our LLM measure is a concurrent entry into the growing literature on LLM-based central-bank text scoring; its distinguishing feature is the five-layer audit trail and the demonstrated resolution advantage over dictionaries, not novelty for its own sake.
 
@@ -821,7 +864,7 @@ unit CBI means a one-SD CBI shock (about $8$ basis points of rate news in
 the information direction) moves roughly $51$ basis points of class-TNA
 per month along the ladder. Aggregated over the seven classes, the
 reallocation is a genuine portfolio shift, not a statistical artifact of
-one large fund family: the class-month panel has $2{,}200$ observations and
+one large fund family: the class-month panel has $2{,}198$ observations and
 the investor split shows the same sign in both halves of the market.
 
 \paragraph{Why flows matter for pricing.} If flows re-tilt portfolios
@@ -880,6 +923,9 @@ Asher, S.~G.Z., Malzahn, J., Persano, J.~M., Paschal, E.~J., Myers, A.~C.W., and
 \bibitem[Grundl(2026)]{GRUNDL_2026}
 Grundl, S. (2026). A comparison of agentic AI systems and human economists. SSRN Working Paper No.~6551598.
 
+\bibitem[Brooks et al.(2018)]{BROOKS_2018}
+Brooks, J., Katz, M., and Lustig, H. (2018). Post-FOMC announcement drift in U.S. bond markets. NBER Working Paper No.~25127.
+
 \bibitem[Banegas et al.(2022)]{BANEGAS_2022}
 Banegas, A., Montes-Rojas, V., and Siga, L. (2022). The effects of US monetary policy shocks on mutual fund performance and flows. \emph{Journal of Financial Intermediation}, 51.
 
@@ -893,10 +939,27 @@ Bernanke, B. S., and Kuttner, K. N. (2005). What explains the stock market's rea
 Curti, F., and Kazinnik, S. (2023). Let's face it: Quantifying the impact of nonverbal communication in FOMC press conferences. \emph{Journal of Monetary Economics}, 139, 110--126.
 
 \bibitem[G\"{u}rkaynak et al.(2005)]{GURKAYNAK_2005}
+\bibitem[Jaroci\'{n}ski and Karadi(2025)]{JAROCINSKI_KARADI_2025}
+Jaroci\'{n}ski, M., and Karadi, P. (2025). Monetary policy surprises with imperfect information. CEPR Discussion Paper No.~19923 (revised August 2026).
 G\"{u}rkaynak, R. S., Sack, B., and Swanson, E. T. (2005). Do actions speak louder than words? The response of asset prices to monetary policy actions and statements. \emph{International Journal of Central Banking}, 1(1), 55--93.
 
 \bibitem[Jaroci\'{n}ski and Karadi(2020)]{JAROCINSKI_KARADI_2020}
 Jaroci\'{n}ski, M., and Karadi, P. (2020). Deconstructing monetary policy surprises --- the role of information shocks. \emph{American Economic Journal: Macroeconomics}, 12(2), 1--43.
+
+\bibitem[Kroencke et al.(2021)]{KROENCKE_2021}
+Kroencke, T.~A., Schmeling, M., and Schrimpf, A. (2021). The FOMC risk shift. \emph{Journal of Monetary Economics}, 120, 1--18.
+
+\bibitem[Martinez and Sinclair(2026)]{MARTINEZ_SINCLAIR_2026}
+Martinez, A.~B., and Sinclair, T.~M. (2026). When the Fed reveals its hand: The SEP and monetary policy surprises. George Washington University CER Working Paper No.~2025-013 (revised February 2026).
+
+\bibitem[Romer and Romer(2000)]{ROMER_ROMER_2000}
+Romer, C.~D., and Romer, D.~H. (2000). Federal Reserve information and the behavior of interest rates. \emph{American Economic Review}, 90(3), 429--457.
+
+\bibitem[Ross(1976)]{ROSS_1976}
+Ross, S.~A. (1976). The arbitrage theory of capital asset pricing. \emph{Journal of Economic Theory}, 13(3), 341--360.
+
+\bibitem[Schmidt et al.(2026)]{SCHMIDT_2026}
+Schmidt, J., Silvestrini, M., and Szczerbowicz, U. (2026). Federal Reserve shocks: which securities really flow? Banque de France Working Paper No.~1040.
 
 \bibitem[Kuttner(2001)]{KUTTNER_2001}
 Kuttner, K. N. (2001). Monetary policy surprises and interest rates: Evidence from the fed funds futures market. \emph{Journal of Monetary Economics}, 47(3), 523--544.
