@@ -181,7 +181,12 @@ monetary-policy shocks. \cite{KUTTNER_2001} established the fed-futures
 surprise methodology; \cite{GURKAYNAK_2005} decomposed announcements into
 policy-path and timing components; \cite{JAROCINSKI_KARADI_2020} added the
 sign-restriction separation of MP and CBI components, which we adopt in its
-officially maintained form. \cite{BAUER_SWANSON_2023} showed that the
+officially maintained form. The high-frequency toolkit this line of work
+rests on spans the fed-futures and money-market instruments
+\citep{GERTLER_KARADI_2015} and extends to forward guidance and asset
+purchases \citep{SWANSON_2021}; \cite{NAKAMURA_STEINSSON_2018} supply the
+sharpest direct evidence that the information content of announcements ---
+not only the action --- drives their price effects. \cite{BAUER_SWANSON_2023} showed that the
 ``Fed information effect'' survives --- and strengthens under --- controls for
 the strong pre-FOMC evidence; our statement-based measures are constructed to
 be comparable to theirs, and our flows specification includes their argument
@@ -196,7 +201,21 @@ surprise), the risk-ladder interaction, and the unwind result.
 strategy using a factor-augmented VAR shock; \cite{BROOKS_2018} document
 post-FOMC announcement drift in bond markets, consistent with slow
 adjustment after the announcement day. Neither separates the
-information component, which is precisely where our results live.
+information component, which is precisely where our results live. More
+broadly, our outcome variable connects to the fund-flow literature:
+flows transmit shocks into prices through fire-sale and fire-purchase
+externalities \citep{COVAL_STAFFORD_2007}, respond to expected returns
+with the ``dumb money'' gradient \citep{FRAZZINI_LAMONT_2008}, compete
+under herding pressure \citep{LOU_POLK_2022}, and aggregate into
+momentum and reversal through a feedback channel
+\citep{VAYANOS_WOOLLEY_2013}; \cite{KOIJEN_YOGO_2019} provide the
+demand-system framework within which class-level flow responses are
+portfolio choices. On the international margin, US monetary policy
+reshapes the global financial system's balance sheet
+\citep{MIRANDA_AGRIPPINO_REY_2020}, and
+\cite{ACOSTA_2026} provide the event-study database that quantifies
+how much announcement-day price movement statement communication
+--- as distinct from the decision --- explains.
 
 Two concurrent strands are closest in spirit. \cite{SCHMIDT_2026} study
 bilateral cross-border flows and find that positive CBI shocks trigger a
@@ -217,9 +236,13 @@ monetary-policy surprises are systematically larger around SEP meetings ---
 direct evidence that surprise measures absorb central-bank information, the
 same contamination our decomposition is designed to isolate.
 
-The third is the measurement of statement tone. Dictionary scores
-\citep{LOUGHRAN_MCDONALD_2011} and LLM-based scores
-\citep{CURTI_KAZINNIK_2023} both correlate with market reactions,
+The third is the measurement of statement tone. Text-as-signal
+measurement begins with media tone moving aggregate prices
+\citep{TETLOCK_2007}; dictionary scores \citep{LOUGHRAN_MCDONALD_2011}
+and LLM-based scores \citep{CURTI_KAZINNIK_2023, LOPEZ_LIRA_TANG_2023}
+both correlate with market reactions, and large financial LLM benchmark
+datasets now cover FOMC statements and minutes directly
+\citep{SHAH_2023}.
 but they differ sharply in resolution across regimes. Our score-compression
 result (\S\ref{sec:measurement}) --- the dictionary loses most of its
 cross-meeting variance in the transition from forward guidance to
@@ -299,7 +322,7 @@ this (\S\ref{sec:hypotheses}).
 
 \subsection{Pillar 1: Rational expectations and the market's inversion rule}\label{pillar-1-rational-expectations-and-the-markets-inversion-rule}
 
-Under rational expectations, the announcement-day price response to an FOMC statement is the market's Bayesian posterior update about the policy path and the state of the economy, given everything the market knew before the statement. This has a consequence that drives the whole paper: the \emph{market's} reaction is the sufficient statistic for the news content of the communication. Any analyst-side measure of what the statement ``said'' --- dictionary scores, LLM scores, human readings --- is an attempt to reconstruct that news from the text alone, and is informative about the text, not about the market's information set.
+Under rational expectations, the announcement-day price response to an FOMC statement is the market's Bayesian posterior update about the policy path and the state of the economy, given everything the market knew before the statement --- with the proviso, familiar since \cite{MORRIS_SHIN_2002}, that more precise public information can move prices through coordination as well as through fundamentals. This has a consequence that drives the whole paper: the \emph{market's} reaction is the sufficient statistic for the news content of the communication. Any analyst-side measure of what the statement ``said'' --- dictionary scores, LLM scores, human readings --- is an attempt to reconstruct that news from the text alone, and is informative about the text, not about the market's information set.
 
 The central bank's statement enters this inversion twice. First, through the \emph{decision} channel: the target-rate innovation relative to the market's prior. Second, through the \emph{information} channel: the statement reveals the committee's private assessment of the economy, which is valuable to investors independent of the current decision \citep{ROMER_ROMER_2000, JAROCINSKI_KARADI_2020}. We call the market's extraction of this second component the \textbf{central-bank-information (CBI) shock}. CBI is, by construction, the market's inference about the central bank's information set --- not a property of the text. This distinction disciplines every measurement choice that follows: a shock variable that correlates with the \emph{text} is not the market's inversion outcome, and the empirical content of Section 7 rests precisely on keeping text-measures and inversion-measures separate.
 
@@ -552,7 +575,10 @@ subsample, the LLM hawkishness score alone is insignificant
 The reading: prices respond to the \emph{richness} of the committee's
 assessment across many dimensions, not to the single directional
 hawkish/dovish axis --- consistent with the Bayesian-inversion view in which
-the market updates on the whole state vector the statement reveals.
+the market updates on the whole state vector the statement reveals --- and
+with the stocks-bonds common-shock evidence that announcement-window
+communication contains price-relevant content beyond the rate path
+\citep{CIESLAK_PANG_2021}.
 
 \subsection{The horse race with official shocks}\label{sec:horserace}
 
@@ -817,7 +843,9 @@ alongside the official decomposition throughout. The
 multiple-testing table shows all 42 tests including the failures.
 
 \paragraph{Macro-revision benchmark (SPF).} If the shock components carry
-information, they should predict revisions of professional forecasts. Using
+information, they should predict revisions of professional forecasts ---
+the expectations margin of the information rigidity literature
+\citep{COIBION_GORODNICHENKO_2015}. Using
 Philadelphia Fed SPF median forecasts (75 survey quarters, 2006Q2--2025Q1),
 revision = quarter-$t$ median minus quarter-$(t-1)$ forecast for the same
 target quarter. Under the sign-rule baseline, neither the MP nor the CBI
@@ -847,7 +875,10 @@ response ($+1.92$, $p=.006$) --- the reallocation concentrates in calm
 states, consistent with risk-appetite channels shutting down during
 distress. We read the state dependence as suggestive rather than settled:
 the median split is underpowered, the continuous split is sensitive to the
-standardization, and neither overturns the headline.
+standardization, and neither overturns the headline. Concurrent work
+constructs a high-frequency risk-appetite shift around FOMC meetings
+directly \citep{BAUER_SCHMELING_SCHRIMPF_2026}; relating our class flows
+to that measure is a natural extension.
 
 \paragraph{Sign-rule fragility and the fix.} The sign-rule classification
 itself contained a bug: meetings without same-day returns were assigned to
@@ -926,17 +957,35 @@ Grundl, S. (2026). A comparison of agentic AI systems and human economists. SSRN
 \bibitem[Brooks et al.(2018)]{BROOKS_2018}
 Brooks, J., Katz, M., and Lustig, H. (2018). Post-FOMC announcement drift in U.S. bond markets. NBER Working Paper No.~25127.
 
+\bibitem[Acosta et al.(2026)]{ACOSTA_2026}
+Acosta, M., Ajello, A., Bauer, M., Loria, F., and Miranda-Agrippino, S. (2026). Financial market effects of FOMC communication: Evidence from a new event-study database. Federal Reserve Bank of San Francisco Working Paper No.~2025-30 (revised August 2026).
+
 \bibitem[Banegas et al.(2022)]{BANEGAS_2022}
 Banegas, A., Montes-Rojas, V., and Siga, L. (2022). The effects of US monetary policy shocks on mutual fund performance and flows. \emph{Journal of Financial Intermediation}, 51.
 
 \bibitem[Bauer and Swanson(2023)]{BAUER_SWANSON_2023}
 Bauer, M. D., and Swanson, E. T. (2023). An alternative explanation for the ``Fed information effect''. \emph{American Economic Review}, 113(3), 664--700.
 
+\bibitem[Bauer et al.(2026)]{BAUER_SCHMELING_SCHRIMPF_2026}
+Bauer, M., Schmeling, M., and Schrimpf, A. (2026). Risk appetite and monetary transmission. Federal Reserve Bank of San Francisco Working Paper No.~2026-20.
+
 \bibitem[Bernanke and Kuttner(2005)]{BERNANKE_KUTTNER_2005}
 Bernanke, B. S., and Kuttner, K. N. (2005). What explains the stock market's reaction to Federal Reserve policy? \emph{Journal of Finance}, 60(3), 1221--1257.
 
+\bibitem[Coibion and Gorodnichenko(2015)]{COIBION_GORODNICHENKO_2015}
+Coibion, O., and Gorodnichenko, Y. (2015). Information rigidity and the expectations process: A study of macroeconomic forecasts. \emph{American Economic Review}, 105(9), 2665--2695.
+
+\bibitem[Coval and Stafford(2007)]{COVAL_STAFFORD_2007}
+Coval, J., and Stafford, E. (2007). Asset fire sales (and purchases) in equity markets. \emph{Journal of Financial Economics}, 86(2), 473--500.
+
+\bibitem[Cieslak and Pang(2021)]{CIESLAK_PANG_2021}
+Cieslak, A., and Pang, H. (2021). Common shocks in stocks and bonds. \emph{Journal of Financial Economics}, 142(3), 1025--1047.
+
 \bibitem[Curti and Kazinnik(2023)]{CURTI_KAZINNIK_2023}
 Curti, F., and Kazinnik, S. (2023). Let's face it: Quantifying the impact of nonverbal communication in FOMC press conferences. \emph{Journal of Monetary Economics}, 139, 110--126.
+
+\bibitem[Frazzini and Lamont(2008)]{FRAZZINI_LAMONT_2008}
+Frazzini, A., and Lamont, O.~A. (2008). Dumb money: Mutual fund flows and the cross-section of stock returns. \emph{Journal of Financial Economics}, 88(2), 299--322.
 
 \bibitem[G\"{u}rkaynak et al.(2005)]{GURKAYNAK_2005}
 \bibitem[Jaroci\'{n}ski and Karadi(2025)]{JAROCINSKI_KARADI_2025}
@@ -945,6 +994,9 @@ G\"{u}rkaynak, R. S., Sack, B., and Swanson, E. T. (2005). Do actions speak loud
 
 \bibitem[Jaroci\'{n}ski and Karadi(2020)]{JAROCINSKI_KARADI_2020}
 Jaroci\'{n}ski, M., and Karadi, P. (2020). Deconstructing monetary policy surprises --- the role of information shocks. \emph{American Economic Journal: Macroeconomics}, 12(2), 1--43.
+
+\bibitem[Koijen and Yogo(2019)]{KOIJEN_YOGO_2019}
+Koijen, R.~S.~J., and Yogo, M. (2019). A demand system approach to asset pricing. \emph{Journal of Political Economy}, 127(2), 483--530.
 
 \bibitem[Kroencke et al.(2021)]{KROENCKE_2021}
 Kroencke, T.~A., Schmeling, M., and Schrimpf, A. (2021). The FOMC risk shift. \emph{Journal of Monetary Economics}, 120, 1--18.
@@ -964,8 +1016,38 @@ Schmidt, J., Silvestrini, M., and Szczerbowicz, U. (2026). Federal Reserve shock
 \bibitem[Kuttner(2001)]{KUTTNER_2001}
 Kuttner, K. N. (2001). Monetary policy surprises and interest rates: Evidence from the fed funds futures market. \emph{Journal of Monetary Economics}, 47(3), 523--544.
 
+\bibitem[Lou and Polk(2022)]{LOU_POLK_2022}
+Lou, D., and Polk, C. (2022). Competition and pressure to herd: Evidence from mutual fund flows. \emph{Journal of Financial Economics}, 145(2), 34--68.
+
 \bibitem[Loughran and McDonald(2011)]{LOUGHRAN_MCDONALD_2011}
 Loughran, T., and McDonald, B. (2011). When is a liability not a liability? Textual analysis, dictionaries, and 10-Ks. \emph{Journal of Finance}, 66(1), 35--65.
+
+\bibitem[Miranda-Agrippino and Rey(2020)]{MIRANDA_AGRIPPINO_REY_2020}
+Miranda-Agrippino, S., and Rey, H. (2020). U.S. monetary policy and the global financial system. \emph{Review of Financial Studies}, 33(10), 4927--4977.
+
+\bibitem[Morris and Shin(2002)]{MORRIS_SHIN_2002}
+Morris, S., and Shin, H.~S. (2002). Social value of public information. \emph{American Economic Review}, 92(5), 1521--1534.
+
+\bibitem[Nakamura and Steinsson(2018)]{NAKAMURA_STEINSSON_2018}
+Nakamura, E., and Steinsson, J. (2018). High-frequency identification of monetary non-neutrality: The information effect. \emph{Quarterly Journal of Economics}, 133(3), 1283--1336.
+
+\bibitem[Shah et al.(2023)]{SHAH_2023}
+Shah, A., Vithani, R., Gullapalli, A., and Chava, S. (2023). Trillion dollar words: A new financial dataset, task \& market analysis. arXiv:2305.07972.
+
+\bibitem[Lopez-Lira and Tang(2023)]{LOPEZ_LIRA_TANG_2023}
+Lopez-Lira, A., and Tang, Y. (2023). Can ChatGPT forecast stock price movements? Large language models, stock market prediction, and the efficiency of markets. SSRN Working Paper No.~4412788.
+
+\bibitem[Tetlock(2007)]{TETLOCK_2007}
+Tetlock, P.~C. (2007). Giving content to investor sentiment: The role of media in the stock market. \emph{Journal of Finance}, 62(3), 1137--1168.
+
+\bibitem[Vayanos and Woolley(2013)]{VAYANOS_WOOLLEY_2013}
+Vayanos, D., and Woolley, P. (2013). An institutional theory of momentum and reversal. \emph{Review of Financial Studies}, 26(5), 1447--1480.
+
+\bibitem[Swanson(2021)]{SWANSON_2021}
+Swanson, E.~T. (2021). Measuring the effects of Federal Reserve forward guidance and asset purchases on financial markets. \emph{Journal of Finance}, 76(3), 1479--1545.
+
+\bibitem[Gertler and Karadi(2015)]{GERTLER_KARADI_2015}
+Gertler, M., and Karadi, P. (2015). Monetary policy surprises, linkages, and asset prices. \emph{Economic Journal}, 125(687), 529--564.
 \end{thebibliography}
 
 \end{document}
