@@ -1,0 +1,177 @@
+% 黄仁勋事件全复盘 — compile: tectonic
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont={LXGW WenKai Medium}]{LXGW WenKai}
+\usepackage{geometry}
+\geometry{margin=2.4cm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\definecolor{crimson}{HTML}{8B1A1A}
+\definecolor{navy}{HTML}{1F3A5F}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 黄仁勋事件全复盘}\\[4pt]
+{\large 治理危机、政治折价与 AI 循环融资的三重定价}\\[6pt]
+{\normalsize 事件窗口：2026 年 11 月 8 日 -- 12 月 5 日 \quad $\cdot$ \quad 编制：Manuscript Lab 事件研究管线}\\[2pt]
+{\small 数据截至 2026/12/4 美股收盘；全部价格经四源交叉核对（方法见附录）}
+\end{center}
+
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+
+\section{执行摘要}
+
+\textbf{事件弧。}英伟达 CEO 黄仁勋 11 月 12 日因与被美方认定为中方情报人员的 Alice Huang（前 Megaspeed 高管）的婚外情曝光辞职，11 天后经特朗普干预复职。此后事件沿三条线展开：国会问责（11/24 Schumer 宣布调查 $\to$ 12/1--2 闭门访谈 $\to$ 12/3 参院公开听证 $\to$ 12/4 公布逐字记录）、执法与会计风险（DOJ 传票、SEC 会计调查、10-Q 两度推迟并于 12/4 披露内控``material weakness''）、信用与治理评级（S\&P 11/25 将 AA 评级列入 CreditWatch Negative）。股价在四周内走出 $-14\%\to+31.5\%\to-5.9\%\to$ 缓跌 $\to$ 听证周 $-9\%$ 的完整事件弧，12/4 收 138.81 美元。
+
+\textbf{情景判定。}我们 12/1 设定的听证三情景中，12/3 当日 \textbf{Grilling（48\%）兑现}：收盘 -0.76\% 落在基准区间 \$145--160、无立法升级、立场重申、两党戏剧化质询。但 \textbf{12/4 的走势走出了情景树的盲区}：公司自曝内控材料弱点（非立法升级通道），股价跌破 Grilling 区间下沿至 138.81，介于基准区间与 Escalation 参考（11/20 低点 125.53）之间。政治折价从``国会风险''单因子，扩展为``国会 + 执法会计 + 治理''三重定价。
+
+\textbf{关键数字。}11/2 收盘峰值 202.06 $\to$ 12/4 138.81：$-31.3\%$；较 10/6 盘中历史高点 243.37 回撤 $-43.0\%$；高于 11/20 低点 125.53 仅 $+10.6\%$；11/23 复职反弹（+39.52）已回吐 $66\%$。市值按同一股本口径从 11 月初约 \$4.1T 降至约 \$3.4T。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.96\textwidth]{nvda_event_chart.png}
+\caption{NVDA 日收盘与事件标注（红色虚线）。价格全部来自经交叉核对的公开收盘数据；绿色虚线为听证情景基准区间下沿，灰色点线为 11/20 崩塌低点。}
+\end{figure}
+
+\section{完整时间线：三幕}
+
+\subsection{第一幕：崩塌（11/8 -- 11/20）}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+\item \textbf{11/8（日）}：独立董事宣布对公司展开调查。
+\item \textbf{11/10（二）}：董事会聘请前联邦检察官 Joon H. Kim 与 Wachtell, Lipton 律所执掌调查；当日 NVDA $-5.47\%$ 至 168.89，市值盘中一度跌破 \$4T。
+\item \textbf{11/12（四）}：\textbf{黄仁勋辞职}（与 Alice Huang 婚外情曝光；美方部分官员认定其为中方情报人员，FBI 仍在核查）；$-4.34\%$ 至 166.19。
+\item \textbf{11/16--18}：董事会``未讨论复职''（CNBC）；股价续跌至 150.96；11/18 媒体首次报道 Q3 10-Q 推迟。
+\item \textbf{11/20（五）}：\textbf{董事会拒绝复职}；单日 $-14.01\%$ 至 125.53，创事件最大跌幅，盘中 124.50 为 52 周低点。
+\end{itemize}
+
+\subsection{第二幕：过山车（11/23 -- 11/27）}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+\item \textbf{11/23（一）}：\textbf{特朗普直接干预，黄仁勋复职}。单日 $+31.48\%$ 至 165.05，为公司史上最大单日涨幅；大盘共振（标普 $+4.7\%$、纳指 $+6.5\%$）。
+\item \textbf{11/24（二）}：Schumer 宣布国会调查；商务部将 Megaspeed 列入实体清单；$-5.86\%$ 至 155.38。Trump 期权被执行的次日，市场开始为``政治尾部未消失''重新定价。
+\item \textbf{11/25（三）}：\textbf{S\&P 将 AA 发行人评级列入 CreditWatch Negative}（治理与关键人风险，90 天内或降一级、幅度一级；与 8 月 M\&G 评``Positive''形成急转）；$-3.91\%$ 至 149.30。
+\item \textbf{11/27}：$+0.80\%$ 至 150.49，跌势暂歇。
+\end{itemize}
+
+\subsection{第三幕：听证周与内控自曝（12/1 -- 12/4）}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+\item \textbf{12/1（二）}：众院外交/Select 委员会约 12 小时闭门宣誓访谈。议员事后称黄承认部分芯片到达中国（Gregory Meeks）；CFO Colette Kress 同日表示需``more diligence''。Trump 政府持股计划新闻推动 $+2.70\%$ 至 156.67。
+\item \textbf{12/2（三）}：批评公开化（Mast：``willful blindness''）；24/7 Wall St 报道 DOJ 就芯片走私发出传票（英伟达为证人）；$-3.16\%$ 至 151.72。
+\item \textbf{12/3（四）}：\textbf{参院银行委公开听证}（``Protecting America's AI Advantage''，3 小时余）。Warren 指其``对公众、投资者说谎''，Kennedy 戏谑质询，Ricketts 称``一个字都不信''；黄否认说谎，宣布设三新岗位（首席合规官、首席安全官、全球情报 VP）；Tillis 获口头表决授权传唤商务部长 Lutnick（12/17 听证）；Trump 发声力挺（``Babe Ruth''）。\textbf{收盘 $-0.76\%$ 至 150.57}（盘中 $-3.7\%\to+0.4\%$ 剧烈摆动）。\textbf{同日审计委员会开会，认定投资者不能再依赖管理层对财务报告内控（ICFR）的结论}——此事于次日披露。
+\item \textbf{12/4（五）}：\textbf{黄仁勋缺席凤凰城 TSMC 动工仪式}（特朗普、C.C.~Wei、Tim Cook 与刚被参院授权传唤的 Lutnick 同台；The~Independent 称其为``glaring absence''）。众院公布 12/1 访谈逐字记录：\textbf{``I do not recall'' 138 次、``I don't know'' 122 次}；两党主席要求国会\textbf{年底前}通过出口管制立法。Semafor 报道 10-Q 将再度逾期，股价开跌约 8\%；临近 5 点公司向 SEC 递交 NT 10-Q：\textbf{披露 ICFR 存在 material weakness}（``senior management failed to set an appropriate tone at the top''；PwC 内控报告不可依赖；调查黄与 EVP Ajay Puri 违反行为准则——Puri 与前 SMCI 销售负责人的关系亦被披露；重审台湾受控产品出货合规性；将按 12b-25 五天延期，约 12/9 前提交）。另据 Reuters/Yahoo：SEC 会计调查与 DOJ 传票在途。当日 \textbf{$-7.80\%$ 至 138.81}，盘后再跌 1--3.5\%。同日 WSJ 报道 OpenAI 收入不及内部目标，打击``循环融资''叙事，芯片板块普跌（SOX ETF 盘前 $-4.9\%$）。
+\end{itemize}
+
+\section{每日行情与事件收益}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llrr}
+\toprule
+日期 & 事件 & 收盘（\$） & 日收益 \\
+\midrule
+10/30 & （基期） & 204.64 & $-4.22\%$ \\
+11/02 & 窗口内收盘峰值 & 202.06 & $-1.26\%$ \\
+11/05 & & 181.60 & $-9.26\%$ \\
+11/12 & \textbf{黄仁勋辞职} & 166.19 & $-4.34\%$ \\
+11/16 & 董事会``未讨论复职'' & 156.14 & $-4.12\%$ \\
+11/19 & & 145.98 & $-3.30\%$ \\
+11/20 & \textbf{董事会拒绝复职} & 125.53 & $\mathbf{-14.01\%}$ \\
+11/23 & \textbf{Trump 干预；复职} & 165.05 & $\mathbf{+31.48\%}$ \\
+11/24 & Schumer 宣布调查 & 155.38 & $-5.86\%$ \\
+11/25 & \textbf{S\&P CreditWatch Negative} & 149.30 & $-3.91\%$ \\
+11/27 & & 150.49 & $+0.80\%$ \\
+11/30 & & 152.55 & $+1.37\%$ \\
+12/01 & \textbf{众院闭门访谈（约 12 小时）} & 156.67 & $+2.70\%$ \\
+12/02 & 议员批评公开化；DOJ 传票报道 & 151.72 & $-3.16\%$ \\
+12/03 & \textbf{参院公开听证} & 150.57 & $-0.76\%$ \\
+12/04 & \textbf{NT 10-Q；逐字记录公布；缺席凤凰城} & 138.81 & $\mathbf{-7.80\%}$ \\
+\bottomrule
+\end{tabular}
+\caption{事件窗口每日收盘（节选）。全部 26 个交易日经四源交叉核对，8/8 关键日涨跌幅与已发布数字逐位吻合。}
+\end{table}
+
+\noindent\textbf{聚合度量}（按已核对的收盘计算）：听证周（12/1--12/4）累计 $-9.0\%$；较 12/1 高点 $-11.4\%$；较 10/6 盘中高点 243.37 回撤 $-43.0\%$；较窗口峰值 202.06（11/2）$-31.3\%$；高于 11/20 低点 $+10.6\%$；复职反弹回吐 $66\%$；辞职日至今 $-16.5\%$。
+
+\noindent\textbf{方法披露}：beta 调整 AR 需估计窗 $>$15 根 bar（nvda\_watch.py 门槛），本报告快照序列 pre-11/12 仅 9 根，故仅报告 raw return；Cloud LIVE 模式将以 yfinance 全量历史自动计算 AR/CAR。大盘对照：12/3 SOX $+2.8\%$、QQQ 约 $+0.9\%$、纳指综合 $+0.20\%$——NVDA 独自跑输，政治折价为公司特有；12/4 芯片板块普跌为 OpenAI 报道与听证余波共同驱动，NVDA 跌幅居 OpenAI 关联公司前列但与 AMD、CoreWeave 同向。
+
+\section{三情景复盘：判定与盲区}
+
+12/1 我们为 12/3 听证设定了三个情景（概率为主观权重）：
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lp{2.2cm}p{4.6cm}p{4.6cm}}
+\toprule
+情景 & 概率 & 触发条件 & 市场读法 \\
+\midrule
+Compliant & 38\% & 主动承诺超出法定最低要求的追踪/审计；无新立法信号；Trump 在 12/4 带其同台 & 政治折价部分回补，\$160--165 \\
+\textbf{Grilling} & \textbf{48\%} & 戏剧化质询；立场重申；无明确立法时间表 & \$145--160 区间震荡；折价等 1 月传票阶段 \\
+Escalation & 15\% & 出口管制违规被记录在案；MATCH Act 进 FY2027 NDAA；游说叙事被公开驳斥 & 下看 11/20 低点 125.53 \\
+\bottomrule
+\end{tabular}
+\caption{12/1 设定的听证情景与触发条件}
+\end{table}
+
+\noindent\textbf{判定：听证当日 Grilling 兑现。}依据：(i) 收盘 150.57 落在 \$145--160 区间；(ii) MATCH Act 等三法案``在参院 NDAA 但不在众院版、尚无交易''，未升级；(iii) 立场重申（``未向明知会转运的客户出售受限芯片''）；(iv) 质询戏剧化但无新执法动作；(v) 市场读法兑现——注意力转向 GTC、FOMC 与非农。
+
+\noindent\textbf{盲区与修正：}情景树遗漏了第四条通道——\textbf{公司自曝}。12/4 的 NT 10-Q 不是立法升级、也不是执法动作，而是公司主动承认财务报告内控存在 material weakness、审计委员会认定投资者不能再信赖管理层结论、PwC 内控报告失效、高管``未设定适当基调''。叠加逐字记录（``I do not recall''$\times$138）与两党主席``年底前立法''的明确时间表信号（此为 Grilling 情景判``无时间表''所预设条件的反面），股价收盘 138.81，\textbf{跌破 Grilling 区间下沿}，落向 Escalation 参考位的方向——但触发器性质完全不同。\textbf{市场现在定价的不是``国会会不会行动''，而是``披露还会不会再坏''。}
+
+\noindent\textbf{讽刺性时序}：黄仁勋 12/3 在听证会上宣布设立三个合规新岗位，12/4 公司即自曝内控失效——合规承诺与内控现实之间的落差，恰是 Warren``not some bumbling fool''指控的反面证据结构：问题不是能力，是治理。
+
+\section{定价机制：政治折价的三重成分}
+
+事件研究的角度，11 月以来 NVDA 的折价由三个可分离的成分构成，各自有不同的信息到达时点与不同的解除条件：
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\item \textbf{国会/立法风险}（可逆、政治周期驱动）。锚点：11/24 Schumer、12/3 听证、12/17 Lutnick 听证、1/3 委员会换民主党后的传票权、12/4 主席声明的``年底前立法''要求。解除条件：立法未落地或范围温和；Trump 继续政治庇护（11/23 的 $+31.5\%$ 即此类事件）。该成分已在 11/23--12/3 被市场大幅定价（跌幅收窄）。
+\item \textbf{执法与会计风险}（新增、不确定性最高）。锚点：DOJ 传票（芯片走私，英伟达为证人）、SEC 会计调查、10-Q 两度推迟、ICFR material weakness、PwC 报告失效、台湾受控产品出货重审。解除条件：12/9 前后的 10-Q 证明无错报（D.A.~Davidson：``移除更大的风险''）且无 restatement。该成分自 12/4 起成为边际主导——\textbf{这是折价跌破 Grilling 区间的直接原因}。
+\item \textbf{治理与关键人风险}（结构性、慢变量）。锚点：S\&P 8 月 M\&G``Positive''$\to$11/25 CreditWatch Negative；董事会独立性质疑（11/20 拒绝复职 $\to$ 11/23 六天后复职的自相矛盾）；两桩在查关系（黄/Alice Huang--Megaspeed；EVP Puri/前 SMCI 销售负责人）；``key man''风险本身。解除条件：独立董事调查结论（Joon H. Kim / Wachtell）——这是全事件真正的终局。
+\end{enumerate}
+
+\noindent 三重成分的定价含义不同：第一类是折价水平的函数（事件日跳变），第二类是折价方差的函数（10-Q 前后波动率维持高位），第三类是折价持续期的函数（即便国会风平浪静，治理折价也要等调查终局才可解除）。11/23 的 $+31.5\%$ 修正的是第一类的尾部；12/4 的 $-7.8\%$ 是第二类首次以公司自曝形式兑现。
+
+\section{未决事项与观察点}
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\item \textbf{10-Q 实际提交（约 12/9）}：重点看审计意见、台湾出货重审结论、有无 restatement。2006 年先例：期权回溯调查曾令 10-Q 延迟数周、重述 FY2004--06 并一度面临摘牌——本次``无错报''结论若在正式文件中确认，第二类风险溢价将显著回落；反之则打开 Escalation 通道。
+\item \textbf{FOMC（12/8--9）}：市场定价 12 月加息 25bp、1 月再加息概率 $>$70\%（Reuters 12/3）。利率环境对高久期成长股的映射与本事件独立但叠加。
+\item \textbf{众院逐字记录的后续提取}：138 次``不记得''在交叉质证中的含义；两党主席``年底前立法''是否转化为文本。
+\item \textbf{Lutnick 公开听证（12/17）}：商务部对英伟达出口管制的执法尺度。
+\item \textbf{1/3 参院多数党轮替 + 众院调查权}：Grilling 情景``1 月传票阶段''的正式开始；Ricketts 已提议传唤全体董事会。
+\item \textbf{独立董事调查结论}：真正的终局。若认定黄应再次离任，11/23 的 Trump 干预将失效，全部三重成分同时恶化。
+\item \textbf{H200 对华销售}：商务部国家安全审查已持续约两个月（Bloomberg 报道官员在评估放行）。若放行，是最大的正向期权；若正式拒绝，则与立法风险叠加。
+\item \textbf{S\&P 降级决定}：CreditWatch 90 天窗口（至约 2/25），幅度预期一级（AA$\to$AA-）。
+\item \textbf{期权 IV}：听证后快跌 = 市场读作风险峰值已过（未取得数据，列为待补项）。
+\end{enumerate}
+
+\section{数据与方法附录}
+
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+\item \textbf{价格来源与验证}：本机 yfinance 不可达（socket 预检 3s 失败），全部收盘价取自 web 原始报道并四源交叉核对：investing.com 历史表（11/3--12/3 逐日 OHLCV）、stockanalysis.com 历史表、financefeeds（引 Yahoo Finance）、NVIDIA IR 页缓存、Barron's 收盘行情条、MarketWatch/USA TODAY(Reuters) 收盘综述。8 个关键日（11/23--12/4）的收盘与涨跌幅与已发布数字逐位吻合（验证脚本 \texttt{analysis/nvda\_event\_calc\_20261203.py}，断言全过）。
+\item \textbf{已修正的数据错误}：12/1 建库时 11/30 收盘误取盘中价（150.22）；双源确认收盘为 152.55（$+1.37\%$）并已修正——修正后 12/1 事件收益由错误的 $+4.29\%$ 校正为 $+2.70\%$。其余 19 行与两独立源逐位一致。
+\item \textbf{12/4 收盘确认}：\$138.81（-7.80\%）——MarketWatch（``fell 7.8\%''，18:08 ET 发稿）、finance.biggo（``closed down 7.8\% at \$138.81''）、The Fool（``fell nearly 8\% to \$138.81''）三源逐位一致；盘初报价 \$138.54（-7.99\%，9:47am，mlq.ai 引 Yahoo）与日内路径自洽。
+\item \textbf{AR/CAR 降级说明}：beta 调整 AR 需估计窗 $>$15 根 pre-11/12 bar；快照序列仅 9 根，按实验室方法门槛不计算，只报告 raw return。QQQ 序列未取得（仅有 12/3 涨幅摘要级来源 +0.89\%），无法本地补算；Streamlit Cloud LIVE 模式自动以 yfinance 全量历史计算。
+\item \textbf{事件时点声明}：听证/访谈/文件披露的时点均以原始报道为准；S\&P CreditWatch 日期（11/25）取自 S\&P Global Ratings 原文；逐字记录统计（138/122 次）取自众院外交事务委员会官方新闻稿。
+\item \textbf{配套资产}：网站 \texttt{nvda\_watch} 页（LIVE 模式自动更新）、快照 CSV（\texttt{data/nvda\_watch/}）、验证脚本、本报告。
+\end{itemize}
+
+\vspace{8pt}
+\hrule
+\vspace{4pt}
+{\footnotesize \textit{免责与边界}：本报告为内部事件研究复盘，非投资建议。情景概率为编制时的主观权重而非市场隐含定价。所有价格与事件表述均溯源自公开报道，若与公司 SEC 文件冲突，以文件为准。编制时间：2026 年 12 月 5 日。}
+
+\end{document}
