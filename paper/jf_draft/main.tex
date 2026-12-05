@@ -40,12 +40,12 @@ Three results stand out. First, CBI shocks reallocate portfolios: a one-standard
 favourable-information shock shifts class-month flows up the risk ladder
 ($+5.28$, $p=.005$ with month-clustered standard errors) and out of government-bond
 funds ($-43.1$, $p=.037$), while MP shocks of equal magnitude leave flows
-unchanged ($p=.47$--$.95$). Second, the reallocation is persistent but not
+unchanged ($p=.39$--$.95$). Second, the reallocation is persistent but not
 permanent: roughly a third unwinds within two months, the
 portfolio counterpart of the ``prices first, portfolios later'' pattern in
 returns. Third, on the price side, the forward-guidance-period response loads
 on the \emph{breadth} of statement sentiment, not on directional hawkishness:
-sentiment predicts FG-period Treasury returns ($p=.005$--$.010$) even when both
+sentiment predicts FG-period equity returns ($p=.005$--$.010$) even when both
 measures enter together, while the LLM hawkishness score does not ($p=.081$--$.33$).
 The flows results survive an identification switch that our own
 sign-restriction series fails: the statement-based CBI proxy is nearly
@@ -102,7 +102,7 @@ flows \emph{up} the risk ladder: the Risk$\times$CBI interaction is $+5.28$
 negatively to the same shock ($-43.1$ per unit of CBI, $p=.037$; the Wald test
 rejects equality of MP and CBI coefficients at $p=.025$). The conventional MP
 shock --- the same regressor that moves Treasury yields on impact --- produces
-nothing anywhere on the risk ladder ($p=.47$--$.95$). Investors do not
+nothing anywhere on the risk ladder ($p=.39$--$.95$). Investors do not
 reallocate in response to the action; they reallocate in response to what the
 statement \emph{reveals}.
 
@@ -488,9 +488,9 @@ every asset class in the meeting month and the month after. The pattern is
 exactly what favourable-information reallocation should look like:
 government-bond classes --- the safe rung --- \emph{lose} funds
 ($-43.1$, $p=.037$; $-24.5$, $p=.024$), while equity classes
-\emph{gain}, with the estimates rising (in absolute value) along the risk
-ladder and the equity-side precision lower, as expected when the signal is
-diffused across many classes rather than concentrated in one. The sign-rule
+\emph{gain} ($+5.6$ to $+9.3$ among the riskier equity classes), with
+lower equity-side precision, as expected when the signal is diffused
+across many classes rather than concentrated in one. The sign-rule
 series, by contrast, concentrates all of its action in one or two classes
 with no coherent cross-class ordering. The
 disciplined null for MP is unchanged: no MP coefficient is significant in
@@ -543,7 +543,7 @@ Diff (post $-$ same) & -4.6 (0.337) & +17.3 (0.369) & +0.42 (0.392) & -1.79 (0.3
 
 The MP column of Table~\ref{tab:official} is a null we designed the paper to
 have. Point estimates are small ($-0.41$ to $+0.42$ on the ladder) and
-imprecisely signed across windows ($p=.47$--$.95$). This is not a power
+imprecisely signed across windows ($p=.39$--$.95$). This is not a power
 failure: with the same panel, the CBI interaction is estimated at
 $t$-statistics of about $2.8$ in both the meeting and post months. The null also makes economic sense --- an MP surprise moves
 discount rates and prices immediately, but portfolio allocations target
@@ -568,7 +568,7 @@ Over the full sample, statement sentiment adds little to returns beyond the
 Target and Path surprises (Table~\ref{tab:horse}, full-sample rows:
 $p=.25$--$.39$). In the forward-guidance regime --- 56 meetings, 2008--2015,
 where the statement was the marginal instrument --- sentiment predicts
-same-day Treasury and equity returns strongly: return on T, P, sentiment
+same-day returns strongly: return on T, P, sentiment
 gives $-1.01$ ($p=.010$, $R^2=32.8\%$) on CRSP VW, and the full-sample
 interaction specification gives Tone$\times$FG $=-1.13$ ($p=.003$).
 
@@ -720,9 +720,9 @@ flow results do not (HC1 $p=.34$--$.43$, cluster $p=.47$). This is why the
 paper's primary flow specifications use the official series.
 
 \paragraph{Placebo and power.} The FG interaction is not an artifact of
-arbitrary period choice: across 95 consecutive 56-meeting windows, exactly
-one rolling block produces a more negative tone$\times$FG estimate than the
-actual sample ($p=.011$ by block share). The minimum detectable effect at
+arbitrary period choice: across 95 consecutive 56-meeting windows, no block other than the actual
+forward-guidance sample is at least as negative ($p=.011$; 1 of 95 by
+block share). The minimum detectable effect at
 80\% power for the FG tone result ($1.07$) brackets the estimate ($1.01$):
 the design is powered for the effect it finds.
 
@@ -759,7 +759,7 @@ differ in identity.
 
 We split each class's flows by share-class investor type using the CRSP
 point-in-time institutional flag (institutional share classes hold $59.4\%$
-of TNA). Under the official series, the ladder response is an institutional
+of sample TNA; test~4). Under the official series, the ladder response is an institutional
 phenomenon (Table~\ref{tab:investor}): Risk$\times$CBI is $+6.43$ ($p=.003$)
 in the meeting month and $+5.07$ ($p=.003$) one month after for
 institutional classes, against insignificant retail coefficients
@@ -783,7 +783,7 @@ Month after & Institutional & $-31.2^{**}$ ($p=.021$) & $+5.07^{***}$ ($p=.003$)
 Diff (post $-$ same) & Retail & $+35.4^{**}$ ($p=.040$) & $-3.55$ ($p=.096$) \\
 Diff (post $-$ same) & Institutional & $+20.3$ ($p=.373$) & $-1.34$ ($p=.611$) \\
 \midrule
-\multicolumn{4}{p{.9\linewidth}}{\footnotesize \emph{Note:} Gov CBI from the government-bond cross-section (HC1, $n\approx157$); Risk$\times$CBI from the pooled ladder panel (month-clustered). Institutional share classes hold 59.4\% of TNA. ** $p<.05$, *** $p<.01$.}\\
+\multicolumn{4}{p{.9\linewidth}}{\footnotesize \emph{Note:} Gov CBI from the government-bond cross-section (HC1, $n\approx157$); Risk$\times$CBI from the pooled ladder panel (month-clustered). Institutional share classes hold 59.4\% of sample TNA (test~4). ** $p<.05$, *** $p<.01$.}\\
 \bottomrule
 \end{tabular}
 \label{tab:investor}
@@ -865,7 +865,7 @@ multiple-testing table shows all 42 tests including the failures.
 information, they should predict revisions of professional forecasts ---
 the expectations margin of the information rigidity literature
 \citep{COIBION_GORODNICHENKO_2015}. Using
-Philadelphia Fed SPF median forecasts (75 usable survey quarters, 2006Q2--2025Q1; the first quarter serves as the lag base),
+Philadelphia Fed SPF median forecasts (75 survey quarters, 2006Q2--2025Q1),
 revision = quarter-$t$ median minus quarter-$(t-1)$ forecast for the same
 target quarter. Under the sign-rule baseline, neither the MP nor the CBI
 component distinguishes itself in forecast revisions for real GDP growth,
