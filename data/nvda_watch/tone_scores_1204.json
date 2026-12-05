@@ -1,0 +1,66 @@
+[
+ {
+  "id": "202612051725474591e1f727894e56",
+  "bucket": "firm",
+  "headline": "Nvidia delays quarterly filing, flags material weaknesses in internal controls tied to Huang probe; senior management failed to set an appropriate tone",
+  "hawkish": 80,
+  "risk_direction": "escalate",
+  "confidence": 0.95
+ },
+ {
+  "id": "20261205172547f43b54a94c824d3e",
+  "bucket": "firm",
+  "headline": "Nvidia tells SEC its earlier conclusions on internal controls should no longer be relied upon; PwC audit report unreliable; Speak Up hotline reports not escalated",
+  "hawkish": 90,
+  "risk_direction": "escalate",
+  "confidence": 1
+ },
+ {
+  "id": "202612051725482bff813ac4d54b39",
+  "bucket": "firm",
+  "headline": "Nvidia delays 10-Q as it reevaluates shipments of controlled products",
+  "hawkish": 75,
+  "risk_direction": "escalate",
+  "confidence": 0.9
+ },
+ {
+  "id": "202612051725491fed8ca66ca843aa",
+  "bucket": "firm",
+  "headline": "Nvidia stock extends retreat after company delays quarterly filing (after hours)",
+  "hawkish": 75,
+  "risk_direction": "escalate",
+  "confidence": 0.9
+ },
+ {
+  "id": "202612051725491403133d64524e7f",
+  "bucket": "sector",
+  "headline": "OpenAI's annualized revenue stalled near $50 billion in November, roughly 20% below its internal fourth-quarter target",
+  "hawkish": 0,
+  "risk_direction": "neutral",
+  "confidence": 0.8
+ },
+ {
+  "id": "20261205172550ee84584b19d744c6",
+  "bucket": "sector",
+  "headline": "Broadcom leads broad chip retreat as AI infrastructure spending doubts grow; AMD and Intel fall in premarket",
+  "hawkish": 80,
+  "risk_direction": "escalate",
+  "confidence": 0.9
+ },
+ {
+  "id": "20261205172551a582b937dca24a7e",
+  "bucket": "sector",
+  "headline": "Tech sector dead last among 11 S&P 500 groups; Korea's Kospi closes down 5.01%",
+  "hawkish": 70,
+  "risk_direction": "escalate",
+  "confidence": 0.9
+ },
+ {
+  "id": "20261205172552ce12a3a17187484c",
+  "bucket": "macro",
+  "headline": "Traders bet on Fed rate hikes starting next week's FOMC meeting; 10-year Treasury yield at 5.073%, multiweek highs",
+  "hawkish": 80,
+  "risk_direction": "escalate",
+  "confidence": 0.9
+ }
+]
