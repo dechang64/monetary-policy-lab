@@ -108,7 +108,7 @@ def event_study(df: pd.DataFrame, mode: str):
         if mode == "LIVE":
             est = rets.loc[rets.index < "2026-11-12"]
             if len(est) > 15 and est["QQQ"].std() > 0:
-                beta = np.cov(est["NVDA"], est["QQQ"])[0, 1] / est["QQQ"].var()
+                beta = np.cov(est["NVDA"], est["QQQ"], ddof=1)[0, 1] / est["QQQ"].var(ddof=1)
                 row["AR%"] = round((r["NVDA"] - beta * r["QQQ"]) * 100, 2)
         row["raw%"] = round(r["NVDA"] * 100, 2)
         rows.append(row)

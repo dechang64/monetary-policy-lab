@@ -1,114 +1,114 @@
 {
- "method": "Goldsmith-Pinkham & Lyu (2025) synthetic-control event study",
- "beta_vs_qqq": 1.3383038962126241,
- "sc_weights": {
-  "AMD": -0.11,
-  "AVGO": 0.2126,
-  "MU": 0.1996,
-  "MRVL": 0.005,
-  "INTC": 0.0963,
-  "TXN": 0.3198
+ "method": "Goldsmith-Pinkham & Lyu (2025) synthetic-control event study, constrained SC primary",
+ "returns": "simple (pct_change) -- audit fix v2.1; v2.0 mixed log",
+ "beta_vs_qqq": 1.3103897303718877,
+ "sc_weights_constrained": {
+  "AMD": 0.0,
+  "AVGO": 0.3585,
+  "MU": 0.1424,
+  "MRVL": 0.0,
+  "INTC": 0.0413,
+  "TXN": 0.4578
  },
- "sc_pre_r2": 0.6035354011436842,
- "cum_by_1204": {
-  "raw_pct": -25.243443735805776,
-  "ar_beta_pct": -20.237866998189457,
-  "ar_sc_pct": -24.594570256814727,
-  "ar_peer_pct": -18.88426763476816
+ "sc_weights_ols_unconstrained": {
+  "AMD": -0.116,
+  "AVGO": 0.2137,
+  "MU": 0.1966,
+  "MRVL": -0.0058,
+  "INTC": 0.1171,
+  "TXN": 0.3216
+ },
+ "sc_pre_r2_constrained": 0.5035685010477904,
+ "placebo": {
+  "n_days": 68,
+  "mean_pct": 0.03470470001563776,
+  "sd_pct": 1.7681389345537857
  },
  "events": {
   "2026-11-12": {
-   "event": "Huang resigns",
-   "raw_pct": -4.437065776637613,
-   "ar_beta_pct": -4.007969386315523,
-   "ar_sc_pct": -4.6977111951207515,
-   "ar_peer_pct": -4.067225042568077
+   "event": "Huang resigns (formal reaction)",
+   "raw_pct": -4.340067921487356,
+   "ar_beta_pct": -3.920594399061751,
+   "ar_sc_pct": -6.410602664016214,
+   "ar_sc_ols_pct": -4.5818981461053685,
+   "ar_peer_pct": -3.9784220300696727,
+   "placebo_z": -3.645249385144281,
+   "placebo_rank_pct": 0.0
   },
   "2026-11-20": {
    "event": "Board declines reinstatement",
-   "raw_pct": -15.092485219336918,
-   "ar_beta_pct": -7.2771129172046365,
-   "ar_sc_pct": -7.482460963155776,
-   "ar_peer_pct": -2.37846786566758
+   "raw_pct": -14.008768324428,
+   "ar_beta_pct": -6.575561045141876,
+   "ar_sc_pct": -3.807864332848268,
+   "ar_sc_ols_pct": -6.868549352447388,
+   "ar_peer_pct": -2.0701360872293515,
+   "placebo_z": -2.173227995702516,
+   "placebo_rank_pct": 0.014705882352941176
   },
   "2026-11-23": {
    "event": "Trump intervenes; reinstated",
-   "raw_pct": 27.370368446908504,
-   "ar_beta_pct": 18.317949161896234,
-   "ar_sc_pct": 19.283494775561884,
-   "ar_peer_pct": 14.85360560903612
+   "raw_pct": 31.482514140046213,
+   "ar_beta_pct": 22.312262727566168,
+   "ar_sc_pct": 22.256970467543997,
+   "ar_sc_ols_pct": 22.73927461722002,
+   "ar_peer_pct": 18.109791572375745,
+   "placebo_z": 12.568167202955946,
+   "placebo_rank_pct": 1.0
   },
   "2026-11-25": {
    "event": "S&P CreditWatch Negative",
-   "raw_pct": -3.991602497712988,
-   "ar_beta_pct": -3.1141472114528153,
-   "ar_sc_pct": -4.605877921600684,
-   "ar_peer_pct": -3.445787362889409
+   "raw_pct": -3.9129875144806148,
+   "ar_beta_pct": -3.0566444372747075,
+   "ar_sc_pct": -5.297687274981087,
+   "ar_sc_ols_pct": -4.604317592839376,
+   "ar_peer_pct": -3.368676085245037,
+   "placebo_z": -3.015821817385876,
+   "placebo_rank_pct": 0.0
   },
   "2026-12-01": {
    "event": "House closed-door interview",
-   "raw_pct": 2.66492712427168,
-   "ar_beta_pct": 0.2747473105213241,
-   "ar_sc_pct": -0.4477924602117586,
-   "ar_peer_pct": -2.97174021600322
+   "raw_pct": 2.7007538511963025,
+   "ar_beta_pct": 0.3394042800938808,
+   "ar_sc_pct": -2.021176821384321,
+   "ar_sc_ols_pct": -0.4727735649604319,
+   "ar_peer_pct": -3.0979170896805575,
+   "placebo_z": -1.1627375435396932,
+   "placebo_rank_pct": 0.07352941176470588
   },
   "2026-12-03": {
    "event": "Senate Banking hearing",
-   "raw_pct": -0.7608624485746233,
-   "ar_beta_pct": -1.9407677299404094,
-   "ar_sc_pct": -2.857676534682491,
-   "ar_peer_pct": -5.221152416924964
+   "raw_pct": -0.7579752175059351,
+   "ar_beta_pct": -1.9183779745668657,
+   "ar_sc_pct": -3.7195431100537983,
+   "ar_sc_ols_pct": -2.8708657576393835,
+   "ar_peer_pct": -5.319753580420661,
+   "placebo_z": -2.1232764782801823,
+   "placebo_rank_pct": 0.014705882352941176
   },
   "2026-12-04": {
    "event": "NT 10-Q + transcript + OpenAI report",
-   "raw_pct": -8.132200074793406,
-   "ar_beta_pct": -4.550585541455833,
-   "ar_sc_pct": -4.275667811826106,
-   "ar_peer_pct": -1.3423885097192585
+   "raw_pct": -7.810320781032076,
+   "ar_beta_pct": -4.349921811426474,
+   "ar_sc_pct": -2.140155129027593,
+   "ar_sc_ols_pct": -4.021508331055896,
+   "ar_peer_pct": -1.2481704814113204,
+   "placebo_z": -1.2300276785614062,
+   "placebo_rank_pct": 0.07352941176470588
   }
  },
- "data_note": "Tencent daily bars validated digit-exact vs 4-source snapshot (25 days)",
- "sc_placebo": {
-  "pre_days": 68,
-  "sd_pct": 1.5882233897247646,
-  "event_z": {
-   "2026-11-12": -2.98,
-   "2026-11-20": -4.74,
-   "2026-11-23": 12.12,
-   "2026-11-25": -2.92,
-   "2026-12-01": -0.31,
-   "2026-12-03": -1.82,
-   "2026-12-04": -2.72
-  }
+ "cum_by_1204": {
+  "raw_pct": -22.309285274528467,
+  "ar_beta_pct": -16.236479760659208,
+  "ar_sc_pct": -19.901529573724442,
+  "ar_sc_ols_pct": -20.99944428268469,
+  "ar_peer_pct": -16.6338354213024
  },
- "sc_constrained": {
-  "weights": {
-   "AMD": 0.0,
-   "AVGO": 0.338,
-   "MU": 0.1482,
-   "MRVL": 0.0,
-   "INTC": 0.0325,
-   "TXN": 0.4813
-  },
-  "pre_r2": 0.5181719033297212,
-  "cum_ar_pct": -22.572942340965298,
-  "event_ar_sc_pct": {
-   "2026-11-12": -6.369105375727929,
-   "2026-11-20": -4.357522117961701,
-   "2026-11-23": 18.532439847135915,
-   "2026-11-25": -5.3999373313247325,
-   "2026-12-01": -1.9075872523129997,
-   "2026-12-03": -3.7204265476372003,
-   "2026-12-04": -2.3833300347897586
-  },
-  "event_z": {
-   "2026-11-12": -3.6576936362627275,
-   "2026-11-20": -2.508895156583984,
-   "2026-11-23": 10.563371876801884,
-   "2026-11-25": -3.104209821130974,
-   "2026-12-01": -1.1097577169064785,
-   "2026-12-03": -2.1450551714512858,
-   "2026-12-04": -1.3814504659475175
-  }
- }
+ "caveats": [
+  "Donors carry their own China exposure: 'company-specific' AR",
+  "absorbs cross-firm differences in China beta; the OpenAI",
+  "sector shock is common to donors and NVDA (properly stripped),",
+  "but China-exposure mix differences are not.",
+  "Two-sided rank p: 2*min(rank_pct, 1-rank_pct)."
+ ],
+ "data_note": "Tencent daily bars validated digit-exact vs 4-source snapshot (25 days)"
 }
