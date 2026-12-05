@@ -1,0 +1,76 @@
+{
+ "design": "feature-matched ladder placebos (Yu 2026 homophily design)",
+ "shock_series": "official JK",
+ "n_perm": 5000,
+ "seed": 42,
+ "true_ladder": {
+  "government_bonds": 1,
+  "corporate_bonds": 2,
+  "real_assets": 3,
+  "large_cap_equity": 4,
+  "developed_market_equity": 5,
+  "emerging_market_equity": 6,
+  "small_cap_equity": 7
+ },
+ "tests": {
+  "same": {
+   "true": {
+    "beta": 5.277529496328934,
+    "p": 0.005099295988409939,
+    "n": 1099,
+    "window": "same"
+   },
+   "placebo_mean": -0.03821969514611733,
+   "placebo_sd": 3.5090591624989638,
+   "placebo_p975": 5.7524362536174865,
+   "placebo_p025": -5.775559181685294,
+   "empirical_p_two_sided": 0.1316
+  },
+  "post": {
+   "true": {
+    "beta": 3.448992522627604,
+    "p": 0.005974646888502858,
+    "n": 1106,
+    "window": "post"
+   },
+   "placebo_mean": 0.02682077027793696,
+   "placebo_sd": 1.8354709795230892,
+   "placebo_p975": 3.096724933975013,
+   "placebo_p025": -3.077480597170162,
+   "empirical_p_two_sided": 0.0024
+  },
+  "diff": {
+   "true": {
+    "beta": -1.7871808233084099,
+    "p": 0.3681194770395585,
+    "n": 1099,
+    "window": "diff"
+   },
+   "placebo_mean": 0.017873567621211596,
+   "placebo_sd": 1.7816388544049642,
+   "placebo_p975": 3.0736541091479443,
+   "placebo_p025": -3.0479636675973096,
+   "empirical_p_two_sided": 0.411
+  }
+ },
+ "feature_ladders": {
+  "flow_vol_ladder": {
+   "beta": -4.910916667021816,
+   "p": 0.03243864490349109,
+   "n": 1099,
+   "window": "same"
+  },
+  "tna_ladder": {
+   "beta": 0.5554567211828065,
+   "p": 0.6379018312288682,
+   "n": 1099,
+   "window": "same"
+  },
+  "abs_flow_ladder": {
+   "beta": -5.058476804040782,
+   "p": 0.047509925269285165,
+   "n": 1099,
+   "window": "same"
+  }
+ }
+}
