@@ -103,6 +103,7 @@ if section == "🔬 Research Lab":
             "📊 Research Results (v10.3)",
             "🎯 Direction 2: Two-Shocks Rebalancing",
             "📐 Proposal H1–H6 Tables",
+            "📐 Professor Batch 1",
             "🧪 Robustness Tests",
             "🎯 NVIDIA Hearing Watch",
             "🕯️ Buffett Memorial",
@@ -170,6 +171,9 @@ elif page == "🎯 Direction 2: Two-Shocks Rebalancing":
 elif page == "📐 Proposal H1–H6 Tables":
     from modules import hyp_tables
     hyp_tables.render()
+elif page == "📐 Professor Batch 1":
+    from modules.professor_batch1_page import render as _r_b1
+    _r_b1()
 elif page == "🧪 Robustness Tests":
     from modules import robustness
     robustness.render()
