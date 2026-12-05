@@ -228,9 +228,10 @@
   "flow_post_pctTNA_per_sd": -0.307,
   "gov_class_tna_units": 2467998.0,
   "gov_class_tna_interpretation": "CRSP mtna units (millions of dollars) summed over funds in the class; see the unit caveat in the report",
-  "unit_caveat": "mtna-based class TNA implies ~$2.47T mean, which conflicts with the earlier draft's $110B figure -- flagged for verification (possible share-class double counting); both dollar conversions are reported",
+  "unit_caveat": "RESOLVED 2026-12-05: CRSP mtna is share-class-level TNA in millions of dollars (verified against usage in research using the same monthly_tna_ret_nav table, e.g. Banco de Espana WP: 'size per share class (mtna)'). No double counting -- each crsp_fundno is a share class. The draft's earlier $110B figure was an error and has been corrected to the measured $2.47T mean class TNA.",
   "dollars_per_sd_at_2470B": -13.3,
-  "dollars_per_sd_at_110B": -0.59
+  "dollars_per_sd_at_110B": -0.59,
+  "dollars_per_sd_converted": -13.3
  },
  "R7_cumulative": {
   "same": {
