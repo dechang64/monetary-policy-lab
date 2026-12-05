@@ -41,7 +41,10 @@ favourable-information shock shifts class-month flows up the risk ladder
 ($+5.28$, $p=.005$ with month-clustered standard errors) and out of government-bond
 funds ($-43.1$, $p=.037$), while MP shocks of equal magnitude leave flows
 unchanged ($p=.39$--$.95$). Second, the reallocation is persistent but not
-permanent: roughly a third unwinds within two months, the
+permanent: the difference-window point estimate is consistent with
+roughly a third unwinding within two months (though not significantly so),
+while the safe rung keeps flowing out at $57\%$ of the initial rate ---
+no reversal where the outflow is cleanest --- the
 portfolio counterpart of the ``prices first, portfolios later'' pattern in
 returns. Third, on the price side, the forward-guidance-period response loads
 on the \emph{breadth} of statement sentiment, not on directional hawkishness:
@@ -125,7 +128,13 @@ official \jk{} series; grey: sign-rule series.}
 
 \paragraph{2. The reallocation unwinds.} In the difference window (post-month
 minus same-month flow), the Risk$\times$CBI coefficient falls to $-1.79$
-($p=.37$): about a third of the initial risk-on shift is reversed by month two (the post-month response retains $65\%$ of the impact).
+($p=.37$): the point estimate is consistent with about a third of the
+initial risk-on shift reversing, though the difference is not statistically
+significant (the post-month response retains $65\%$ of the impact). At the
+safe rung the flows do not reverse at all: the government-bond outflow
+continues in the following month at $57\%$ of the same-month rate
+($-24.5$, $p=.024$; two-month cumulative $-0.85$ pp of lagged TNA per
+one-SD shock, $t=-2.93$).
 This is the portfolio counterpart of the post-announcement drift and reversal
 pattern documented for prices, and it links the flow evidence directly to the
 ``prices first, portfolios later'' logic of \S\ref{sec:prices}.
@@ -440,7 +449,18 @@ Three of our regimes follow this institutional sequence: the forward-guidance wi
 
 \paragraph{Meetings and shocks.} 161 FOMC announcements, 2006--2026.
 Table~\ref{tab:descriptive} reports moments for the shock, price, tone,
-and flow series.
+and flow series. \paragraph{Sample reconciliation.} The published
+sign-rule coding was 91 MP / 60 CBI / 10 other. After the NaN-sign fix it
+reconciles exactly as 83 MP $+$ 60 CBI $+$ 7 zero-target $+$ 11
+missing-return meetings (the eight missing-return meetings with nonzero
+target surprises were the spurious ``MP'' codes), so the ``other 10'' are
+7 zero-target plus 3 missing-return meetings with zero target. The flow
+panel uses 157 meeting-months (complete cases on the controls; 1,099
+observations); the price regressions use the 150 meetings with a same-day
+CRSP return. On the estimation samples, the correlation between the
+official MP and CBI series is $-0.009$ (all 161), $-0.003$ (price sample),
+$-0.010$ (flow panel), and $+0.021$ (FG subsample) --- the two official
+components are effectively uncollinear.
 High-frequency surprises: fed-funds futures (target), Eurodollar/futures
 (path), from the standard construction. Official MP/CBI: as above. Statement
 text: body-only scrubbed text for all 161 statements; sentiment is
@@ -616,11 +636,27 @@ Meeting month & +5.0 (0.469) & -43.1$^{**}$ (0.037) & -0.41 (0.562) & +5.28$^{**
 Month after & +0.7 (0.884) & -24.5$^{**}$ (0.024) & -0.03 (0.953) & +3.45$^{***}$ (0.006) \\
 Diff (post $-$ same) & -4.6 (0.337) & +17.3 (0.369) & +0.42 (0.392) & -1.79 (0.368) \\
 \midrule
-\multicolumn{5}{p{.92\linewidth}}{\footnotesize \emph{Note:} Government-bond class flow (\% of lagged TNA) on the shock, $n=157$ class-months (HC1); pooled seven-class ladder panel with Risk$\times$shock interactions, $n=1099$ (month-clustered). Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. Wald MP $=$ CBI in the same month: $p=0.025$. *** $p<.01$, ** $p<.05$, * $p<.10$.} \\
+\multicolumn{5}{p{.92\linewidth}}{\footnotesize \emph{Note:} Government-bond class flow (\% of lagged TNA) on the shock, $n=157$ class-months (HC1); pooled seven-class ladder panel with Risk$\times$shock interactions, $n=1099$ (month-clustered). Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. Wald MP $=$ CBI: $p=.025$ (same), $p=.032$ (post), $p=.27$ (diff). A
+one-SD CBI shock ($1.25$ bp) moves government-bond flows by $-0.54$ pp
+of lagged TNA in the meeting month and $-0.85$ pp cumulatively over two
+months. The meeting dataset keeps scheduled meetings only; 13 unscheduled
+intermeeting moves in same-month pairs are excluded. *** $p<.01$, ** $p<.05$, * $p<.10$.} \\
 \bottomrule
 \end{tabular}
 \label{tab:official}
 \end{table}
+
+\paragraph{MP $\times$ ZLB.} The archived interaction run (sign-rule
+era) reported $p$-values without $t$-statistics and used a ZLB-era flag
+that covers the forward-guidance window ($n=57$ flagged meetings). We
+rerun it on the official series with full $t$-statistics under both flag
+definitions. Under \texttt{zlb\_2020\_2022} (15 flagged meetings), the
+government-bond MP$\times$ZLB interaction is $-73.8$ ($t=-2.13$,
+$p=.034$) while CBI$\times$ZLB is insignificant ($+69.0$, $p=.41$);
+under the FG-era flag (56 meetings) neither interaction is significant
+(MP: $t=-0.15$; CBI: $t=-0.77$). The label-dependent flip --- significant
+only when the ZLB flag isolates the 2020--22 window --- is reported as a
+specification fact rather than interpreted.
 
 \subsection{MP shocks: a disciplined null}\label{sec:mpnull}
 
@@ -651,7 +687,12 @@ consistent with the data: slow-moving capital overshoots on announcement and
 corrects; or the same-month response reflects temporary liquidity provision
 by flow-driven investors that mean-reverts. Distinguishing these is on the
 agenda; the JIMF literature on delayed bond-fund responses
-\citep{BROOKS_2018} suggests the first.
+\citep{BROOKS_2018} suggests the first. One clarification the professor's check forced: the
+``unwind'' language applies to the pooled ladder (the diff coefficient),
+not to the safe rung --- government-bond outflows persist rather than
+reverse, which is what a genuine portfolio reallocation with slow-money
+trickling in predicts (Proposition~4): institutions leave first, retail
+follows into the safe funds afterwards.
 
 \section{Results II: tone and prices}\label{sec:prices}
 
