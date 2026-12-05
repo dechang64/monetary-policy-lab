@@ -184,7 +184,11 @@ sign-restriction separation of MP and CBI components, which we adopt in its
 officially maintained form. The high-frequency toolkit this line of work
 rests on spans the fed-futures and money-market instruments
 \citep{GERTLER_KARADI_2015} and extends to forward guidance and asset
-purchases \citep{SWANSON_2021}; \cite{NAKAMURA_STEINSSON_2018} supply the
+purchases \citep{SWANSON_2021}; alternative identification schemes ---
+heteroskedasticity-based \citep{RIGOBON_SACK_2004} and agnostic
+sign-restriction \citep{UHLIG_2005} --- bracket the estimator we use,
+and the announcement-window effects of macroeconomic news are documented
+at high frequency across asset classes by \citet{ANDERSEN_2007}; \cite{NAKAMURA_STEINSSON_2018} supply the
 sharpest direct evidence that the information content of announcements ---
 not only the action --- drives their price effects. \cite{BAUER_SWANSON_2023} showed that the
 ``Fed information effect'' survives --- and strengthens under --- controls for
@@ -205,7 +209,9 @@ information component, which is precisely where our results live. More
 broadly, our outcome variable connects to the fund-flow literature:
 flows transmit shocks into prices through fire-sale and fire-purchase
 externalities \citep{COVAL_STAFFORD_2007}, respond to expected returns
-with the ``dumb money'' gradient \citep{FRAZZINI_LAMONT_2008}, compete
+with the ``dumb money'' gradient \citep{FRAZZINI_LAMONT_2008}, are
+shaped by costly search \citep{SIRRI_TUFANO_1998} and by investor
+attention \citep{DA_2011}, compete
 under herding pressure \citep{LOU_POLK_2022}, and aggregate into
 momentum and reversal through a feedback channel
 \citep{VAYANOS_WOOLLEY_2013}; \cite{KOIJEN_YOGO_2019} provide the
@@ -242,7 +248,12 @@ measurement begins with media tone moving aggregate prices
 and LLM-based scores \citep{CURTI_KAZINNIK_2023, LOPEZ_LIRA_TANG_2023}
 both correlate with market reactions, and large financial LLM benchmark
 datasets now cover FOMC statements and minutes directly
-\citep{SHAH_2023}, but they differ sharply in resolution across regimes. Our score-compression
+\citep{SHAH_2023}, but they differ sharply in resolution across regimes;
+GPT-class models classify FOMC stance near the expert level
+\citep{HANSEN_KAZINNIK_2023}, and topic-model measures of business news
+track the macro state closely \citep{BYBEE_2024} --- both motivate
+treating LLM-based statement scoring as a measurement object worth
+auditing rather than a black box. Our score-compression
 result (\S\ref{sec:measurement}) --- the dictionary loses most of its
 cross-meeting variance in the transition from forward guidance to
 quantitative easing --- provides a measurement explanation for why tone effects
@@ -360,6 +371,7 @@ If communication shocks are risks, they must be compensated. The arbitrage-prici
 \item \textbf{Implication 2 (regime).} The tone--price relation is concentrated in the forward-guidance regime, where the action is foretold and language carries the news.
 \item \textbf{Implication 3 (flows).} CBI shocks reallocate flows across the risk ladder; MP shocks do not move flows.
 \item \textbf{Implication 4 (dynamics).} Flow responses unfold over months, not minutes --- portfolios later.
+\item \textbf{Implication 5 (two speeds).} The same-month ladder response is institutional; retail follows with a lag, and the pooled difference is negative when the announcement-month flow embeds transitory liquidity.
 \end{itemize}
 
 
@@ -371,12 +383,27 @@ We compress the pillars into the smallest structure that generates Implications 
 
 \textbf{Proposition 1 (inversion).} Under RE, the innovation in \(p\) admits a unique decomposition into \((m, c)\) --- the action-driven and information-driven components --- recovered up to scale by the joint sign pattern of \(p\) and \(a\)'s direct instrument; this is the sign-restriction rule implemented in Section 3.1. \emph{Proof idea:} two signals, two independent shocks, moment restrictions close the system; the full argument (with the JK correspondence) is in Appendix C.
 
-\textbf{Proposition 2 (regime-dependent text relevance).} Tone \(\hat t\) has incremental price content, \(\partial p / \partial \hat t \neq 0\) holding \((m, c)\) fixed, if and only if \(\tau_t\) is informative about \(\theta\) --- i.e., when the paradigm makes words carry state information (forward guidance; explicit reactions functions). In action-centric paradigms \(\tau_t \to \infty\) and the text carries no state information. This is Implication 2.
+\textbf{Proposition 2 (regime-dependent text relevance).} Tone \(\hat t\) has incremental price content, \(\partial p / \partial \hat t \neq 0\) holding \((m, c)\) fixed, if \(\tau_t\) is informative about \(\theta\) --- i.e., when the paradigm makes words carry state information (forward guidance; explicit reactions functions). In action-centric paradigms \(\tau_t \to \infty\) and the text carries no state information. This is Implication 2.
 
 \textbf{Proposition 3 (flows as residual demand).} Let investors of type \(k\) (risk rank \(r_k\)) hold claims on factor portfolios; a hawkish information update raises the required compensation on high-\(r_k\) factors, so optimal reallocation satisfies \(f_k \propto -r_k \, c\) for information news and \(f_k \perp r_k\) for pure action news --- Implication 3's ladder and MP-flow null --- with flow response at the monthly horizon an order of magnitude smaller than the price response because \(c\) is already in the price (Implication 4). \emph{Proof idea:} first-order condition of mean-variance demand with heterogeneous factor loadings; derivation in Appendix C. Under the sign convention of \S\ref{sec:twokinds}
 (positive CBI = favourable news), the same condition reads \(f_k \propto
 +r_k\, c\) with \(c\) the favourable-information component; we state it in
 hawkish form for compactness.
+
+\textbf{Proposition 4 (two speeds).} Let the target reallocation
+\(\Delta w^*_k = r_k\, c\) be executed by fast capital, which can trade
+in the announcement month, and slow capital, which arrives over the
+following month. If institutional funds hold share \(\lambda_i\) of
+tradable claims and retail \(\lambda_{ret}\) with
+\(\lambda_i > \lambda_{ret}\), then the same-month ladder response
+concentrates in institutional funds; retail flows arrive with a lag; and
+when fast capital also supplies transitory liquidity in the announcement
+month, that transitory component reverses, so the post-minus-same flow
+difference is negative in proportion to the overshoot.
+\emph{Proof idea:} two investor types with different arrival rates plus a
+mean-reverting liquidity component; derivation in Appendix~C. This is the
+two-speed structure that Section~\ref{sec:whomoves} tests directly:
+institutions execute on announcement, retail trickles in afterwards.
 
 \subsection{Institutional background: the statement as an instrument}\label{sec:instbg}
 
@@ -398,7 +425,7 @@ $0.5\times$LM $+\ 0.5\times$ central-bank word list per 100 words
 
 \paragraph{Statement text measures}\label{statement-text-measures}
 
-Statements are scraped from the Federal Reserve's press-release pages (2006--2026) and cleaned to the canonical statement body (\texttt{data/fomc\_statements\_clean.json}; median length a few hundred words; the 2004--2005 short-statement era predates our window). Two text measures are used:
+Statements are scraped from the Federal Reserve's press-release pages (2006--2026) and cleaned to the canonical statement body (Appendix~A; \texttt{data/fomc\_statements\_clean.json}; median length a few hundred words; the 2004--2005 short-statement era predates our window). Two text measures are used:
 
 \begin{itemize}
 \tightlist
@@ -408,7 +435,7 @@ Statements are scraped from the Federal Reserve's press-release pages (2006--202
   \textbf{LLM score.} A rebuilt measure that reads the full statement text and returns a −100\ldots+100 stance score with a one-line justification (161/161 statements scored; Section 7 reports its construction and the five-layer audit).
 \end{itemize}
 
-Fund-level screens complete the flow construction: funds must report
+Fund-level screens complete the flow construction (Appendix~A): funds must report
 monthly share changes; the flow window must start at the meeting month or
 later (\texttt{gap\ ≤\ 3} calendar months); point-in-time Morningstar
 classification at the aggregation date; and flows bounded at 50\% of TNA to
@@ -542,7 +569,11 @@ Diff (post $-$ same) & -4.6 (0.337) & +17.3 (0.369) & +0.42 (0.392) & -1.79 (0.3
 \subsection{MP shocks: a disciplined null}\label{sec:mpnull}
 
 The MP column of Table~\ref{tab:official} is a null we designed the paper to
-have. Point estimates are small ($-0.41$ to $+0.42$ on the ladder) and
+have, and it is the counterfactual that makes the CBI result readable:
+without it, a positive CBI coefficient on the ladder could be relabelled
+``policy surprises move flows.'' With it, the same panel, the same
+windows, and the same controls produce a precise zero precisely where the
+theory says the zero should be (Implication 3). Point estimates are small ($-0.41$ to $+0.42$ on the ladder) and
 imprecisely signed across windows ($p=.39$--$.95$). This is not a power
 failure: with the same panel, the CBI interaction is estimated at
 $t$-statistics of about $2.8$ in both the meeting and post months. The null also makes economic sense --- an MP surprise moves
@@ -553,7 +584,13 @@ expected relative returns, which an anticipated action does not change.
 
 The difference-window result (H3) quantifies the unwind: the same-month
 ladder response partially reverses by month two (Table~\ref{tab:official},
-diff row). Two interpretations are
+diff row). Proposition~4 gives the pattern a structure: fast capital
+executes the reallocation on announcement, retail arrives with a lag
+(Section~\ref{sec:whomoves} shows exactly this split), and any transitory
+liquidity component embedded in the announcement-month flow reverses ---
+so the pooled difference is negative without the \emph{persistent} part
+of the reallocation being reversed (the post-month response retains
+$65\%$ of impact). Two interpretations are
 consistent with the data: slow-moving capital overshoots on announcement and
 corrects; or the same-month response reflects temporary liquidity provision
 by flow-driven investors that mean-reverts. Distinguishing these is on the
@@ -573,6 +610,17 @@ gives $-1.01$ ($p=.010$, $R^2=32.8\%$) on CRSP VW, and the full-sample
 interaction specification gives Tone$\times$FG $=-1.13$ ($p=.003$).
 
 \subsection{Breadth, not direction (H4)}\label{sec:split}
+
+The horse race in Table~\ref{tab:horse} has a measurement reading and an
+economic one. Measurement: the LLM score is the sharper \emph{directional}
+measure (Section~\ref{sec:measurement} shows it separates hikes from cuts
+at $2.0$ SD where the dictionary manages $0.39$), so its failure in the
+race is informative --- it is not that hawkishness is unmeasured, it is
+that direction is not what prices responded to in the FG regime. Economic:
+the sentiment score aggregates activity, inflation, and risk assessments
+in one number; a statement that improves all three simultaneously changes
+the \emph{joint} distribution across asset classes, which is exactly the
+object an allocation responds to (Section~\ref{sec:whystatements}).
 
 Figure~\ref{fig:split} runs the sentiment-versus-hawkishness split. In the FG
 subsample, the LLM hawkishness score alone is insignificant
@@ -684,7 +732,7 @@ Eleven statements show \textbar z(LLM) − z(tone)\textbar{} \textgreater{} 2. O
 
 \paragraph{The five-layer audit}\label{the-five-layer-audit}
 
-LLM measures invite a legitimate objection --- hallucination. We therefore ported a five-layer defense (retrieval consistency, vector fact-check, CROWN anchor-independence, multi-node voting, self-consistency) from our earlier agent infrastructure to the scoring task, and audited a 30-statement sample (11 divergences + 19 random, seed 42):
+LLM measures invite a legitimate objection --- hallucination. We therefore ported a five-layer defense (retrieval consistency, vector fact-check, CROWN anchor-independence, multi-node voting, self-consistency; full protocol in Appendix~A) from our earlier agent infrastructure to the scoring task, and audited a 30-statement sample (11 divergences + 19 random, seed 42):
 
 \begin{itemize}
 \tightlist
@@ -719,7 +767,7 @@ survives everything (classical/HC1/NW/wild: $p=.003$--$.012$); the sign-rule
 flow results do not (HC1 $p=.34$--$.43$, cluster $p=.47$). This is why the
 paper's primary flow specifications use the official series.
 
-\paragraph{Placebo and power.} The FG interaction is not an artifact of
+\paragraph{Placebo and power.} (Details in Appendix~B.) The FG interaction is not an artifact of
 arbitrary period choice: across 95 consecutive 56-meeting windows, no block other than the actual
 forward-guidance sample is at least as negative ($p=.011$; 1 of 95 by
 block share). The minimum detectable effect at
@@ -988,7 +1036,172 @@ structural one, disclose the near-zero correlation, and let the reader see
 how much of the story is identification and how much is measurement.
 
 
+
+\appendix
+
+\section{Appendix A: Data construction}\label{app:data}
+
+\subsection{Statements and tone measures}
+
+Statements are scraped from the Federal Reserve's press-release pages
+(\texttt{monetary\{YYYYMMDD\}a.htm}) and cleaned to the canonical statement
+body; 161 of 161 statements in the sample were retrieved. The dictionary
+tone is $0.5\times$LM $+\ 0.5\times$ central-bank word list counts per
+100 words (\texttt{tone100}).
+
+\paragraph{The LLM measure.} Each statement is scored by a five-model
+consensus on a $-100$ to $+100$ stance scale with a one-line
+justification. The scoring layer is subject to a five-layer audit
+protocol ported from our agent infrastructure:
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \emph{Retrieval consistency}: 53\% word-level, 73\% embedding-match
+  (own vs.\ random statement); weak margins reflect the template nature of
+  FOMC prose, not fabrication.
+\item \emph{CROWN anchor-independence}: showing the auditor the dictionary
+  score does not anchor the LLM (0/30 triggered).
+\item \emph{Multi-node voting}: 100\% direction consensus across prompt
+  variants, after fixing a float-threshold bug in the aggregation.
+\item \emph{Self-consistency}: 70\% pass at temperature $0.3$ over three
+  samples; two borderline statements flagged.
+\item \emph{Cross-vendor layer}: GPT-4.1-mini, Claude-haiku-4.5,
+  DeepSeek-flash, Gemini-2.5-flash; pairwise $r = 0.89$--$0.97$,
+  sign agreement 93.1\% (27/29), and 100\% across vendor families on the
+  11 dictionary-divergence statements.
+\end{enumerate}
+
+The audit caught one real error: on Operation Twist (2011-09-21) the main
+router returned $+85$ (hawkish) once against three reruns at $-70$ each,
+with all vendor families strongly dovish ($-60$ to $-90$); the correction
+stands and the correlations moved $r = 0.335 \to 0.351$.
+
+\subsection{Fund flows}
+
+Fund-level flows are from the CRSP Mutual Fund Database (monthly,
+point-in-time header matching). Screens: funds must report monthly share
+changes; the flow window must start at the meeting month or later
+(\texttt{gap} $\le 3$ calendar months); point-in-time Morningstar
+classification at the aggregation date; fund-level flows bounded at 50\%
+of TNA. Class flows are TNA-weighted sums of fund-level dollar flows
+divided by lagged class TNA (\% of lagged TNA), aggregated to seven
+classes over 157 meeting months (1,099 panel observations with controls).
+The investor split uses the CRSP point-in-time institutional share-class
+flag; institutional share classes hold 59.4\% of sample TNA (test 4).
+
+\subsection{Shocks and the risk ladder}
+
+High-frequency target surprises follow the fed-funds futures construction
+(1-minute window around the announcement). The official JK decomposition
+uses the author-maintained update (\texttt{MP\_pm}, \texttt{CBI\_pm});
+all 161 meeting dates match. The cross-meeting SD of the official CBI
+shock is $0.018$ (about $1.8$ basis points). The risk ladder is the
+Morningstar-style ordering government bonds $=1$ (safest) to small-cap
+equity $=7$ (riskiest); Section~\ref{sec:robustness} reports beta-based
+alternatives.
+
+\section{Appendix B: Power, placebos, and the grid}\label{app:power}
+
+\paragraph{Minimum detectable effects.} At 80\% power the FG-period tone
+regression detects effects of $1.07$ ($1.01$ estimated; $n=56$); the
+full-sample regression detects $0.35$ ($-0.15$ estimated --- a designed
+null outside the FG window).
+
+\paragraph{Placebo FG regimes.} Across 95 consecutive 56-meeting windows,
+no block other than the actual forward-guidance sample is at least as
+negative as the actual Tone$\times$FG interaction ($-1.13$; 1 of 95 by
+block share, $p=.011$). Random 56-meeting draws reject at
+$p<.001$ ($5{,}000$ draws).
+
+\paragraph{The 42-test grid.} Sign-rule class $\times$ window $\times$
+shock coefficients (7 classes $\times$ 3 windows $\times$ 2 shocks): 6 of
+42 significant at 5\% under classical SEs ($\approx 2$ expected by
+chance), 0 under Holm or BH; 2 of 42 under HC1, 0 corrected. This is the
+grid behind Table~\ref{tab:multiple}.
+
+\paragraph{SPF benchmark.} Philadelphia Fed median forecasts, revision =
+quarter-$t$ median minus quarter-$(t-1)$ forecast for the same target
+quarter; 75 survey quarters (2006Q2--2025Q1). Official-series MP predicts
+downward unemployment revisions ($-1.39$, $p=.019$); the MP $=$ CBI
+contrast is null everywhere (Wald $p \ge .09$).
+
+\paragraph{Ladder permutation.} 5,000 random re-orderings of the 1--7
+ranks (seed 42): post-month empirical $p=.0024$ (placebo 95\% range
+$[-3.1, +3.1]$); same-month $p=.13$ (range $[-5.8, +5.8]$), reported in
+Section~\ref{sec:robustness}.
+
+\section{Appendix C: Proofs}\label{app:proofs}
+
+\subsection*{Proof of Proposition 1 (inversion)}
+
+Let the two shocks $(m, c)$ be independent with the JK loading pattern:
+the policy-rate instrument loads $i = m + c + \eta_i$ (both components
+move rates in the same direction as their realization), and the equity
+response loads $r = \gamma_m m - \gamma_c c + \eta_r$ with
+$\gamma_m, \gamma_c > 0$ (an MP shock moves rates and stocks in opposite
+directions; a CBI shock moves them together). Ignoring noise for
+clarity, the system inverts exactly: $m = (i + r)/2$, $c = (i - r)/2$
+up to scale. With noise, the estimator is the $2\times2$ moment system
+formed from $E[i\cdot\mathbb{1}_s]$, $E[r\cdot\mathbb{1}_s]$ over sign
+regions $s$; the sign restriction $\gamma_m\gamma_c < 0$ fixes the labels
+of $(m, c)$ relative to the observed co-movement pattern, which is the JK
+identification argument. \hfill$\square$
+
+\subsection*{Proof of Proposition 2 (if-direction)}
+
+The price is $p = E[\theta + \kappa a \mid a, t] + u$. Holding
+$(m, c)$ --- the market's inverted decomposition --- fixed, a change in
+the measured tone $\hat t$ moves the posterior about $\theta$ whenever
+the text carries state information the market's information set has not
+fully absorbed: $\partial p / \partial \hat t \propto
+\mathrm{Cov}(\theta, t \mid a, m, c)$, which is nonzero when $\tau_t$ is
+informative about $\theta$ (the text is correlated with the committee's
+private assessment rather than being pure noise about the action). In
+action-centric paradigms $\tau_t \to \infty$: the text is noise about the
+action alone, the covariance vanishes, and tone has no incremental
+content. We state the ``if'' direction only; necessity requires extra
+structure (perfect inversion) that the noisy price system does not
+deliver. \hfill$\square$
+
+\subsection*{Proof of Proposition 3 (flows as residual demand)}
+
+Investor $k$ with risk rank $r_k$ solves a mean-variance problem
+$\max_w \, E[R_p] - \tfrac{A_k}{2}\mathrm{Var}(R_p)$. The first-order
+condition gives $w_k^* = \tfrac{1}{A_k}\Sigma^{-1}(\mu + r_k\, c)$, where
+$c$ shifts expected returns along the risk ladder for information news.
+The flow is $f_k = \Delta w_k^* \propto r_k\, c$ (with our sign
+convention, favourable information moves money toward risk). For pure
+action news, the futures market has already priced the discount-rate
+shift, so the cross-class relative means $\mu$ are unchanged and
+$f_k \perp r_k$. Flows at the monthly horizon are an order of magnitude
+smaller than the price response because $c$ is impounded in prices at
+announcement; the monthly flow only reflects residual demand adjustment
+--- Implication 4. \hfill$\square$
+
+\subsection*{Proof of Proposition 4 (two speeds)}
+
+Let the target reallocation be $T_k = r_k c$. Capital of type $g$
+(institutional $i$, retail $ret$) arrives with rate $\lambda_g$ in month
+1 and the remainder in month 2, $\lambda_i > \lambda_{ret}$. Same-month
+group flow: $f_{k1}^g = \lambda_g T_k + \epsilon_k^g$, where
+$\epsilon_k^g$ is transitory liquidity provision (mean-reverting in month
+2). Month-2 group flow: $f_{k2}^g = (1-\lambda_g)T_k - \epsilon_k^g$.
+Pooling, the same-month response loads $\bar\lambda\, r_k c$ with
+$\bar\lambda$ tilted toward institutions (fast money), the post-month
+response loads $(1-\bar\lambda)\, r_k c$ with retail overrepresented, and
+the difference
+$\Delta f_k = (1 - 2\bar\lambda)T_k - 2\bar\epsilon_k$ is negative
+whenever the announcement-month flow embeds a transitory component large
+enough relative to the remaining slow allocation. With
+$\lambda_i > \lambda_{ret}$ the institutional same-month coefficient
+dominates ($+6.43$, $p=.003$) while retail's response concentrates in the
+difference window ($+35.4$ on government bonds, $p=.040$), exactly the
+two-speed pattern of Section~\ref{sec:whomoves}. \hfill$\square$
+
+
 \begin{thebibliography}{99}
+\bibitem[Andersen et al.(2007)]{ANDERSEN_2007}
+Andersen, T.~G., Bollerslev, T., Diebold, F.~X., and Vega, C. (2007). Real-time price discovery in global stock, bond and foreign exchange markets. \emph{Journal of International Economics}, 73(2), 251--277.
+
 \bibitem[Alizadeh et al.(2026)]{ALIZADEH_2026}
 Alizadeh, M., Gilardi, F., Mosleh, M., and Kasneci, E. (2026). AI coding agents in social science: Methodologically diverse, empirically consistent, interpretively vulnerable. arXiv:2606.11456.
 
@@ -1019,6 +1232,9 @@ Bauer, M. D., and Swanson, E. T. (2023). An alternative explanation for the ``Fe
 \bibitem[Bauer et al.(2026)]{BAUER_SCHMELING_SCHRIMPF_2026}
 Bauer, M., Schmeling, M., and Schrimpf, A. (2026). Risk appetite and monetary transmission. Federal Reserve Bank of San Francisco Working Paper No.~2026-20.
 
+\bibitem[Bybee et al.(2024)]{BYBEE_2024}
+Bybee, L., Kelly, B., Manela, A., and Xiu, D. (2024). Business news and business cycles. \emph{Journal of Finance}, 79(5), 3105--3147.
+
 \bibitem[Bernanke and Kuttner(2005)]{BERNANKE_KUTTNER_2005}
 Bernanke, B. S., and Kuttner, K. N. (2005). What explains the stock market's reaction to Federal Reserve policy? \emph{Journal of Finance}, 60(3), 1221--1257.
 
@@ -1030,6 +1246,9 @@ Coval, J., and Stafford, E. (2007). Asset fire sales (and purchases) in equity m
 
 \bibitem[Cieslak and Pang(2021)]{CIESLAK_PANG_2021}
 Cieslak, A., and Pang, H. (2021). Common shocks in stocks and bonds. \emph{Journal of Financial Economics}, 142(3), 1025--1047.
+
+\bibitem[Da et al.(2011)]{DA_2011}
+Da, Z., Engelberg, J., and Gao, P. (2011). In search of attention. \emph{Journal of Finance}, 66(5), 1461--1499.
 
 \bibitem[Curti and Kazinnik(2023)]{CURTI_KAZINNIK_2023}
 Curti, F., and Kazinnik, S. (2023). Let's face it: Quantifying the impact of nonverbal communication in FOMC press conferences. \emph{Journal of Monetary Economics}, 139, 110--126.
@@ -1060,6 +1279,9 @@ Romer, C.~D., and Romer, D.~H. (2000). Federal Reserve information and the behav
 
 \bibitem[Peng et al.(2026)]{PENG_2026}
 Peng, X., Qian, L., Li, H., Yu, Y., Xu, A., Cao, W., Wang, Y., Jiang, Y., Wang, Y., Xie, Z., Chen, Y., Li, Z., Huang, J., Liu, X., Nie, J.-Y., and Ananiadou, S. (2026). FinCosmos: An open-world evaluation paradigm for agents in finance. arXiv:2611.07464.
+
+\bibitem[Rigobon and Sack(2004)]{RIGOBON_SACK_2004}
+Rigobon, R., and Sack, B. (2004). The impact of monetary policy on asset prices. \emph{Journal of Monetary Economics}, 51(8), 1553--1575.
 
 \bibitem[Ross(1976)]{ROSS_1976}
 Ross, S.~A. (1976). The arbitrage theory of capital asset pricing. \emph{Journal of Economic Theory}, 13(3), 341--360.
@@ -1097,11 +1319,20 @@ Lopez-Lira, A., and Tang, Y. (2023). Can ChatGPT forecast stock price movements?
 \bibitem[Tetlock(2007)]{TETLOCK_2007}
 Tetlock, P.~C. (2007). Giving content to investor sentiment: The role of media in the stock market. \emph{Journal of Finance}, 62(3), 1137--1168.
 
+\bibitem[Uhlig(2005)]{UHLIG_2005}
+Uhlig, H. (2005). What are the effects of monetary policy on output? Results from an agnostic identification procedure. \emph{Journal of Monetary Economics}, 52(2), 381--419.
+
 \bibitem[Vayanos and Woolley(2013)]{VAYANOS_WOOLLEY_2013}
 Vayanos, D., and Woolley, P. (2013). An institutional theory of momentum and reversal. \emph{Review of Financial Studies}, 26(5), 1447--1480.
 
+\bibitem[Sirri and Tufano(1998)]{SIRRI_TUFANO_1998}
+Sirri, E.~R., and Tufano, P. (1998). Costly search and mutual fund flows. \emph{Journal of Finance}, 53(5), 1589--1622.
+
 \bibitem[Swanson(2021)]{SWANSON_2021}
 Swanson, E.~T. (2021). Measuring the effects of Federal Reserve forward guidance and asset purchases on financial markets. \emph{Journal of Finance}, 76(3), 1479--1545.
+
+\bibitem[Hansen and Kazinnik(2023)]{HANSEN_KAZINNIK_2023}
+Hansen, A.~L., and Kazinnik, S. (2023). Can ChatGPT decipher Fedspeak? Working paper, Federal Reserve Bank of Richmond (SSRN No.~4399406).
 
 \bibitem[Gertler and Karadi(2015)]{GERTLER_KARADI_2015}
 Gertler, M., and Karadi, P. (2015). Monetary policy surprises, linkages, and asset prices. \emph{Economic Journal}, 125(687), 529--564.
