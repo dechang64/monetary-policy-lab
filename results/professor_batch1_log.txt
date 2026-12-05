@@ -1,0 +1,154 @@
+DIAG: direct-read mp_jk == load_fomc-join mp_jk: True
+======================================================================
+S. SAMPLE RECONCILIATION
+======================================================================
+{
+ "n_statements": 161,
+ "sign_rule_MP": 83,
+ "sign_rule_CBI": 60,
+ "sign_rule_zero_target": 7,
+ "sign_rule_missing_return": 11,
+ "of_which_bug_MP_8": 8,
+ "reconciliation": "91 (old MP) = 83 (valid) + 8 (missing-return, the NaN-sign bug); 10 (old 'other') = 7 zero-target + 3 missing-return-with-zero-target; 60 CBI unchanged. Published 91/60/10 predates the fix."
+}
+flow panel (same window): raw 1120 obs / 160 months; complete-case 1099 obs / 157 months (= archived 1099/157)
+price regressions: 150 meetings with same-day CRSP return
+corr(MP, CBI) official | all 161 meetings: n=161 r=-0.0090
+corr(MP, CBI) official | price sample (150 w/ returns): n=150 r=-0.0031
+corr(MP, CBI) official | flows panel (same window, complete-case): n=1099 r=-0.0104
+corr(MP, CBI) official | FG subsample (56): n=56 r=0.0209
+
+======================================================================
+R1. POOLED 7-CLASS LADDER PANEL -- OFFICIAL SERIES, MONTH-CLUSTERED
+======================================================================
+A/B: fresh-pipeline risk_x_cbi = 5.2775 (n=1099)
+A/B: script-pipeline rows equal fresh: True | mp_shock max abs diff: 0.00e+00
+A/B: flow max abs diff = 0.000e+00 (NaN-in-1: 0, NaN-in-2: 0)
+A/B: log_tna max abs diff = 0.000e+00 (NaN-in-1: 0, NaN-in-2: 0)
+A/B: flow_vol_12m max abs diff = 0.000e+00 (NaN-in-1: 0, NaN-in-2: 0)
+A/B: cbi_shock max abs diff = 0.000e+00 (NaN-in-1: 0, NaN-in-2: 0)
+A/B: risk_x_cbi max abs diff = 0.000e+00 (NaN-in-1: 0, NaN-in-2: 0)
+A/B: fit on _p1 = 5.2775 | fit on _p2 = 5.2775
+DEBUG same-panel mp_shock sd=0.04511 cbi sd=0.01263 n=1099
+DEBUG mp_jk==mp_shock all rows: True
+DEBUG p.equals(_p1): True
+DEBUG p X-block hash vs _p1: 0.0
+DEBUG p flow vs _p1: 0.000e+00
+[same] n=1099 months=157
+    mp_shock     b=+1.2892  se=3.4384  t=+0.38  p=0.7082
+    cbi_shock    b=-22.6948  se=8.2429  t=-2.75  p=0.0066
+    risk_x_mp    b=-0.4138  se=0.7112  t=-0.58  p=0.5616
+    risk_x_cbi   b=+5.2775  se=1.8577  t=+2.84  p=0.0051
+[post] n=1106 months=158
+    mp_shock     b=-1.7306  se=2.3781  t=-0.73  p=0.4679
+    cbi_shock    b=-16.5062  se=6.9359  t=-2.38  p=0.0185
+    risk_x_mp    b=-0.0305  se=0.5168  t=-0.06  p=0.9531
+    risk_x_cbi   b=+3.4490  se=1.2375  t=+2.79  p=0.0060
+[diff] n=1099 months=157
+    mp_shock     b=-3.1326  se=2.6902  t=-1.16  p=0.2460
+    cbi_shock    b=+5.9111  se=9.1194  t=+0.65  p=0.5178
+    risk_x_mp    b=+0.4167  se=0.4852  t=+0.86  p=0.3918
+    risk_x_cbi   b=-1.7872  se=1.9800  t=-0.90  p=0.3681
+
+======================================================================
+R2. GOVERNMENT-BOND CROSS-SECTION -- OFFICIAL SERIES, HC1
+======================================================================
+[same] n=157
+    MP  b=+5.00 se=6.90 t=+0.73 p=0.4693
+    CBI b=-43.06 se=20.44 t=-2.11 p=0.0368
+    Wald MP=CBI (t-dist, Fit.wald_equal): p=0.0246
+[post] n=158
+    MP  b=+0.74 se=5.08 t=+0.15 p=0.8844
+    CBI b=-24.54 se=10.74 t=-2.29 p=0.0237
+    Wald MP=CBI (t-dist, Fit.wald_equal): p=0.0315
+[diff] n=157
+    MP  b=-4.61 se=4.79 t=-0.96 p=0.3365
+    CBI b=+17.31 se=19.19 t=+0.90 p=0.3686
+    Wald MP=CBI (t-dist, Fit.wald_equal): p=0.2724
+
+======================================================================
+R6. ONE-SD CBI -> GOV-BOND FLOW CONVERSION
+======================================================================
+sd_cbi_rate_units: 0.01251
+sd_cbi_bp: 1.25
+coef_cbi_same: -43.0606
+flow_same_pctTNA_per_sd: -0.538
+flow_post_pctTNA_per_sd: -0.307
+gov_class_tna_units: 2467998.0
+gov_class_tna_interpretation: CRSP mtna units (millions of dollars) summed over funds in the class; see the unit caveat in the report
+unit_caveat: mtna-based class TNA implies ~$2.47T mean, which conflicts with the earlier draft's $110B figure -- flagged for verification (possible share-class double counting); both dollar conversions are reported
+dollars_per_sd_at_2470B: -13.3
+dollars_per_sd_at_110B: -0.59
+
+======================================================================
+R7. CUMULATIVE NET-FLOW PATH (GOV BONDS, PER 1-SD CBI)
+======================================================================
+{
+ "same": {
+  "beta": -43.0606,
+  "se": 20.4378,
+  "per_sd": -0.538
+ },
+ "post": {
+  "beta": -24.5374,
+  "se": 10.7382,
+  "per_sd": -0.307
+ },
+ "cum_two_month": {
+  "beta": -67.598,
+  "se": 23.087,
+  "t": -2.93,
+  "per_sd": -0.845
+ },
+ "offset_share": -0.57
+}
+figure saved: /home/z/my-project/monetary-policy-lab/figures/fig_cumulative_flows.pdf
+
+======================================================================
+R3. SAME-DAY CRSP VW RETURN ON OFFICIAL SHOCKS
+======================================================================
+[full | shocks only] n=150
+    mp_shock   b=-16.7492 se=9.3599 t=-1.79 p=0.0756
+    cbi_shock  b=-13.0375 se=12.8633 t=-1.01 p=0.3125
+[full | shocks + tone] n=150
+    mp_shock   b=-15.9434 se=9.6231 t=-1.66 p=0.0997
+    cbi_shock  b=-11.7836 se=12.9807 t=-0.91 p=0.3655
+    tone100    b=-0.1222 se=0.1343 t=-0.91 p=0.3643
+[FG (Dec2008-Dec2015) | shocks only] n=56
+    mp_shock   b=-93.0988 se=42.8612 t=-2.17 p=0.0345
+    cbi_shock  b=-117.7392 se=65.2242 t=-1.80 p=0.0770
+[FG (Dec2008-Dec2015) | shocks + tone] n=56
+    mp_shock   b=-89.2081 se=38.6806 t=-2.31 p=0.0253
+    cbi_shock  b=-107.0806 se=55.5721 t=-1.93 p=0.0597
+    tone100    b=-0.9587 se=0.3526 t=-2.72 p=0.0090
+
+======================================================================
+R4. TONE SPLIT: SENTIMENT (tone100) vs HAWKISHNESS (hawk100)
+    baseline market surprise = Target + Path futures surprises
+======================================================================
+[full | T+P+sentiment] n=150 R2=0.0635
+    tone100    b=-0.1451 se=0.1250 t=-1.16 p=0.2479
+[full | T+P+hawkishness] n=150 R2=0.0648
+    hawk100    b=-0.0027 se=0.0027 t=-1.02 p=0.3089
+[full | T+P+both] n=150 R2=0.0684
+    tone100    b=-0.1028 se=0.1190 t=-0.86 p=0.3891
+    hawk100    b=-0.0021 se=0.0027 t=-0.79 p=0.4298
+[FG | T+P+sentiment] n=56 R2=0.3277
+    tone100    b=-1.0129 se=0.3813 t=-2.66 p=0.0105
+[FG | T+P+hawkishness] n=56 R2=0.2358
+    hawk100    b=-0.0056 se=0.0046 t=-1.22 p=0.2271
+[FG | T+P+both] n=56 R2=0.3689
+    tone100    b=-1.1128 se=0.3789 t=-2.94 p=0.0050
+    hawk100    b=-0.0079 se=0.0045 t=-1.78 p=0.0809
+
+======================================================================
+R5. MP x ZLB / CBI x ZLB -- GOV-BOND CROSS-SECTION, OFFICIAL SERIES
+    (archived sign-rule run had p but no t values; both now reported)
+======================================================================
+[zlb_2020_2022] n=157 (flagged meetings: 15)
+    mp_x_zlb   b=-73.8115 se=34.5744 t=-2.13 p=0.0344
+    cbi_x_zlb  b=+69.0443 se=84.0721 t=+0.82 p=0.4128
+[fg_2008_2015 (ZLB-era flag, matches archived n=57)] n=157 (flagged meetings: 56)
+    mp_x_zlb   b=-1.5887 se=10.2823 t=-0.15 p=0.8774
+    cbi_x_zlb  b=-51.4555 se=67.2489 t=-0.77 p=0.4454
+    archived sign-rule values for reference: MPxZLB +0.072 (p=.69), CBIxZLB +1.704 (p=.052), n_zlb=57

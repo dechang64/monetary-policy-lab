@@ -1,0 +1,581 @@
+{
+ "meta": {
+  "script": "direction2/professor_batch1.py",
+  "run": "2026-12-05T20:31:10",
+  "official_source": "data/jk_shocks_meeting.csv, built by direction2/build_jk_meeting_file.py from Marek Jarocinski's jkshocks_update_fed (github.com/marekjarocinski/jkshocks_update_fed), post-meeting-window series MP_pm / CBI_pm",
+  "official_units": "one unit = 100 bp (percentage points of the policy instrument); SD(CBI_pm) = 0.018 (~1.8 bp)",
+  "coverage": "2006-01 through 2026-06",
+  "match": "161/161 meeting dates matched to the official file",
+  "same_month_policy": "the meeting dataset keeps scheduled meetings only; 13 unscheduled intermeeting moves in same-month pairs are excluded (2007-08-10/17, 2008-01-09/22, 2008-03-11, 2008-10-08, 2019-10-11, 2020-03-03/15/19/23/31, 2022-06-13)"
+ },
+ "sample": {
+  "n_statements": 161,
+  "sign_rule_MP": 83,
+  "sign_rule_CBI": 60,
+  "sign_rule_zero_target": 7,
+  "sign_rule_missing_return": 11,
+  "of_which_bug_MP_8": 8,
+  "reconciliation": "91 (old MP) = 83 (valid) + 8 (missing-return, the NaN-sign bug); 10 (old 'other') = 7 zero-target + 3 missing-return-with-zero-target; 60 CBI unchanged. Published 91/60/10 predates the fix."
+ },
+ "corr_mp_cbi": [
+  {
+   "tag": "all 161 meetings",
+   "n": 161,
+   "corr": -0.009
+  },
+  {
+   "tag": "price sample (150 w/ returns)",
+   "n": 150,
+   "corr": -0.0031
+  },
+  {
+   "tag": "flows panel (same window, complete-case)",
+   "n": 1099,
+   "corr": -0.0104
+  },
+  {
+   "tag": "FG subsample (56)",
+   "n": 56,
+   "corr": 0.0209
+  }
+ ],
+ "R1_ladder_official_clustered": {
+  "same": {
+   "mp_shock": {
+    "beta": 1.2892,
+    "se": 3.4384,
+    "t": 0.375,
+    "p": 0.7082
+   },
+   "cbi_shock": {
+    "beta": -22.6948,
+    "se": 8.2429,
+    "t": -2.753,
+    "p": 0.0066
+   },
+   "risk_x_mp": {
+    "beta": -0.4138,
+    "se": 0.7112,
+    "t": -0.582,
+    "p": 0.5616
+   },
+   "risk_x_cbi": {
+    "beta": 5.2775,
+    "se": 1.8577,
+    "t": 2.841,
+    "p": 0.0051
+   },
+   "log_tna": {
+    "beta": -0.0881,
+    "se": 0.0494,
+    "t": -1.782,
+    "p": 0.0767
+   },
+   "flow_vol_12m": {
+    "beta": 24.3903,
+    "se": 13.4125,
+    "t": 1.818,
+    "p": 0.0709
+   },
+   "n": 1099,
+   "n_months": 157
+  },
+  "post": {
+   "mp_shock": {
+    "beta": -1.7306,
+    "se": 2.3781,
+    "t": -0.728,
+    "p": 0.4679
+   },
+   "cbi_shock": {
+    "beta": -16.5062,
+    "se": 6.9359,
+    "t": -2.38,
+    "p": 0.0185
+   },
+   "risk_x_mp": {
+    "beta": -0.0305,
+    "se": 0.5168,
+    "t": -0.059,
+    "p": 0.9531
+   },
+   "risk_x_cbi": {
+    "beta": 3.449,
+    "se": 1.2375,
+    "t": 2.787,
+    "p": 0.006
+   },
+   "log_tna": {
+    "beta": -0.1383,
+    "se": 0.0447,
+    "t": -3.094,
+    "p": 0.0023
+   },
+   "flow_vol_12m": {
+    "beta": 16.928,
+    "se": 11.4551,
+    "t": 1.478,
+    "p": 0.1415
+   },
+   "n": 1106,
+   "n_months": 158
+  },
+  "diff": {
+   "mp_shock": {
+    "beta": -3.1326,
+    "se": 2.6902,
+    "t": -1.164,
+    "p": 0.246
+   },
+   "cbi_shock": {
+    "beta": 5.9111,
+    "se": 9.1194,
+    "t": 0.648,
+    "p": 0.5178
+   },
+   "risk_x_mp": {
+    "beta": 0.4167,
+    "se": 0.4852,
+    "t": 0.859,
+    "p": 0.3918
+   },
+   "risk_x_cbi": {
+    "beta": -1.7872,
+    "se": 1.98,
+    "t": -0.903,
+    "p": 0.3681
+   },
+   "log_tna": {
+    "beta": -0.0723,
+    "se": 0.0438,
+    "t": -1.649,
+    "p": 0.1012
+   },
+   "flow_vol_12m": {
+    "beta": -14.3975,
+    "se": 11.2418,
+    "t": -1.281,
+    "p": 0.2022
+   },
+   "n": 1099,
+   "n_months": 157
+  }
+ },
+ "R2_govbond_official_hc1": {
+  "same": {
+   "mp": {
+    "beta": 5.0046,
+    "se": 6.8989,
+    "t": 0.73,
+    "p": 0.4693
+   },
+   "cbi": {
+    "beta": -43.0606,
+    "se": 20.4378,
+    "t": -2.11,
+    "p": 0.0368
+   },
+   "wald_mp_eq_cbi": {
+    "t": null,
+    "p": 0.0246
+   },
+   "n": 157
+  },
+  "post": {
+   "mp": {
+    "beta": 0.7404,
+    "se": 5.0825,
+    "t": 0.15,
+    "p": 0.8844
+   },
+   "cbi": {
+    "beta": -24.5374,
+    "se": 10.7382,
+    "t": -2.29,
+    "p": 0.0237
+   },
+   "wald_mp_eq_cbi": {
+    "t": null,
+    "p": 0.0315
+   },
+   "n": 158
+  },
+  "diff": {
+   "mp": {
+    "beta": -4.614,
+    "se": 4.786,
+    "t": -0.96,
+    "p": 0.3365
+   },
+   "cbi": {
+    "beta": 17.3054,
+    "se": 19.189,
+    "t": 0.9,
+    "p": 0.3686
+   },
+   "wald_mp_eq_cbi": {
+    "t": null,
+    "p": 0.2724
+   },
+   "n": 157
+  }
+ },
+ "R6_one_sd_conversion": {
+  "sd_cbi_rate_units": 0.01251,
+  "sd_cbi_bp": 1.25,
+  "coef_cbi_same": -43.0606,
+  "flow_same_pctTNA_per_sd": -0.538,
+  "flow_post_pctTNA_per_sd": -0.307,
+  "gov_class_tna_units": 2467998.0,
+  "gov_class_tna_interpretation": "CRSP mtna units (millions of dollars) summed over funds in the class; see the unit caveat in the report",
+  "unit_caveat": "mtna-based class TNA implies ~$2.47T mean, which conflicts with the earlier draft's $110B figure -- flagged for verification (possible share-class double counting); both dollar conversions are reported",
+  "dollars_per_sd_at_2470B": -13.3,
+  "dollars_per_sd_at_110B": -0.59
+ },
+ "R7_cumulative": {
+  "same": {
+   "beta": -43.0606,
+   "se": 20.4378,
+   "per_sd": -0.538
+  },
+  "post": {
+   "beta": -24.5374,
+   "se": 10.7382,
+   "per_sd": -0.307
+  },
+  "cum_two_month": {
+   "beta": -67.598,
+   "se": 23.087,
+   "t": -2.93,
+   "per_sd": -0.845
+  },
+  "offset_note": "share of the same-month flow offset in the following month = -post/same (negative = partial reversal)",
+  "offset_share": -0.57
+ },
+ "R3_prices_official": {
+  "full | shocks only": {
+   "target_shock": {
+    "beta": 0.2759,
+    "se": 0.2204,
+    "t": 1.252,
+    "p": 0.2126
+   },
+   "path_shock": {
+    "beta": 0.4203,
+    "se": 0.4294,
+    "t": 0.979,
+    "p": 0.3294
+   },
+   "mp_shock": {
+    "beta": -16.7492,
+    "se": 9.3599,
+    "t": -1.789,
+    "p": 0.0756
+   },
+   "cbi_shock": {
+    "beta": -13.0375,
+    "se": 12.8633,
+    "t": -1.014,
+    "p": 0.3125
+   },
+   "n": 150
+  },
+  "full | shocks + tone": {
+   "target_shock": {
+    "beta": 0.2589,
+    "se": 0.2271,
+    "t": 1.14,
+    "p": 0.2561
+   },
+   "path_shock": {
+    "beta": 0.3876,
+    "se": 0.4392,
+    "t": 0.882,
+    "p": 0.379
+   },
+   "mp_shock": {
+    "beta": -15.9434,
+    "se": 9.6231,
+    "t": -1.657,
+    "p": 0.0997
+   },
+   "cbi_shock": {
+    "beta": -11.7836,
+    "se": 12.9807,
+    "t": -0.908,
+    "p": 0.3655
+   },
+   "tone100": {
+    "beta": -0.1222,
+    "se": 0.1343,
+    "t": -0.91,
+    "p": 0.3643
+   },
+   "n": 150
+  },
+  "FG (Dec2008-Dec2015) | shocks only": {
+   "target_shock": {
+    "beta": 2.561,
+    "se": 1.5196,
+    "t": 1.685,
+    "p": 0.098
+   },
+   "path_shock": {
+    "beta": 3.2326,
+    "se": 1.7562,
+    "t": 1.841,
+    "p": 0.0715
+   },
+   "mp_shock": {
+    "beta": -93.0988,
+    "se": 42.8612,
+    "t": -2.172,
+    "p": 0.0345
+   },
+   "cbi_shock": {
+    "beta": -117.7392,
+    "se": 65.2242,
+    "t": -1.805,
+    "p": 0.077
+   },
+   "n": 56
+  },
+  "FG (Dec2008-Dec2015) | shocks + tone": {
+   "target_shock": {
+    "beta": 2.5603,
+    "se": 1.4247,
+    "t": 1.797,
+    "p": 0.0784
+   },
+   "path_shock": {
+    "beta": 3.0132,
+    "se": 1.5143,
+    "t": 1.99,
+    "p": 0.0521
+   },
+   "mp_shock": {
+    "beta": -89.2081,
+    "se": 38.6806,
+    "t": -2.306,
+    "p": 0.0253
+   },
+   "cbi_shock": {
+    "beta": -107.0806,
+    "se": 55.5721,
+    "t": -1.927,
+    "p": 0.0597
+   },
+   "tone100": {
+    "beta": -0.9587,
+    "se": 0.3526,
+    "t": -2.719,
+    "p": 0.009
+   },
+   "n": 56
+  }
+ },
+ "R4_tone_split": {
+  "full | T+P+sentiment": {
+   "target_shock": {
+    "beta": -0.2044,
+    "se": 0.2069,
+    "t": -0.988,
+    "p": 0.3248
+   },
+   "path_shock": {
+    "beta": -0.2612,
+    "se": 0.178,
+    "t": -1.468,
+    "p": 0.1444
+   },
+   "tone100": {
+    "beta": -0.1451,
+    "se": 0.125,
+    "t": -1.16,
+    "p": 0.2479
+   },
+   "n": 150,
+   "r2": 0.0635
+  },
+  "full | T+P+hawkishness": {
+   "target_shock": {
+    "beta": -0.1988,
+    "se": 0.2056,
+    "t": -0.967,
+    "p": 0.3353
+   },
+   "path_shock": {
+    "beta": -0.2264,
+    "se": 0.1806,
+    "t": -1.253,
+    "p": 0.212
+   },
+   "hawk100": {
+    "beta": -0.0027,
+    "se": 0.0027,
+    "t": -1.021,
+    "p": 0.3089
+   },
+   "n": 150,
+   "r2": 0.0648
+  },
+  "full | T+P+both": {
+   "target_shock": {
+    "beta": -0.196,
+    "se": 0.2061,
+    "t": -0.951,
+    "p": 0.3432
+   },
+   "path_shock": {
+    "beta": -0.2333,
+    "se": 0.1805,
+    "t": -1.292,
+    "p": 0.1983
+   },
+   "tone100": {
+    "beta": -0.1028,
+    "se": 0.119,
+    "t": -0.864,
+    "p": 0.3891
+   },
+   "hawk100": {
+    "beta": -0.0021,
+    "se": 0.0027,
+    "t": -0.792,
+    "p": 0.4298
+   },
+   "n": 150,
+   "r2": 0.0684
+  },
+  "FG | T+P+sentiment": {
+   "target_shock": {
+    "beta": -0.5815,
+    "se": 0.3078,
+    "t": -1.889,
+    "p": 0.0644
+   },
+   "path_shock": {
+    "beta": -0.5256,
+    "se": 0.295,
+    "t": -1.782,
+    "p": 0.0807
+   },
+   "tone100": {
+    "beta": -1.0129,
+    "se": 0.3813,
+    "t": -2.656,
+    "p": 0.0105
+   },
+   "n": 56,
+   "r2": 0.3277
+  },
+  "FG | T+P+hawkishness": {
+   "target_shock": {
+    "beta": -0.6949,
+    "se": 0.2738,
+    "t": -2.538,
+    "p": 0.0142
+   },
+   "path_shock": {
+    "beta": -0.4344,
+    "se": 0.3748,
+    "t": -1.159,
+    "p": 0.2518
+   },
+   "hawk100": {
+    "beta": -0.0056,
+    "se": 0.0046,
+    "t": -1.222,
+    "p": 0.2271
+   },
+   "n": 56,
+   "r2": 0.2358
+  },
+  "FG | T+P+both": {
+   "target_shock": {
+    "beta": -0.5449,
+    "se": 0.2837,
+    "t": -1.921,
+    "p": 0.0603
+   },
+   "path_shock": {
+    "beta": -0.4637,
+    "se": 0.3,
+    "t": -1.546,
+    "p": 0.1284
+   },
+   "tone100": {
+    "beta": -1.1128,
+    "se": 0.3789,
+    "t": -2.937,
+    "p": 0.005
+   },
+   "hawk100": {
+    "beta": -0.0079,
+    "se": 0.0045,
+    "t": -1.781,
+    "p": 0.0809
+   },
+   "n": 56,
+   "r2": 0.3689
+  }
+ },
+ "R5_mp_zlb_official": {
+  "zlb_2020_2022": {
+   "mp_shock": {
+    "beta": 5.1594,
+    "se": 6.9469,
+    "t": 0.743,
+    "p": 0.4588
+   },
+   "cbi_shock": {
+    "beta": -47.736,
+    "se": 19.8387,
+    "t": -2.406,
+    "p": 0.0173
+   },
+   "mp_x_zlb": {
+    "beta": -73.8115,
+    "se": 34.5744,
+    "t": -2.135,
+    "p": 0.0344
+   },
+   "cbi_x_zlb": {
+    "beta": 69.0443,
+    "se": 84.0721,
+    "t": 0.821,
+    "p": 0.4128
+   },
+   "n": 157,
+   "n_zlb_meetings": 15
+  },
+  "fg_2008_2015 (ZLB-era flag, matches archived n=57)": {
+   "mp_shock": {
+    "beta": 5.5514,
+    "se": 8.7951,
+    "t": 0.631,
+    "p": 0.5289
+   },
+   "cbi_shock": {
+    "beta": -36.8815,
+    "se": 22.3817,
+    "t": -1.648,
+    "p": 0.1015
+   },
+   "mp_x_zlb": {
+    "beta": -1.5887,
+    "se": 10.2823,
+    "t": -0.155,
+    "p": 0.8774
+   },
+   "cbi_x_zlb": {
+    "beta": -51.4555,
+    "se": 67.2489,
+    "t": -0.765,
+    "p": 0.4454
+   },
+   "n": 157,
+   "n_zlb_meetings": 56
+  }
+ }
+}
