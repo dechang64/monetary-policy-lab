@@ -166,17 +166,21 @@ Three implications. First, the flows evidence gives the information effect a
 information, but that investors act on it, moving billions of dollars across
 asset classes. Second, the differential response --- CBI yes, MP no --- implies
 that the information channel operates through portfolio choice rather than
-through mechanical beta exposure: an MP shock moves discount rates, which
-prices incorporate instantly, but gives investors no new reason to change
-allocations; a CBI shock changes the expected distribution of returns across
-classes, which is exactly what an allocation responds to. Third, the unwind
+through mechanical beta exposure: an MP shock moves discount rates --- the channel that, since
+\citet{COCHRANE_2011}, asset pricing treats as the dominant source of
+price variation --- and prices incorporate it instantly, but it gives
+investors no new reason to change allocations; a CBI shock changes the
+expected distribution of returns across classes, which is exactly what an
+allocation responds to. Third, the unwind
 pattern suggests that part of the flow response reflects temporary
 over-allocation --- consistent with slow-moving capital chasing news --- rather
 than a permanent change in target allocations.
 
 \section{Related literature}\label{sec:lit}
 
-Our paper connects three literatures. The first is the measurement of
+Our paper connects three literatures.
+
+\paragraph{Shock measurement.} The first is the measurement of
 monetary-policy shocks. \cite{KUTTNER_2001} established the fed-futures
 surprise methodology; \cite{GURKAYNAK_2005} decomposed announcements into
 policy-path and timing components; \cite{JAROCINSKI_KARADI_2020} added the
@@ -194,9 +198,17 @@ not only the action --- drives their price effects. \cite{BAUER_SWANSON_2023} sh
 ``Fed information effect'' survives --- and strengthens under --- controls for
 the strong pre-FOMC evidence; our statement-based measures are constructed to
 be comparable to theirs, and our flows specification includes their argument
-as a design constraint.
+as a design constraint. Within this strand our contribution is
+positioning: the identification tree --- futures windows,
+heteroskedasticity, SVAR sign restrictions, and the JK decomposition ---
+all recover the policy-path component with high fidelity, but they differ
+in how much of the \emph{information} component they retain. Our flows
+results are an argument that this difference matters downstream: whichever
+component the researcher carries into an outcome regression determines
+what the outcome can show.
 
-The second is the real-economy and portfolio consequences of policy news.
+\paragraph{Portfolio consequences.} The second is the real-economy and
+portfolio consequences of policy news.
 \cite{KROENCKE_2021} document risk-on/risk-off shifts in fund flows around
 FOMC meetings and are the closest paper to ours; our contribution relative to
 theirs is the explicit MP-versus-CBI decomposition (they study the combined
@@ -212,11 +224,16 @@ externalities \citep{COVAL_STAFFORD_2007}, respond to expected returns
 with the ``dumb money'' gradient \citep{FRAZZINI_LAMONT_2008}, are
 shaped by costly search \citep{SIRRI_TUFANO_1998} and by investor
 attention \citep{DA_2011}, compete
-under herding pressure \citep{LOU_POLK_2022}, and aggregate into
+under herding pressure \citep{LOU_POLK_2022}, move aggregate prices in
+the flow--return relationship first documented at the aggregate level by
+\cite{WARTHER_1995}, and aggregate into
 momentum and reversal through a feedback channel
 \citep{VAYANOS_WOOLLEY_2013}; \cite{KOIJEN_YOGO_2019} provide the
 demand-system framework within which class-level flow responses are
-portfolio choices. On the international margin, US monetary policy
+portfolio choices. Our MP null speaks directly to this demand-system
+margin: an action surprise moves prices through the discount rate without
+moving the quantity allocated, which is what a demand-system reading of
+``prices without quantities'' predicts. On the international margin, US monetary policy
 reshapes the global financial system's balance sheet
 \citep{MIRANDA_AGRIPPINO_REY_2020}, and
 \cite{ACOSTA_2026} provide the event-study database that quantifies
@@ -253,7 +270,13 @@ GPT-class models classify FOMC stance near the expert level
 \citep{HANSEN_KAZINNIK_2023}, and topic-model measures of business news
 track the macro state closely \citep{BYBEE_2024} --- both motivate
 treating LLM-based statement scoring as a measurement object worth
-auditing rather than a black box. Our score-compression
+auditing rather than a black box. Our compression result adds a
+regime interaction the benchmark literature does not track: the same
+dictionary that scores adequately in an action-centric regime loses its
+cross-meeting variance exactly when the statement becomes the instrument,
+so dictionary-based findings are regime-bound in a way LLM-based scores
+need not be. What the audit contributes is procedural: a hallucination
+defense specified \emph{ex ante} rather than a post-hoc accuracy claim. Our score-compression
 result (\S\ref{sec:measurement}) --- the dictionary loses most of its
 cross-meeting variance in the transition from forward guidance to
 quantitative easing --- provides a measurement explanation for why tone effects
@@ -416,6 +439,8 @@ Three of our regimes follow this institutional sequence: the forward-guidance wi
 \section{Data}\label{sec:data}
 
 \paragraph{Meetings and shocks.} 161 FOMC announcements, 2006--2026.
+Table~\ref{tab:descriptive} reports moments for the shock, price, tone,
+and flow series.
 High-frequency surprises: fed-funds futures (target), Eurodollar/futures
 (path), from the standard construction. Official MP/CBI: as above. Statement
 text: body-only scrubbed text for all 161 statements; sentiment is
@@ -443,6 +468,37 @@ contain outliers. The panel aggregates to 1,099 fund-month observations
 across seven asset classes (government bonds, corporate bonds, real assets,
 large-cap equity, developed-market equity, emerging-market equity,
 small-cap equity) over 157 meeting months.
+
+\begin{table}[H]
+\centering\small
+\caption{Descriptive statistics}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & Mean & SD & $p_{10}$ & Median & $p_{90}$ & $n$ \\
+\midrule
+\multicolumn{7}{l}{\emph{Panel A: meetings (161 announcements, 2006--2026)}}\\
+Target shock (bp) & $-0.02$ & $0.86$ & $-0.39$ & $0.05$ & $0.47$ & 161\\
+Path shock (bp) & $-0.02$ & $0.83$ & $-0.95$ & $0.04$ & $0.96$ & 161\\
+Official MP shock & $-0.005$ & $0.045$ & $-0.049$ & $0.000$ & $0.040$ & 161\\
+Official CBI shock & $-0.001$ & $0.013$ & $-0.008$ & $0.000$ & $0.007$ & 161\\
+CRSP VW same-day return (\%) & $0.33$ & $1.32$ & $-1.04$ & $0.08$ & $1.80$ & 150\\
+Statement sentiment (tone100) & $3.0$ & $1.0$ & & $2.8$ & & 161\\
+LLM hawkishness ($-100$ to $+100$) & $-9.8$ & $47.5$ & & $-5.0$ & & 161\\
+\midrule
+\multicolumn{7}{l}{\emph{Panel B: class-month flows (\% of lagged TNA)}}\\
+Government bonds & $0.61$ & $2.84$ & $-1.49$ & $0.18$ & $2.62$ & 245\\
+Corporate bonds & $0.16$ & $1.10$ & $-0.71$ & $0.34$ & $0.97$ & 245\\
+Real assets & $0.11$ & $1.03$ & $-0.71$ & $0.11$ & $0.92$ & 245\\
+Large-cap equity & $-0.23$ & $0.29$ & $-0.60$ & $-0.22$ & $0.14$ & 245\\
+Developed-market equity & $0.14$ & $0.53$ & $-0.34$ & $0.13$ & $0.62$ & 245\\
+Emerging-market equity & $0.38$ & $1.13$ & $-0.62$ & $0.26$ & $1.36$ & 245\\
+Small-cap equity & $-0.07$ & $0.31$ & $-0.42$ & $-0.08$ & $0.28$ & 245\\
+\midrule
+\multicolumn{7}{p{.92\linewidth}}{\footnotesize \emph{Note:} Shocks and returns from the meeting-level dataset merged with the official \jk{} update; class flows are dollar flow divided by lagged TNA, $\times 100$, per class-month. Dictionary sentiment is compressed relative to the LLM score (SD $1.0$ vs.\ $47.5$) --- the score-compression result of Section~\ref{sec:measurement} visible in the raw moments. $n$ for returns is 150 because same-day CRSP returns are unavailable for a subset of early meetings; those meetings are coded missing under the sign rule (Section~\ref{sec:robustness}).}\\
+\bottomrule
+\end{tabular}
+\label{tab:descriptive}
+\end{table}
 
 \paragraph{One name, one definition}\label{one-name-one-definition}
 
@@ -540,7 +596,7 @@ Developed-market equity & +7.43 & +2.38 \\
 Emerging-market equity & +9.27$^{*}$ & +7.76 \\
 Small-cap equity & +5.63$^{*}$ & +3.05$^{***}$ \\
 \midrule
-\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} HC1 standard errors; $n = 157$ class-months per class. Dependent variable: class flow (\% of lagged TNA) on the official CBI shock. Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. *** $p<.01$, ** $p<.05$, * $p<.10$.}\\
+\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} HC1 standard errors; $n = 157$ class-months per class. Dependent variable: class flow (\% of lagged TNA) on the official CBI shock. Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. Cross-class reading: the response concentrates at the two ends of the ladder --- the safe rung loses ($-43.1^{**}$) and the risky equity rungs gain --- while intermediate classes absorb little, consistent with a barbell reallocation rather than a uniform tilt. *** $p<.01$, ** $p<.05$, * $p<.10$.}\\
 \bottomrule
 \end{tabular}
 \label{tab:h4grid}
@@ -655,7 +711,7 @@ Sentiment alone & -1.01$^{**}$ (0.010) & --- \\
 Hawkishness alone & --- & -0.56 (0.227) \\
 Both in the race & -1.11$^{***}$ (0.005) & -0.79$^{*}$ (0.081) \\ \\
 \midrule
-\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} Dependent variable: same-day CRSP value-weighted return; controls: target and path surprises. HC1 standard errors; $n=56$ FG meetings. Hawkishness rescaled to tone100 units (per 100 score points). *** $p<.01$, ** $p<.05$, * $p<.10$.} \\
+\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} Dependent variable: same-day CRSP value-weighted return; controls: target and path surprises. HC1 standard errors; $n=56$ FG meetings. Hawkishness rescaled to tone100 units (per 100 score points). Reading: the race is not a contest between good and bad measures --- the LLM score is the sharper directional measure (Table~\ref{tab:measures}) yet still loses, so the FG-period price response loads on the \emph{breadth} of the statement's assessment, not its direction. *** $p<.01$, ** $p<.05$, * $p<.10$.} \\
 \bottomrule
 \end{tabular}
 \label{tab:horse}
@@ -831,7 +887,7 @@ Month after & Institutional & $-31.2^{**}$ ($p=.021$) & $+5.07^{***}$ ($p=.003$)
 Diff (post $-$ same) & Retail & $+35.4^{**}$ ($p=.040$) & $-3.55$ ($p=.096$) \\
 Diff (post $-$ same) & Institutional & $+20.3$ ($p=.373$) & $-1.34$ ($p=.611$) \\
 \midrule
-\multicolumn{4}{p{.9\linewidth}}{\footnotesize \emph{Note:} Gov CBI from the government-bond cross-section (HC1, $n\approx157$); Risk$\times$CBI from the pooled ladder panel (month-clustered). Institutional share classes hold 59.4\% of sample TNA (test~4). ** $p<.05$, *** $p<.01$.}\\
+\multicolumn{4}{p{.9\linewidth}}{\footnotesize \emph{Note:} Gov CBI from the government-bond cross-section (HC1, $n\approx157$); Risk$\times$CBI from the pooled ladder panel (month-clustered). Institutional share classes hold 59.4\% of sample TNA (test~4). Two-speed reading (Proposition~4): institutions execute the reallocation on announcement; retail is a net \emph{supplier} of safe-asset funds on announcement day ($-32.8$) and a net demander two months out ($+35.4^{**}$) --- slow money leaving government bonds late, not slow money chasing risk. ** $p<.05$, *** $p<.01$.}\\
 \bottomrule
 \end{tabular}
 \label{tab:investor}
@@ -860,7 +916,7 @@ same & +5.28$^{***}$ (1.86) & -0.07 (0.09) \\
 post & +3.45$^{***}$ (1.24) & +0.04 (0.05) \\
 diff & -1.79 (1.98) & +0.11$^{*}$ (0.05) \\
 \midrule
-\multicolumn{3}{p{.85\linewidth}}{\footnotesize \emph{Note:} Month-clustered standard errors in parentheses, $n=1{,}099$. The sign-rule diff coefficient is small but noisy-positive --- consistent with \S\ref{sec:robustness}, where the sign-rule flow grid fails every multiple-testing correction.}\\
+\multicolumn{3}{p{.85\linewidth}}{\footnotesize \emph{Note:} Month-clustered standard errors in parentheses, $n=1{,}099$; the grid behind the sign-rule column is Table~\ref{tab:multiple} (42 tests, none surviving correction), so its coefficients should be read as a fragile baseline, not a competing estimate. The sign-rule diff coefficient is small but noisy-positive --- consistent with \S\ref{sec:robustness}, where the sign-rule flow grid fails every multiple-testing correction.}\\
 \bottomrule
 \end{tabular}
 \label{tab:se}
@@ -1250,6 +1306,9 @@ Cieslak, A., and Pang, H. (2021). Common shocks in stocks and bonds. \emph{Journ
 \bibitem[Da et al.(2011)]{DA_2011}
 Da, Z., Engelberg, J., and Gao, P. (2011). In search of attention. \emph{Journal of Finance}, 66(5), 1461--1499.
 
+\bibitem[Cochrane(2011)]{COCHRANE_2011}
+Cochrane, J.~H. (2011). Presidential address: Discount rates. \emph{Journal of Finance}, 66(4), 1047--1108.
+
 \bibitem[Curti and Kazinnik(2023)]{CURTI_KAZINNIK_2023}
 Curti, F., and Kazinnik, S. (2023). Let's face it: Quantifying the impact of nonverbal communication in FOMC press conferences. \emph{Journal of Monetary Economics}, 139, 110--126.
 
@@ -1321,6 +1380,9 @@ Tetlock, P.~C. (2007). Giving content to investor sentiment: The role of media i
 
 \bibitem[Uhlig(2005)]{UHLIG_2005}
 Uhlig, H. (2005). What are the effects of monetary policy on output? Results from an agnostic identification procedure. \emph{Journal of Monetary Economics}, 52(2), 381--419.
+
+\bibitem[Warther(1995)]{WARTHER_1995}
+Warther, V.~A. (1995). Aggregate mutual fund flows and security returns. \emph{Journal of Financial Economics}, 39(2--3), 209--235.
 
 \bibitem[Vayanos and Woolley(2013)]{VAYANOS_WOOLLEY_2013}
 Vayanos, D., and Woolley, P. (2013). An institutional theory of momentum and reversal. \emph{Review of Financial Studies}, 26(5), 1447--1480.
