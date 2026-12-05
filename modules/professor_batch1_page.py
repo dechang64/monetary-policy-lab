@@ -35,7 +35,7 @@ def render():
              "portfolio reallocation across seven asset classes. Tone and "
              "sentiment serve as cross-checks on what the market prices, "
              "not as the paper's contribution.")
-        st.caption("Jarociński (2024) official update MP_pm/CBI_pm as the primary "
+    st.caption("Jarociński (2024) official update MP_pm/CBI_pm as the primary "
                "specification · month-clustered SEs on the pooled ladder "
                "panel · HC1 on class cross-sections · archived payload "
                "`results/professor_batch1.json`")
