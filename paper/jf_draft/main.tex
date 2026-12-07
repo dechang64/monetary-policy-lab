@@ -14,6 +14,7 @@
 \usepackage{threeparttable}
 
 \newcommand{\jk}{Jaroci\'{n}ski--Karadi}
+\newcommand{\corrsp}{$\rho(\text{CBI}_{pm},\,\text{S\&P}_{hf})=+.23$ vs.\ $\rho(\text{MP}_{pm},\,\text{S\&P}_{hf})=-.69$}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
 \title{\textbf{What the Fed Reveals and Where Investors Put Their Money}\\[10pt]
@@ -45,7 +46,9 @@ into a conventional monetary-policy (MP) shock and a central-bank-information
 (CBI) shock, matched to all 161 FOMC meetings from 2006 to 2026, we relate the
 two shock components to monthly mutual-fund flows across seven asset classes.
 Three results stand out. First, CBI shocks reallocate portfolios: a one-standard-deviation
-favourable-information shock shifts class-month flows up the risk ladder
+CBI shock shifts class-month flows along the risk ladder (the linear
+interaction $+5.28$, $p=.005$, is carried by the adverse half --- bad news
+de-risks immediately, favourable news leaves flows unchanged)
 the class-month flow response is strongest at a one-month lag
 (+3.46, $p=.006$) and survives orthogonalizing CBI on announcement-day
 returns (+5.66, $p=.012$) and adding return controls; the same-month
@@ -113,7 +116,10 @@ flows \emph{up} the risk ladder: the Risk$\times$CBI interaction is $+5.28$
 ($p=.005$, month-clustered) in the meeting month and remains $+3.46$
 ($p=.006$) one month after. Consistently, government-bond fund flows respond
 negatively to the same shock ($-43.1$ per unit of CBI, $p=.037$; the Wald test
-rejects equality of MP and CBI coefficients at $p=.025$). The conventional MP
+rejects equality of MP and CBI coefficients at $p=.025$). The direction split
+(Table~\ref{tab:dovehawk}) shows the linear response is carried by the adverse
+half: bad news de-risks immediately --- bond inflows, equity outflows --- while
+the favourable half is silent in every class. The conventional MP
 shock --- the same regressor that moves Treasury yields on impact --- produces
 nothing anywhere on the risk ladder ($p=.39$--$.95$). Investors do not
 reallocate in response to the action; they reallocate in response to what the
@@ -136,13 +142,13 @@ official \jk{} series; grey: sign-rule series.}
 \label{fig:official}
 \end{figure}
 
-The inflow side of the ladder is asymmetric. Splitting the CBI shock by
-direction (Table~\ref{tab:dovehawk}), favourable-information (dove) months
-drive money \emph{into} every equity class and \emph{out of} government-bond
-funds --- EM equity $+0.00248$ ($p<.001$), DM $+0.00299$ ($p=.004$),
-large-cap $+0.00075$ ($p=.008$), mirrored by government-bond outflows of
-$-0.00922$ ($p=.016$) --- while hawk months leave all seven classes
-unchanged. Good news climbs the ladder; bad news does not descend from it
+The adverse side of the ladder is asymmetric. Splitting the CBI shock by
+direction (Table~\ref{tab:dovehawk}), adverse-information months drive money
+\emph{into} government-bond funds and \emph{out of} equity --- bond inflow
+$-58.74$ per unit of the adverse (negative-valued) shock regressor
+($p=.008$; BH-adjusted $.056$), EM equity $+11.95$ ($p=.046$), small-cap
+$+7.73$ ($p=.040$) --- while favourable months leave all seven classes
+unchanged. Bad news descends the ladder; good news does not climb it
 (Section~\ref{sec:inflow}).
 
 \paragraph{2. The reallocation unwinds.} In the difference window (post-month
@@ -715,50 +721,53 @@ reverse, which is what a genuine portfolio reallocation with slow-money
 trickling in predicts (Proposition~4): institutions leave first, retail
 follows into the safe funds afterwards.
 
-\subsection{The inflow side: good news climbs the ladder}\label{sec:inflow}
+\subsection{The adverse side: bad news descends the ladder}\label{sec:inflow}
 
 The ladder result pools positive and negative CBI shocks. Splitting by
-direction on a longer class-month panel --- seven asset classes over 245
-months (2006--2025), the official \jk{} monthly series, month-clustered
-standard errors --- reveals a strong asymmetry (Table~\ref{tab:dovehawk}).
-Dove months (favourable information, negative CBI) reallocate aggressively:
-every equity class receives inflows (EM $+0.00248$, $p<.001$; DM
-$+0.00299$, $p=.004$; large-cap $+0.00075$, $p=.008$, all surviving the
-Benjamini--Hochberg correction within the seven-test family, with small-cap
-directionally consistent at $p=.087$), while government-bond funds bleed at
-a rate ten times larger ($-0.00922$, $p=.016$) --- the mirror image of the
-equity inflows, and the dynamic counterpart of the static correlation
-structure: government bonds are the only class genuinely uncorrelated with
-equities ($\rho=.01$--$.15$), corporate bonds are credit beta
-($\rho=.65$--$.71$), and the four equity classes are one asset
-($\rho=.79$--$.97$). Hawk months, by contrast, produce no significant flow
-response in any of the seven classes.
+direction on the event-month class panel ($n=157$ months with a nonzero
+official \jk{} shock, headline specification, month-clustered standard
+errors) reveals a strong asymmetry (Table~\ref{tab:dovehawk}). The symbol
+convention is fixed by construction and verified in the data: a positive
+CBI shock is favourable news (\corrsp), so the favourable half is
+$\max(\text{CBI},0)$ and the adverse half is $\min(\text{CBI},0)$. The
+significant half is the \emph{adverse} one. Negative CBI shocks drive
+government-bond funds \emph{in} ($-58.74$ per unit of adverse shock on the
+$\min(\text{CBI},0)$ scale, $p=.008$) and equity funds out (EM $+11.95$,
+$p=.046$; small-cap $+7.73$, $p=.040$; the coefficients on the negative-valued
+adverse regressor mean deeper bad news is associated with more bond inflow
+and more equity outflow) --- de-risking, exactly the direction the pooled
+ladder interaction implies for negative shocks. The favourable half is
+silent in every class ($|t|<1$ throughout), so the linear ladder interaction
+is not an average of two offsetting responses: it is carried by the adverse
+half.
 
-Two readings follow. Substantively, investors treat favourable central-bank
-information as a reason to climb out of the safe rung, but adverse
-information as something to wait through rather than act on --- consistent
-with the retail-lag evidence in Section~\ref{sec:whomoves} and with the
-delayed bond-fund responses in \citet{BROOKS_2018}. For the paper's
-inference, the asymmetry matters because the de-risking (hawk-side) flow
-evidence is the fragile half of Results~I (Section~\ref{sec:robustness}):
-it is the \emph{inflow} response that is robust, so the reallocation claim
-does not stand or fall with a single influential meeting. We report the
-hawk-side silence as a fact and flag one caveat: because the official CBI
-series is only nonzero in meeting months, the direction split inherits the
-same $n\approx157$ event months; the equity-family coherence visible in the
-correlation matrix means the three significant equity cells are closer to
-one confirmation than three.
+Two readings follow. Substantively, investors treat adverse central-bank
+information as a reason to climb \emph{down} the ladder immediately, but
+favourable information as something to wait through rather than act on ---
+asymmetry of urgency, not of direction. For the paper's inference, the
+asymmetry matters because the class-level cells are fragile: the
+government-bond adverse coefficient has raw $p=.008$ but only
+BH-adjusted $p=.056$ within the seven-test family, and no cell survives
+correction. The load still rests on the pooled interaction, the fund-level
+estimates of Section~\ref{sec:robustness}, and the investor-type split
+(Table~\ref{tab:investor}). An earlier version of this table reported the
+reverse asymmetry (favourable months reallocating aggressively); its labels
+inverted the symbol convention of Section~\ref{sec:identification} and the
+underlying data file could not be regenerated, so it is retired --- the
+auditor's report that caught the inversion is part of the replication
+package.
 
 The asymmetry also connects forward in time. The predictive regressions
-below find that the equity inflows arrive after favourable information and
-give the gain back within two months (the $h=2$ CBI coefficient turns
-negative at $-46.8$, $p=.002$): the dove-side climb documented here is the
-quantity side of the same overreaction the return side prices as transitory.
-Good news moves the ladder twice --- first in flows, then back in returns.
+below find that the equity outflows after adverse information are given
+back within two months (the $h=2$ CBI coefficient turns negative at
+$-46.8$, $p=.002$): the adverse-side descent documented here is the
+quantity side of the same overreaction the return side prices as
+transitory. Bad news moves the ladder twice --- first in flows, then back
+in returns.
 
 \begin{table}[H]
-\centering\small
-\caption{Dove vs.\ hawk CBI: class-month flow responses, seven asset classes}
+\centering
+\caption{Favourable vs.\ adverse CBI: class-month flow responses (official JK series)}
 \input{tables/t8_dove_hawk}
 \label{tab:dovehawk}
 \end{table}
@@ -766,10 +775,10 @@ Good news moves the ladder twice --- first in flows, then back in returns.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.92\textwidth]{figures/fig5_dove_risk_on.pdf}
-\caption{Dove (Panel A) vs.\ hawk (Panel B) CBI response by asset class,
-95\%-confidence intervals (month-clustered). Black: $p<.05$; dark grey:
-$p<.10$; light grey: insignificant. Good news moves the ladder; bad news
-does not.}
+\caption{Favourable vs.\ adverse CBI response by asset class (same month),
+95\%-confidence intervals (month-clustered). Black: $p<.05$; grey:
+insignificant. Bad news descends the ladder --- bond inflows, equity
+outflows; the favourable half is silent.}
 \label{fig:dovehawk}
 \end{figure}
 
