@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "panel": "v8 class-month, event months (official JK), headline spec (controls), month-clustered",
+  "symbol_convention": "positive CBI = favourable news (corr(CBI_pm,SP500_hf)=+.23, corr(MP_pm,SP500_hf)=-.69)",
+  "labels": "favourable = max(CBI,0); adverse = min(CBI,0)",
+  "replaces": "flow_class_response_v1.json (retired: no surviving script, N mismatch, units inconsistent)"
+ },
+ "results": [
+  {
+   "asset_class": "government_bonds",
+   "risk": 1,
+   "window": "same",
+   "shock": "favourable",
+   "beta": -3.064,
+   "se": 40.307,
+   "p": 0.9395,
+   "n": 157
+  },
+  {
+   "asset_class": "government_bonds",
+   "risk": 1,
+   "window": "same",
+   "shock": "adverse",
+   "beta": -58.745,
+   "se": 21.864,
+   "p": 0.008,
+   "n": 157
+  },
+  {
+   "asset_class": "government_bonds",
+   "risk": 1,
+   "window": "post",
+   "shock": "favourable",
+   "beta": -12.215,
+   "se": 37.402,
+   "p": 0.7444,
+   "n": 158
+  },
+  {
+   "asset_class": "government_bonds",
+   "risk": 1,
+   "window": "post",
+   "shock": "adverse",
+   "beta": -30.697,
+   "se": 9.641,
+   "p": 0.0018,
+   "n": 158
+  },
+  {
+   "asset_class": "corporate_bonds",
+   "risk": 2,
+   "window": "same",
+   "shock": "favourable",
+   "beta": 4.262,
+   "se": 15.844,
+   "p": 0.7883,
+   "n": 157
+  },
+  {
+   "asset_class": "corporate_bonds",
+   "risk": 2,
+   "window": "same",
+   "shock": "adverse",
+   "beta": 13.436,
+   "se": 13.169,
+   "p": 0.3092,
+   "n": 157
+  },
+  {
+   "asset_class": "corporate_bonds",
+   "risk": 2,
+   "window": "post",
+   "shock": "favourable",
+   "beta": -12.003,
+   "se": 13.384,
+   "p": 0.3712,
+   "n": 158
+  },
+  {
+   "asset_class": "corporate_bonds",
+   "risk": 2,
+   "window": "post",
+   "shock": "adverse",
+   "beta": 1.362,
+   "se": 10.273,
+   "p": 0.8947,
+   "n": 158
+  },
+  {
+   "asset_class": "real_assets",
+   "risk": 3,
+   "window": "same",
+   "shock": "favourable",
+   "beta": -7.965,
+   "se": 15.242,
+   "p": 0.602,
+   "n": 157
+  },
+  {
+   "asset_class": "real_assets",
+   "risk": 3,
+   "window": "same",
+   "shock": "adverse",
+   "beta": -0.006,
+   "se": 17.319,
+   "p": 0.9997,
+   "n": 157
+  },
+  {
+   "asset_class": "real_assets",
+   "risk": 3,
+   "window": "post",
+   "shock": "favourable",
+   "beta": 9.04,
+   "se": 14.205,
+   "p": 0.5254,
+   "n": 158
+  },
+  {
+   "asset_class": "real_assets",
+   "risk": 3,
+   "window": "post",
+   "shock": "adverse",
+   "beta": -3.095,
+   "se": 7.449,
+   "p": 0.6784,
+   "n": 158
+  },
+  {
+   "asset_class": "large_cap_equity",
+   "risk": 4,
+   "window": "same",
+   "shock": "favourable",
+   "beta": -2.309,
+   "se": 3.496,
+   "p": 0.5099,
+   "n": 157
+  },
+  {
+   "asset_class": "large_cap_equity",
+   "risk": 4,
+   "window": "same",
+   "shock": "adverse",
+   "beta": 4.969,
+   "se": 2.882,
+   "p": 0.0867,
+   "n": 157
+  },
+  {
+   "asset_class": "large_cap_equity",
+   "risk": 4,
+   "window": "post",
+   "shock": "favourable",
+   "beta": -6.369,
+   "se": 3.724,
+   "p": 0.0892,
+   "n": 158
+  },
+  {
+   "asset_class": "large_cap_equity",
+   "risk": 4,
+   "window": "post",
+   "shock": "adverse",
+   "beta": -0.042,
+   "se": 1.898,
+   "p": 0.9822,
+   "n": 158
+  },
+  {
+   "asset_class": "developed_market_equity",
+   "risk": 5,
+   "window": "same",
+   "shock": "favourable",
+   "beta": 3.265,
+   "se": 6.557,
+   "p": 0.6192,
+   "n": 157
+  },
+  {
+   "asset_class": "developed_market_equity",
+   "risk": 5,
+   "window": "same",
+   "shock": "adverse",
+   "beta": 9.502,
+   "se": 7.266,
+   "p": 0.1929,
+   "n": 157
+  },
+  {
+   "asset_class": "developed_market_equity",
+   "risk": 5,
+   "window": "post",
+   "shock": "favourable",
+   "beta": -2.932,
+   "se": 4.172,
+   "p": 0.4832,
+   "n": 158
+  },
+  {
+   "asset_class": "developed_market_equity",
+   "risk": 5,
+   "window": "post",
+   "shock": "adverse",
+   "beta": 4.144,
+   "se": 4.496,
+   "p": 0.3581,
+   "n": 158
+  },
+  {
+   "asset_class": "emerging_market_equity",
+   "risk": 6,
+   "window": "same",
+   "shock": "favourable",
+   "beta": 3.509,
+   "se": 13.792,
+   "p": 0.7995,
+   "n": 157
+  },
+  {
+   "asset_class": "emerging_market_equity",
+   "risk": 6,
+   "window": "same",
+   "shock": "adverse",
+   "beta": 11.946,
+   "se": 5.931,
+   "p": 0.0457,
+   "n": 157
+  },
+  {
+   "asset_class": "emerging_market_equity",
+   "risk": 6,
+   "window": "post",
+   "shock": "favourable",
+   "beta": -13.439,
+   "se": 12.707,
+   "p": 0.2919,
+   "n": 158
+  },
+  {
+   "asset_class": "emerging_market_equity",
+   "risk": 6,
+   "window": "post",
+   "shock": "adverse",
+   "beta": 14.681,
+   "se": 9.416,
+   "p": 0.121,
+   "n": 158
+  },
+  {
+   "asset_class": "small_cap_equity",
+   "risk": 7,
+   "window": "same",
+   "shock": "favourable",
+   "beta": 0.362,
+   "se": 4.48,
+   "p": 0.9356,
+   "n": 157
+  },
+  {
+   "asset_class": "small_cap_equity",
+   "risk": 7,
+   "window": "same",
+   "shock": "adverse",
+   "beta": 7.733,
+   "se": 3.733,
+   "p": 0.04,
+   "n": 157
+  },
+  {
+   "asset_class": "small_cap_equity",
+   "risk": 7,
+   "window": "post",
+   "shock": "favourable",
+   "beta": 1.831,
+   "se": 2.88,
+   "p": 0.5259,
+   "n": 158
+  },
+  {
+   "asset_class": "small_cap_equity",
+   "risk": 7,
+   "window": "post",
+   "shock": "adverse",
+   "beta": 3.719,
+   "se": 1.374,
+   "p": 0.0076,
+   "n": 158
+  }
+ ]
+}
