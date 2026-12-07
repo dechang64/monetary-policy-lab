@@ -175,9 +175,10 @@ def ols_cov(d, xs, g1, g2, wcol=None):
         out[nm] = entry
     return out
 
-def build_panel(df, jm, shift):
+def build_panel(df, jm, shift, wins="p99"):
     """shift=0: same month; shift=1: flow taken from the month AFTER the shock.
-    Module-level so it can be unit-tested without a WRDS connection."""
+    wins: weight winsorization quantile ('p99', 'p999', None). The class-level
+    aggregate does NOT winsorize, so wins=None is the micro counterpart."""
     cols = ["crsp_fundno", "month", "month_id", "risk", "flow_pct", "mtna_prev"]
     if shift == 0:
         e = df[df["month_id"].isin(jm.index)][cols].copy()
@@ -191,12 +192,15 @@ def build_panel(df, jm, shift):
     e["risk_x_cbi"] = e["risk"] * e["cbi_jk"]
     e["risk_x_mp"] = e["risk"] * e["mp_jk"]
     e["month_id"] = e["month_id"].astype(str)
-    # lag-TNA weight (millions), winsorized at the 99th pct so a few giants
-    # cannot carry the WLS alone; top-weight share reported for honesty
+    # lag-TNA weight (millions)
     w = pd.to_numeric(e["mtna_prev"], errors="coerce")
     e["w"] = w.where(w > 0).fillna(w.quantile(0.5))
-    q99 = e["w"].quantile(0.99)
-    e["w"] = e["w"].clip(upper=q99)
+    if wins == "p99":
+        e["w"] = e["w"].clip(upper=e["w"].quantile(0.99))
+    elif wins == "p999":
+        e["w"] = e["w"].clip(upper=e["w"].quantile(0.999))
+    elif wins is not None:
+        raise ValueError(f"unknown wins={wins}")
     e["w"] = e["w"] / e["w"].mean()
     # defensive dropna: a single NaN would poison bincount group means
     e = e.dropna(subset=["y", "risk_x_cbi", "risk_x_mp", "crsp_fundno", "month_id", "w"])
@@ -246,28 +250,29 @@ def main():
         out["fe_fund_month_twoway"][wn] = res
         print(f"[FE {wn}] risk_x_cbi: {res['risk_x_cbi_d']}", flush=True)
 
-    # 1b. TNA-weighted WLS (same spec) --
-    #     the class-level aggregate is TNA-weighted, so unweighted fund OLS is
-    #     NOT its micro counterpart. This is the decisive comparison.
-    #     FWL for WLS with FE: absorb FE with WEIGHTED group means, then WLS
-    #     regression on the demeaned variables (X'WX). Verified against
-    #     statsmodels WLS with explicit dummies (mock, tolerance 0.05).
+    # 1b. TNA-weighted WLS (same spec) at three winsorization levels --
+    #     the class-level aggregate is TNA-weighted and NOT winsorized, so
+    #     wins=None is the exact micro counterpart. If the ladder lives in the
+    #     giants, only wins=None recovers it.
     out["fe_fund_month_twoway_wls"] = {}
-    for wn, sh in [("same", 0), ("post", 1)]:
-        d = build_panel(df, jm, sh)
-        wv = d["w"].to_numpy(float)
-        d["y_d"], _ = demean_twoway(d["y"].to_numpy(float), d["crsp_fundno"], d["month_id"], w=wv)
-        for x in X:
-            d[f"{x}_d"], _ = demean_twoway(d[x].to_numpy(float), d["crsp_fundno"], d["month_id"], w=wv)
-        d["y"] = d["y_d"]
-        res = ols_cov(d, [f"{x}_d" for x in X], d["crsp_fundno"], d["month_id"], wcol="w")
-        out["fe_fund_month_twoway_wls"][wn] = res
-        # weight concentration for honesty
-        ww = d["w"].sort_values(ascending=False)
-        out["wls_weight_concentration"] = {
-            "top1pct_weight_share": round(float(ww.iloc[:max(1, len(ww)//100)].sum() / ww.sum()), 4)}
-        print(f"[FE-WLS {wn}] risk_x_cbi: {res['risk_x_cbi_d']} | top1% weight share: "
-              f"{out['wls_weight_concentration']['top1pct_weight_share']}", flush=True)
+    out["wls_weight_concentration"] = {}
+    for wins in ("p99", "p999", None):
+        key = wins or "none"
+        out["fe_fund_month_twoway_wls"][key] = {}
+        for wn, sh in [("same", 0), ("post", 1)]:
+            d = build_panel(df, jm, sh, wins=wins)
+            wv = d["w"].to_numpy(float)
+            d["y_d"], _ = demean_twoway(d["y"].to_numpy(float), d["crsp_fundno"], d["month_id"], w=wv)
+            for x in X:
+                d[f"{x}_d"], _ = demean_twoway(d[x].to_numpy(float), d["crsp_fundno"], d["month_id"], w=wv)
+            d["y"] = d["y_d"]
+            res = ols_cov(d, [f"{x}_d" for x in X], d["crsp_fundno"], d["month_id"], wcol="w")
+            out["fe_fund_month_twoway_wls"][key][wn] = res
+            ww = d["w"].sort_values(ascending=False)
+            out["wls_weight_concentration"][key] = round(
+                float(ww.iloc[:max(1, len(ww)//100)].sum() / ww.sum()), 4)
+            print(f"[FE-WLS wins={key} {wn}] risk_x_cbi: {res['risk_x_cbi_d']} | top1% share: "
+                  f"{out['wls_weight_concentration'][key]}", flush=True)
 
     # 2. leave-one-MEETING-out on the interaction (DFBETAS diagnostic)
     e = build_panel(df, jm, 0)
