@@ -638,7 +638,7 @@ Developed-market equity & +7.43 & +2.38 \\
 Emerging-market equity & +9.27$^{*}$ & +7.76 \\
 Small-cap equity & +5.63$^{*}$ & +3.05$^{***}$ \\
 \midrule
-\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} HC1 standard errors; $n = 157$ class-months per class. Dependent variable: class flow (\% of lagged TNA) on the official CBI shock. Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. Cross-class reading: the response concentrates at the two ends of the ladder --- the safe rung loses ($-43.1^{**}$) and the risky equity rungs gain --- while intermediate classes absorb little, consistent with a barbell reallocation rather than a uniform tilt. *** $p<.01$, ** $p<.05$, * $p<.10$.}\\
+\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} HC1 standard errors; $n = 157$ class-months per class. Dependent variable: class flow (\% of lagged TNA) on the official CBI shock. Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. Cross-class reading: the response concentrates at the two ends of the ladder --- the safe rung loses ($-43.1^{**}$) and the risky equity rungs gain --- while intermediate classes absorb little, consistent with a barbell reallocation rather than a uniform tilt. **Multiple testing, stated plainly:** none of the 21 CBI coefficients (7 classes $\times$ 3 windows) survives Holm or Benjamini--Hochberg correction, and the raw-sign pattern is not orderly (Spearman rank correlation with the ladder: $.07$ same, $.61$ post; equity classes positive in $5/6$ same-month cells). Each cell has $n=157$ and HC1 standard errors, so per-class power is low by construction; the quantitative claim of the paper rests on the pooled ladder interaction (Table~\ref{tab:official}), the permutation test on it, and the investor-type split (Table~\ref{tab:investor}) --- not on this grid, which is displayed for transparency. *** $p<.01$, ** $p<.05$, * $p<.10$.}\\
 \bottomrule
 \end{tabular}
 \label{tab:h4grid}
@@ -957,7 +957,19 @@ standard errors (Table~\ref{tab:multiple}). We flag this honestly: the
 sign-rule flow grid is dead as an evidentiary basis, and the paper's flow
 claims rest exclusively on the official-series specifications of
 Table~\ref{tab:official} --- which are three pre-registered, theory-derived
-coefficients, not a grid.
+coefficients, not a grid. The same discipline applied to the official
+series: of its 21 class-level CBI coefficients, none survives Holm or BH
+either (4 raw $p<.05$, versus $\approx1$ expected by chance; direction
+consistency with the ladder is weak, Spearman $.07$ same / $.61$ post).
+The official series is not exempted from the correction --- but the
+quantitative claim does not rest on its per-class grid either. What
+carries the load is the pooled ladder interaction (one pre-registered
+test on $n=1{,}099$ observations, $p=.005$ month-clustered, $p=.047$ wild
+bootstrap), its permutation distribution ($p=.0024$ on the post-month
+coefficient), and the investor-type split (Table~\ref{tab:investor}),
+which is the paper's sharpest evidence precisely because it is a single
+pre-specified contrast. Per-class cells have $n=157$ each and are
+displayed for transparency, not as independent confirmations.
 
 \paragraph{Beta measurement.} Replacing the risk rank with downside/upside
 beta splits, continuous betas, and rolling betas leaves every interaction
