@@ -65,8 +65,8 @@ def fund_wls(df, jk_map, label):
     e["risk_x_cbi"] = e["risk"] * e["month_id"].map(jk_map["cbi_jk"]).astype(float)
     e["risk_x_mp"] = e["risk"] * e["month_id"].map(jk_map["mp_jk"]).astype(float)
     e["month_id"] = e["month_id"].astype(str)
-    e = e.dropna(subset=["y", "risk_x_cbi", "risk_x_mp", "mtna_prev"])
-    e["w"] = e["mtna_prev"].astype(float); e["w"] = e["w"] / e["w"].mean()
+    e = e.dropna(subset=["y", "risk_x_cbi", "risk_x_mp", "mtna_lag"])
+    e["w"] = e["mtna_lag"].astype(float); e["w"] = e["w"] / e["w"].mean()
     wv = e["w"].to_numpy(float)
     e["y_d"], _ = F.demean_twoway(e["y"].to_numpy(float), e["crsp_fundno"], e["month_id"], w=wv)
     for x in ("risk_x_cbi", "risk_x_mp"):
