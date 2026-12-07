@@ -66,7 +66,14 @@ def load_fund_panel(arg):
     m = mret.merge(sm_[["crsp_fundno","begdt","enddt","asset_class"]], on="crsp_fundno", how="inner")
     m["caldt"] = pd.to_datetime(m["caldt"]); m["begdt"] = pd.to_datetime(m["begdt"]); m["enddt"] = pd.to_datetime(m["enddt"])
     m = m[(m["caldt"] >= m["begdt"]) & (m["caldt"] <= m["enddt"])].sort_values(["crsp_fundno","caldt"])
+    # --- pipeline-matched continuity filter (flow_server_agg.py):
+    # keep a fund-month only if the previous record for that fund is within 3
+    # calendar months (first record dropped, like SQL's m.prev_month IS NOT NULL) ---
+    m["prev_caldt"] = m.groupby("crsp_fundno")["caldt"].shift(1)
+    gap = (m["caldt"].dt.to_period("M").astype(int) - m["prev_caldt"].dt.to_period("M").astype(int))
+    m = m[(gap >= 1) & (gap <= 3)]
     m["mtna_lag"] = m.groupby("crsp_fundno")["mtna"].shift(1)
+    m = m[m["mtna_lag"] > 0]
     m["mret"] = pd.to_numeric(m["mret"], errors="coerce")
     # fund-level dollar flow: mtna_t - mtna_{t-1} * (1 + mret_t), % of lagged TNA
     m["fund_flow_dollar"] = m["mtna"] - m["mtna_lag"] * (1 + m["mret"].fillna(0))
@@ -146,15 +153,15 @@ def main():
     H2_X = ["mp_jk","cbi_jk"] + CONTROLS
     H1_X = ["mp_jk","cbi_jk","risk_x_mp","risk_x_cbi"] + CONTROLS
     out = {"meta": {"mode": "wrds" if arg.wrds else "local",
-                    "note": "Fund-level sensitivity battery on the official JK series. H2 = gov-bond class flow on MP/CBI (HC1 + month-clustered); H1 = pooled ladder with Risk x shock interactions (month-clustered). fund-level flow = mtna_t - mtna_{t-1}*(1+mret_t)."}}
+                    "note": "Fund-level sensitivity battery on the official JK series, pipeline-matched: 3-month continuity filter and fund-level +-50% default cap mirror flow_server_agg.py (v8). pipeline_matched_vw_50pct should reproduce the paper's H1/H2; other variants are the referee-requested sensitivity checks (equal weighting, tighter cap, top-5-fund exclusion). H2 = gov-bond class flow on MP/CBI (HC1 + month-clustered); H1 = pooled ladder with Risk x shock interactions (month-clustered). fund-level flow = mtna_t - mtna_{t-1}*(1+mret_t)."}}
 
     variants = [
-        ("headline_tna_weighted_raw",    dict(weight="vw", bound=None,  drop_top5=False)),
-        ("equal_weighted_raw",           dict(weight="ew", bound=None,  drop_top5=False)),
-        ("tna_weighted_bound_25pct",     dict(weight="vw", bound=0.25,  drop_top5=False)),
-        ("tna_weighted_bound_50pct",     dict(weight="vw", bound=0.50,  drop_top5=False)),
-        ("equal_weighted_bound_25pct",   dict(weight="ew", bound=0.25,  drop_top5=False)),
-        ("tna_weighted_drop_top5_funds", dict(weight="vw", bound=None,  drop_top5=True)),
+        ("pipeline_matched_vw_50pct",    dict(weight="vw", bound=0.50,  drop_top5=False)),
+        ("vw_raw_no_bound",              dict(weight="vw", bound=None,  drop_top5=False)),
+        ("equal_weighted_capped_50pct",  dict(weight="ew", bound=0.50,  drop_top5=False)),
+        ("equal_weighted_capped_25pct",  dict(weight="ew", bound=0.25,  drop_top5=False)),
+        ("vw_capped_drop_top5_funds",    dict(weight="vw", bound=0.50,  drop_top5=True)),
+        ("ew_capped_drop_top5_funds",    dict(weight="ew", bound=0.50,  drop_top5=True)),
     ]
     for name, kw in variants:
         agg = class_aggregate(fp, **kw)
