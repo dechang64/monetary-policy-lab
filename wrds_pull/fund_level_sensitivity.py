@@ -133,7 +133,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--wrds", action="store_true")
     ap.add_argument("--local", metavar="DIR")
-    arg = ap.parse_args()
+    # Jupyter kernels pass "-f <connection.json>" to ipykernel_launcher; ignore extras
+    arg, _unknown = ap.parse_known_args()
     if not (arg.wrds or arg.local):
         ap.error("need --wrds or --local DIR")
     fp = load_fund_panel(arg)
