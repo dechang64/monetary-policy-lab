@@ -66,17 +66,19 @@ def build_sql(cap=None, weight="vw", top5=False):
     |flow_pct_raw| > cap (v8 semantics: cap is a WHERE filter, not a clip)."""
     t5 = ""
     if top5:
+        # output columns renamed (t5_ac/t5_fn) so the outer SELECT over
+        # f LEFT JOIN t5 has no ambiguous references
         t5 = """
 , t5 AS (
-  SELECT asset_class, crsp_fundno FROM (
+  SELECT asset_class AS t5_ac, crsp_fundno AS t5_fn FROM (
     SELECT asset_class, crsp_fundno, AVG(mtna_prev) AS avg_tna,
            ROW_NUMBER() OVER (PARTITION BY asset_class ORDER BY AVG(mtna_prev) DESC) AS rn
     FROM j GROUP BY asset_class, crsp_fundno
   ) r WHERE rn <= 5
 )"""
-    join_t5 = " LEFT JOIN t5 t ON f.asset_class = t.asset_class AND f.crsp_fundno = t.crsp_fundno" if top5 else ""
+    join_t5 = " LEFT JOIN t5 t ON f.asset_class = t.t5_ac AND f.crsp_fundno = t.t5_fn" if top5 else ""
     cap_cond = f"AND ABS((mtna - mtna_prev * (1 + COALESCE(mret,0))) / mtna_prev) <= {cap}" if cap else ""
-    where_t5 = " AND t.crsp_fundno IS NULL" if top5 else ""
+    where_t5 = " AND t.t5_fn IS NULL" if top5 else ""
     if weight == "vw":
         select_agg = f"""SELECT asset_class, date_trunc('month', caldt)::date AS month,
        SUM(flow) AS dollar_flow, SUM(mtna_prev) AS tna_lag, SUM(mtna) AS tna,
