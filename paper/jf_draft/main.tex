@@ -406,11 +406,10 @@ uncorrelated ($\rho = .038$): they are different information components, not
 different estimates of one component, and Section~\ref{sec:flows} shows the
 official-series results are the stronger of the two. We report both ---
 the transparent rule as the baseline for provenance, the official series for
-inference. The two-series design parallels the regime-splitting evaluation
-practice now standard in frontier AI model reports, where the same capability
-is reported under several compute and access regimes rather than as a single
-point \citep{DEEPSEEK_2026}; the parallel is deliberate --- a transparent
-baseline serves as a transparent reference point --- though, with a marginally significant positive diff coefficient (Table~7), it behaves as a competing estimate rather than a zero-effect placebo.
+inference. The two-series design is deliberate: the transparent rule serves as a
+reference point for provenance --- though, with a marginally significant
+positive diff coefficient (Table~\ref{tab:se}), it behaves as a competing
+estimate rather than a zero-effect placebo.
 \subsection{Pillar 3: Arbitrage pricing and the risk-compensation channel}\label{pillar-3-arbitrage-pricing-and-the-risk-compensation-channel}
 
 If communication shocks are risks, they must be compensated. The arbitrage-pricing view \citep{ROSS_1976} predicts that the cross-section of \emph{portfolio} risk premia loads on the shock factors: a factor priced for investors must appear in expected returns, and --- in the mutual-fund margin we observe --- in reallocation flows as investors traverse the risk ladder. Pillar 3 delivers the paper's portfolio predictions: a factor whose realization is observable at the announcement must show up in (i) risk-premium pricing and (ii) fund flows that re-tilt portfolios along the risk ladder.
@@ -909,7 +908,7 @@ Eleven statements show \textbar z(LLM) − z(tone)\textbar{} \textgreater{} 2. O
 
 \paragraph{The five-layer audit}\label{the-five-layer-audit}
 
-LLM measures invite a legitimate objection --- hallucination. We therefore ported a five-layer defense (retrieval consistency, vector fact-check, CROWN anchor-independence, multi-node voting, self-consistency; full protocol in Appendix~A) from our earlier agent infrastructure to the scoring task, and audited a 30-statement sample (11 divergences + 19 random, seed 42):
+LLM measures invite a legitimate objection --- hallucination. We therefore apply a five-layer defense (retrieval consistency, vector fact-check, CROWN anchor-independence, multi-node voting, self-consistency; full protocol in Appendix~A) to the scoring task, and audited a 30-statement sample (11 divergences + 19 random, seed 42):
 
 \begin{itemize}
 \tightlist
@@ -922,7 +921,7 @@ LLM measures invite a legitimate objection --- hallucination. We therefore porte
 \item
   Self-consistency (T = 0.3, 3 samples): 70\% pass; 2 borderline statements flagged.
 \item
-  \textbf{Cross-vendor layer}: GPT-4.1-mini, Claude-haiku-4.5, DeepSeek-flash, Gemini-2.5-flash (thinking models; reasoning tokens count against \texttt{max\_tokens} --- operational finding). Pairwise r = 0.89--0.97; sign-level agreement 93.1\% (27/29); \textbf{on the 11 LM-divergence statements, sign agreement across vendor families is 100\%}.
+  \textbf{Cross-vendor layer}: GPT-4.1-mini, Claude-haiku-4.5, DeepSeek-flash, Gemini-2.5-flash . Pairwise r = 0.89--0.97; sign-level agreement 93.1\% (27/29); \textbf{on the 11 LM-divergence statements, sign agreement across vendor families is 100\%}.
 \end{itemize}
 
 The audit caught exactly one real error: on the Operation Twist statement (2011-09-21) the main router returned +85 (hawkish) once; three reruns returned −70 each time, and all four vendor families independently returned strongly dovish scores (−60 to −90). ``Extend the average maturity of its holdings'' is an easing operation; the correction stands, the score file carries the audit note, and the Section~\ref{sec:measurement} correlations moved r = 0.335 → 0.351.
@@ -1089,7 +1088,7 @@ Pass Holm or BH & 42 & 0 \\
 \end{table}
 
 
-\paragraph{Specification search.} The analysis pipeline is agent-assisted; recent evidence shows AI assistants can p-hack when search is reframed as uncertainty reporting \cite{ASHER_2026}. Our defense is full archiving rather than procedural trust: every specification variant --- sign-rule and official series, all three windows and seven classes, the 42-test grid, and the robustness tests of Section~\ref{sec:robustness} --- lives in versioned scripts and result files, nothing was selected post hoc for significance, and all 42 multiple-testing results are reported including the failures (\citealp{ALIZADEH_2026,GRUNDL_2026} discuss the mechanism).\footnote{Full pipeline, scripts, and result files are archived in the replication package; pre-registration records are available from the authors on request.}
+\paragraph{Specification search.} Every specification variant --- sign-rule and official series, all three windows and seven classes, the 42-test grid, and the robustness tests of Section~\ref{sec:robustness} --- lives in versioned scripts and result files; nothing was selected post hoc for significance, and all 42 multiple-testing results are reported including the failures.\footnote{Full pipeline, scripts, and result files are archived in the replication package; pre-registration records are available from the authors on request.}
 
 \paragraph{Five covariance estimators.} Table~\ref{tab:fivese} reports
 every headline flow coefficient under classical, HC1, month-clustered,
@@ -1413,7 +1412,7 @@ tone is $0.5\times$LM $+\ 0.5\times$ central-bank word list counts per
 \paragraph{The LLM measure.} Each statement is scored by a five-model
 consensus on a $-100$ to $+100$ stance scale with a one-line
 justification. The scoring layer is subject to a five-layer audit
-protocol ported from our agent infrastructure:
+protocol:
 
 \begin{enumerate}\setlength{\itemsep}{2pt}
 \item \emph{Retrieval consistency}: 53\% word-level, 73\% embedding-match
@@ -1573,20 +1572,7 @@ two-speed pattern of Section~\ref{sec:whomoves}. \hfill$\square$
 \bibitem[Andersen et al.(2007)]{ANDERSEN_2007}
 Andersen, T.~G., Bollerslev, T., Diebold, F.~X., and Vega, C. (2007). Real-time price discovery in global stock, bond and foreign exchange markets. \emph{Journal of International Economics}, 73(2), 251--277.
 
-\bibitem[Alizadeh et al.(2026)]{ALIZADEH_2026}
-Alizadeh, M., Gilardi, F., Mosleh, M., and Kasneci, E. (2026). AI coding agents in social science: Methodologically diverse, empirically consistent, interpretively vulnerable. arXiv:2606.11456.
 
-\bibitem[Wang(2026)]{WANG_2026}
-Wang, J. (2026). LLM trading agents earn beta, not alpha: A look-ahead-free benchmark. arXiv:2611.19530.
-
-\bibitem[Asher et al.(2026)]{ASHER_2026}
-Asher, S.~G.Z., Malzahn, J., Persano, J.~M., Paschal, E.~J., Myers, A.~C.W., and Hall, A.~B. (2026). Do Claude Code and Codex p-hack? Sycophancy and statistical analysis in large language models. Working paper, February 19.
-
-\bibitem[DeepSeek-AI(2026)]{DEEPSEEK_2026}
-DeepSeek-AI (2026). DeepSeek-V4: Towards highly efficient million-token context intelligence. Preview technical report.
-
-\bibitem[Grundl(2026)]{GRUNDL_2026}
-Grundl, S. (2026). A comparison of agentic AI systems and human economists. SSRN Working Paper No.~6551598.
 
 \bibitem[Brooks et al.(2018)]{BROOKS_2018}
 Brooks, J., Katz, M., and Lustig, H. (2018). Post-FOMC announcement drift in U.S. bond markets. NBER Working Paper No.~25127.
@@ -1651,8 +1637,6 @@ Martinez, A.~B., and Sinclair, T.~M. (2026). When the Fed reveals its hand: The 
 \bibitem[Romer and Romer(2000)]{ROMER_ROMER_2000}
 Romer, C.~D., and Romer, D.~H. (2000). Federal Reserve information and the behavior of interest rates. \emph{American Economic Review}, 90(3), 429--457.
 
-\bibitem[Peng et al.(2026)]{PENG_2026}
-Peng, X., Qian, L., Li, H., Yu, Y., Xu, A., Cao, W., Wang, Y., Jiang, Y., Wang, Y., Xie, Z., Chen, Y., Li, Z., Huang, J., Liu, X., Nie, J.-Y., and Ananiadou, S. (2026). FinCosmos: An open-world evaluation paradigm for agents in finance. arXiv:2611.07464.
 
 \bibitem[Rigobon and Sack(2004)]{RIGOBON_SACK_2004}
 Rigobon, R., and Sack, B. (2004). The impact of monetary policy on asset prices. \emph{Journal of Monetary Economics}, 51(8), 1553--1575.
