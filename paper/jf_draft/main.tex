@@ -991,6 +991,23 @@ the interaction insignificant under the sign rule under every variant
 the ranking --- consistent with the finding that the two CBI components
 differ in identity.
 
+\paragraph{Fund-level aggregation.} The class-month flows aggregate fund-level
+flows by TNA weights after a fund-level cap. Table~\ref{tab:fundbattery} varies
+every layer of that construction server-side in WRDS: removing the cap,
+re-weighting each fund equally, tightening the cap to $\pm25\%$, and dropping
+the five largest funds in each class. The baseline row reproduces the v8
+pipeline bit-for-bit. The pooled ladder interaction keeps its sign and
+significance in every aggregation (same-window $p=.023$ under equal weighting
+and $p=.0997$ under the tightest cap); the gov-bond class CBI
+coefficient is negative and significant at $5\%$ in all six variants. Equal
+weights shrink the ladder coefficient roughly threefold --- the expected
+mechanical consequence of the fact that the largest funds carry most of the
+dollar flow --- and the post-window effect disappears under equal weighting,
+consistent with an immediate reallocation response. Concentration is not the
+driver: excluding the five largest funds per class leaves both results
+essentially unchanged (H1 $+0.45$, H2 $-0.13$ versus baseline).
+\input{tables/t9_fund_battery}
+
 \subsection{Who moves the money}\label{sec:whomoves}
 
 We split each class's flows by share-class investor type using the CRSP
