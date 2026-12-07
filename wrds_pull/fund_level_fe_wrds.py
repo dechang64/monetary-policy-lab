@@ -82,14 +82,21 @@ WHERE ABS((j.mtna - j.mtna_prev * (1 + COALESCE(j.mret,0))) / j.mtna_prev) <= 0.
 
 # ---------------- two-way FE via iterative demeaning ----------------
 def demean_twoway(y, g1, g2, tol=1e-10, max_iter=60):
-    """Absorb fund (g1) and month (g2) FE by alternating projections."""
-    y = y.copy()
+    """Absorb fund (g1) and month (g2) FE by alternating projections.
+
+    Pure numpy grouping (factorize + bincount): no pandas index alignment,
+    so duplicate/ragged frame indices cannot trigger reindex errors."""
+    y = np.asarray(y, dtype=float).copy()
+    c1 = pd.factorize(pd.Series(np.asarray(g1)).to_numpy())[0]
+    c2 = pd.factorize(pd.Series(np.asarray(g2)).to_numpy())[0]
+    n1 = np.bincount(c1)
+    n2 = np.bincount(c2)
     for _ in range(max_iter):
-        prev = y
-        gm1 = pd.Series(y).groupby(g1).transform("mean")
-        y = y - gm1
-        gm2 = pd.Series(y).groupby(g2).transform("mean")
-        y = y - gm2
+        prev = y.copy()
+        m1 = np.bincount(c1, weights=y) / np.maximum(n1, 1)
+        y -= m1[c1]
+        m2 = np.bincount(c2, weights=y) / np.maximum(n2, 1)
+        y -= m2[c2]
         if np.max(np.abs(y - prev)) < tol * (1 + np.max(np.abs(y))):
             break
     return y
