@@ -417,6 +417,66 @@ def render():
     else:
         st.info("Test 7 has not been run yet.")
 
+    # ── Test 8: class × retail-tier flows, dove/hawk asymmetry (RAN 2026-12-07) ──
+    st.markdown("---")
+    st.markdown("### Test 8 · Asset-class flows × retail tier, dove/hawk asymmetry (RAN 2026-12-07)")
+    FC = os.path.join(BASE, "direction2", "flow_class_response_v1.json")
+    FT = os.path.join(BASE, "direction2", "flow_tier_results.pkl")
+    if os.path.exists(FC):
+        st.success("**Dove-driven risk-on reallocation, hawk-side silence.** New CRSP "
+                   "class-level panel (7 asset classes × 12b-1 retail tier, 245 months, "
+                   "2006–2025) merged with the official JK monthly series. Dove CBI "
+                   "(good information news) drives a bond→equity reallocation: "
+                   "EM +0.00248 (p < .001), DM +0.00299 (p = .004), large-cap +0.00075 "
+                   "(p = .008), all significant within-family under Benjamini-Hochberg, "
+                   "mirrored by government-bond outflows −0.00922 (p = .016). Hawk CBI is "
+                   "**insignificant in all seven classes**. The inflow side is robust "
+                   "where the de-risking headline (Test 1) is not.", icon="✅")
+        fc = json.load(open(FC))
+        order = ['Emerging-Market Equity','Developed-Market Equity','Small-Cap Equity',
+                 'Large-Cap Equity','Real Assets','Corporate Bonds','Government Bonds']
+        def _fc(shock, ac, key):
+            r = [x for x in fc if x['Asset Class'] == ac and x['Shock'] == shock]
+            if not r:
+                return "—"
+            pv = r[0]['p']
+            ps = "<.001" if pv < .001 else f" {_p(pv)}"
+            return f"{r[0][key]:+.5f} (p{ps})"
+        rows = [[ac.replace('-', '‑'),
+                 _fc('Dove CBI', ac, 'beta'), _fc('Hawk CBI', ac, 'beta'),
+                 _fc('Dove MP', ac, 'beta'), _fc('Hawk MP', ac, 'beta')]
+                for ac in order]
+        _df(rows, ["Asset class", "Dove CBI β (p)", "Hawk CBI β (p)",
+                   "Dove MP β (p)", "Hawk MP β (p)"])
+        fig8 = os.path.join(BASE, "direction2", "figures", "fig5_dove_risk_on.png")
+        if os.path.exists(fig8):
+            st.image(fig8, caption="Fig. 5 — 95% CI, month-clustered SEs. Black = p<.05, "
+                     "dark gray = p<.10, light gray = n.s.")
+        st.markdown("**Retail-tier interaction (12b-1 vs no-12b-1 classes)**")
+        if os.path.exists(FT):
+            import pickle
+            ft = pickle.load(open(FT, "rb"))
+            rows = []
+            for k, lab in [("E. MP x tier (pooled)", "MP × retail tier (pooled)"),
+                           ("B. bond classes only: CBI x tier", "CBI × retail tier (bond classes)"),
+                           ("A. pooled all classes: CBI x tier", "CBI × retail tier (pooled)")]:
+                r = ft[k]
+                key = [c for c in r["params"] if "tier12b1" in c and ":" in c][0]
+                rows.append([lab, int(r["nobs"]),
+                             f"{r['params'][key]:+.5f} (p {_p(r['pvalues'][key])})"])
+            _df(rows, ["Specification", "N", "Interaction β (p)"])
+        st.caption("Retail-tier main effect: 12b-1 classes run −0.55pp/month vs no-12b-1 "
+                   "(p < .001) — retail money bleeds out on average while institutional "
+                   "money stays. MP-shock marginal effect (per 1 unit of MP×100): "
+                   "institutional −0.027pp outflow vs retail +0.037pp — fast money "
+                   "trades, slow money holds (interaction p = .036). Tier split by "
+                   "12b-1 fee window (42.3% coverage; continuous mean_12b1 variant, "
+                   "p = .22, direction agrees). Source: direction2/flow_class_response_v1.json, "
+                   "flow_tier_results.pkl; WRDS CRSP survivorship-free monthly classes, "
+                   "pulled 2026-12-07 (wrds_pull_step3_tiers.py v7).")
+    else:
+        st.info("Test 8 JSON not found — run direction2/flow_class_response.py first.")
+
     # Test 4 status update
     # ── Tests awaiting data ──
     st.markdown("---")

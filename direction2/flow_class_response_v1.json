@@ -1,0 +1,380 @@
+[
+ {
+  "Asset Class":"Government Bonds",
+  "Shock":"CBI",
+  "beta":-0.0029298627,
+  "p":0.4286028706,
+  "se":0.0037012624,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Government Bonds",
+  "Shock":"MP",
+  "beta":0.0002704235,
+  "p":0.8812248809,
+  "se":0.0018098622,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Government Bonds",
+  "Shock":"Hawk CBI",
+  "beta":0.0027520898,
+  "p":0.2002728781,
+  "se":0.0021487699,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Government Bonds",
+  "Shock":"Dove CBI",
+  "beta":-0.0092209113,
+  "p":0.0159211372,
+  "se":0.0038249642,
+  "N":432,
+  "sig":"**"
+ },
+ {
+  "Asset Class":"Government Bonds",
+  "Shock":"Hawk MP",
+  "beta":0.0046780924,
+  "p":0.2654016445,
+  "se":0.004200441,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Government Bonds",
+  "Shock":"Dove MP",
+  "beta":-0.0014084593,
+  "p":0.4305737276,
+  "se":0.0017869081,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Corporate Bonds",
+  "Shock":"CBI",
+  "beta":0.0006328741,
+  "p":0.5171317925,
+  "se":0.0009769998,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Corporate Bonds",
+  "Shock":"MP",
+  "beta":-0.0000570221,
+  "p":0.8025901224,
+  "se":0.0002280915,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Corporate Bonds",
+  "Shock":"Hawk CBI",
+  "beta":-0.0006219367,
+  "p":0.2927597337,
+  "se":0.0005911458,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Corporate Bonds",
+  "Shock":"Dove CBI",
+  "beta":0.0020221985,
+  "p":0.1453889356,
+  "se":0.0013888599,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Corporate Bonds",
+  "Shock":"Hawk MP",
+  "beta":-0.0003116868,
+  "p":0.4581374276,
+  "se":0.0004201098,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Corporate Bonds",
+  "Shock":"Dove MP",
+  "beta":0.0000399798,
+  "p":0.882108558,
+  "se":0.0002695933,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Large-Cap Equity",
+  "Shock":"CBI",
+  "beta":0.0003188592,
+  "p":0.1535025258,
+  "se":0.0002234052,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Large-Cap Equity",
+  "Shock":"MP",
+  "beta":0.0000439535,
+  "p":0.5810594582,
+  "se":0.0000796494,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Large-Cap Equity",
+  "Shock":"Hawk CBI",
+  "beta":-0.0000735921,
+  "p":0.7242179421,
+  "se":0.0002085784,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Large-Cap Equity",
+  "Shock":"Dove CBI",
+  "beta":0.0007533807,
+  "p":0.0084632114,
+  "se":0.0002861292,
+  "N":432,
+  "sig":"***"
+ },
+ {
+  "Asset Class":"Large-Cap Equity",
+  "Shock":"Hawk MP",
+  "beta":0.0001328521,
+  "p":0.4056928801,
+  "se":0.0001597745,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Large-Cap Equity",
+  "Shock":"Dove MP",
+  "beta":0.0000100921,
+  "p":0.913128936,
+  "se":0.000092509,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Small-Cap Equity",
+  "Shock":"CBI",
+  "beta":0.000461456,
+  "p":0.2025851844,
+  "se":0.0003621476,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Small-Cap Equity",
+  "Shock":"MP",
+  "beta":-0.0000927358,
+  "p":0.6530286222,
+  "se":0.0002062818,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Small-Cap Equity",
+  "Shock":"Hawk CBI",
+  "beta":0.0000329763,
+  "p":0.9123680032,
+  "se":0.0002996421,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Small-Cap Equity",
+  "Shock":"Dove CBI",
+  "beta":0.0009358681,
+  "p":0.0867393038,
+  "se":0.0005463792,
+  "N":432,
+  "sig":"*"
+ },
+ {
+  "Asset Class":"Small-Cap Equity",
+  "Shock":"Hawk MP",
+  "beta":-0.0006524542,
+  "p":0.2523969816,
+  "se":0.0005700547,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Small-Cap Equity",
+  "Shock":"Dove MP",
+  "beta":0.0001204611,
+  "p":0.2297786481,
+  "se":0.0001003066,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Developed-Market Equity",
+  "Shock":"CBI",
+  "beta":0.0012872113,
+  "p":0.1403411407,
+  "se":0.0008729686,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Developed-Market Equity",
+  "Shock":"MP",
+  "beta":0.000246464,
+  "p":0.1227899492,
+  "se":0.000159713,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Developed-Market Equity",
+  "Shock":"Hawk CBI",
+  "beta":-0.0002497821,
+  "p":0.2746880436,
+  "se":0.0002286691,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Developed-Market Equity",
+  "Shock":"Dove CBI",
+  "beta":0.0029889679,
+  "p":0.0037467351,
+  "se":0.001031129,
+  "N":432,
+  "sig":"***"
+ },
+ {
+  "Asset Class":"Developed-Market Equity",
+  "Shock":"Hawk MP",
+  "beta":-0.0002812086,
+  "p":0.344310822,
+  "se":0.0002973607,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Developed-Market Equity",
+  "Shock":"Dove MP",
+  "beta":0.0004474547,
+  "p":0.0126799292,
+  "se":0.0001795108,
+  "N":432,
+  "sig":"**"
+ },
+ {
+  "Asset Class":"Emerging-Market Equity",
+  "Shock":"CBI",
+  "beta":0.000850787,
+  "p":0.3096950541,
+  "se":0.0008375024,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Emerging-Market Equity",
+  "Shock":"MP",
+  "beta":0.0003414702,
+  "p":0.2127516503,
+  "se":0.0002740455,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Emerging-Market Equity",
+  "Shock":"Hawk CBI",
+  "beta":-0.0006217776,
+  "p":0.3079442847,
+  "se":0.0006098579,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Emerging-Market Equity",
+  "Shock":"Dove CBI",
+  "beta":0.0024812081,
+  "p":0.0000058875,
+  "se":0.0005476811,
+  "N":432,
+  "sig":"***"
+ },
+ {
+  "Asset Class":"Emerging-Market Equity",
+  "Shock":"Hawk MP",
+  "beta":-0.0004686561,
+  "p":0.2819833963,
+  "se":0.0004356048,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Emerging-Market Equity",
+  "Shock":"Dove MP",
+  "beta":0.0006500476,
+  "p":0.0575821965,
+  "se":0.0003423348,
+  "N":432,
+  "sig":"*"
+ },
+ {
+  "Asset Class":"Real Assets",
+  "Shock":"CBI",
+  "beta":-0.0000529073,
+  "p":0.9534433855,
+  "se":0.0009062071,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Real Assets",
+  "Shock":"MP",
+  "beta":-0.0004088815,
+  "p":0.5902954749,
+  "se":0.000759427,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Real Assets",
+  "Shock":"Hawk CBI",
+  "beta":-0.0009621722,
+  "p":0.1863140788,
+  "se":0.0007280568,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Real Assets",
+  "Shock":"Dove CBI",
+  "beta":0.0009538293,
+  "p":0.5723306024,
+  "se":0.0016893224,
+  "N":432,
+  "sig":""
+ },
+ {
+  "Asset Class":"Real Assets",
+  "Shock":"Hawk MP",
+  "beta":-0.0011736984,
+  "p":0.0603881505,
+  "se":0.0006249895,
+  "N":432,
+  "sig":"*"
+ },
+ {
+  "Asset Class":"Real Assets",
+  "Shock":"Dove MP",
+  "beta":-0.0001175625,
+  "p":0.9029388247,
+  "se":0.0009640239,
+  "N":432,
+  "sig":""
+ }
+]
