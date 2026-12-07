@@ -81,25 +81,35 @@ WHERE ABS((j.mtna - j.mtna_prev * (1 + COALESCE(j.mret,0))) / j.mtna_prev) <= 0.
 """
 
 # ---------------- two-way FE via iterative demeaning ----------------
-def demean_twoway(y, g1, g2, tol=1e-10, max_iter=60):
+def demean_twoway(y, g1, g2, tol=1e-10, max_iter=60, w=None):
     """Absorb fund (g1) and month (g2) FE by alternating projections.
 
     Pure numpy grouping (factorize + bincount): no pandas index alignment,
     so duplicate/ragged frame indices cannot trigger reindex errors.
+    w: optional WLS weights -- group means are weighted means.
     Returns (demeaned_y, n_iter_used); n_iter == max_iter means NOT converged."""
     y = np.asarray(y, dtype=float).copy()
     c1 = pd.factorize(pd.Series(np.asarray(g1)).to_numpy())[0]
     c2 = pd.factorize(pd.Series(np.asarray(g2)).to_numpy())[0]
-    n1 = np.bincount(c1)
-    n2 = np.bincount(c2)
+    if w is None:
+        s1 = np.bincount(c1, minlength=c1.max() + 1)
+        s2 = np.bincount(c2, minlength=c2.max() + 1)
+        wy = y
+    else:
+        w = np.asarray(w, dtype=float)
+        s1 = np.bincount(c1, weights=w, minlength=c1.max() + 1)
+        s2 = np.bincount(c2, weights=w, minlength=c2.max() + 1)
+        wy = w * y
     it = max_iter
     for i in range(max_iter):
         it = i + 1
         prev = y.copy()
-        m1 = np.bincount(c1, weights=y) / np.maximum(n1, 1)
+        m1 = np.bincount(c1, weights=wy, minlength=c1.max() + 1) / np.maximum(s1, 1e-300)
         y -= m1[c1]
-        m2 = np.bincount(c2, weights=y) / np.maximum(n2, 1)
+        wy = y if w is None else w * y
+        m2 = np.bincount(c2, weights=wy, minlength=c2.max() + 1) / np.maximum(s2, 1e-300)
         y -= m2[c2]
+        wy = y if w is None else w * y
         if np.max(np.abs(y - prev)) < tol * (1 + np.max(np.abs(y))):
             break
     if it == max_iter:
@@ -107,17 +117,24 @@ def demean_twoway(y, g1, g2, tol=1e-10, max_iter=60):
               f"(last delta={np.max(np.abs(y - prev)):.2e})", flush=True)
     return y, it
 
-def ols_cov(d, xs, g1, g2):
-    """OLS with two-way cluster SE (CGM): V = XtXi (Sm + Sf - Smf) XtXi * corrections.
-    Passing the SAME column as g1 and g2 degenerates to one-way cluster SE."""
-    d = d.dropna(subset=xs + ["y"])
+def ols_cov(d, xs, g1, g2, wcol=None):
+    """(W)OLS with two-way cluster SE (CGM): V = XtWXi (Sw1 + Sw2 - Sw12) XtWXi * corrections.
+    Passing the SAME column as g1 and g2 degenerates to one-way cluster SE.
+    wcol: optional weight column name -> WLS (scores = w * x * e, FWL weighted FE)."""
+    d = d.dropna(subset=xs + ["y"] + ([wcol] if wcol else []))
     Y = d["y"].to_numpy(float)
     X = np.column_stack([np.ones(len(d))] + [d[x].to_numpy(float) for x in xs])
+    if wcol is None:
+        w = np.ones(len(d))
+    else:
+        w = d[wcol].to_numpy(float)
     n, k = X.shape
-    XtXi = np.linalg.pinv(X.T @ X)
-    b = XtXi @ X.T @ Y
+    Xw = X * np.sqrt(w)[:, None]
+    Yw = Y * np.sqrt(w)
+    XtWXi = np.linalg.pinv(Xw.T @ Xw)
+    b = XtWXi @ Xw.T @ Yw
     e = Y - X @ b
-    Xe = X * e[:, None]
+    Xe = (X * e[:, None]) * w[:, None]   # WLS cluster scores: w * x * e
     def meat(g):
         codes = pd.factorize(pd.Series(g).astype(str))[0]
         G = codes.max() + 1
@@ -132,14 +149,14 @@ def ols_cov(d, xs, g1, g2):
     c = lambda G: G / (G - 1) * (n - 1) / (n - k)
     Vm = c(Gm)*Sm + c(Gf)*Sf - c(Gmf)*Smf
     # CGM meat can be non-PSD (negative diag after sandwich => sqrt NaN);
-    # eigenvalue-trim to PSD: congruence by XtXi preserves PSDness
-    w, P = np.linalg.eigh(Vm)
-    if (w < 0).any():
-        Vm = P @ np.diag(np.clip(w, 0, None)) @ P.T
-        trimmed = int((w < 0).sum())
+    # eigenvalue-trim to PSD: congruence by XtWXi preserves PSDness
+    evals, P = np.linalg.eigh(Vm)
+    if (evals < 0).any():
+        Vm = P @ np.diag(np.clip(evals, 0, None)) @ P.T
+        trimmed = int((evals < 0).sum())
     else:
         trimmed = 0
-    V = XtXi @ Vm @ XtXi
+    V = XtWXi @ Vm @ XtWXi
     se = np.sqrt(np.diag(V))
     from scipy import stats
     df_t = min(Gm, Gf) - 1
@@ -161,7 +178,7 @@ def ols_cov(d, xs, g1, g2):
 def build_panel(df, jm, shift):
     """shift=0: same month; shift=1: flow taken from the month AFTER the shock.
     Module-level so it can be unit-tested without a WRDS connection."""
-    cols = ["crsp_fundno", "month", "month_id", "risk", "flow_pct"]
+    cols = ["crsp_fundno", "month", "month_id", "risk", "flow_pct", "mtna_prev"]
     if shift == 0:
         e = df[df["month_id"].isin(jm.index)][cols].copy()
     else:
@@ -174,8 +191,15 @@ def build_panel(df, jm, shift):
     e["risk_x_cbi"] = e["risk"] * e["cbi_jk"]
     e["risk_x_mp"] = e["risk"] * e["mp_jk"]
     e["month_id"] = e["month_id"].astype(str)
+    # lag-TNA weight (millions), winsorized at the 99th pct so a few giants
+    # cannot carry the WLS alone; top-weight share reported for honesty
+    w = pd.to_numeric(e["mtna_prev"], errors="coerce")
+    e["w"] = w.where(w > 0).fillna(w.quantile(0.5))
+    q99 = e["w"].quantile(0.99)
+    e["w"] = e["w"].clip(upper=q99)
+    e["w"] = e["w"] / e["w"].mean()
     # defensive dropna: a single NaN would poison bincount group means
-    e = e.dropna(subset=["y", "risk_x_cbi", "risk_x_mp", "crsp_fundno", "month_id"])
+    e = e.dropna(subset=["y", "risk_x_cbi", "risk_x_mp", "crsp_fundno", "month_id", "w"])
     return e
 
 # ---------------- main ----------------
@@ -210,17 +234,40 @@ def main():
     # 1. headline fund-level FE regression (two-way FE + CGM two-way cluster SE)
     out["fe_fund_month_twoway"] = {}
     out["demean_convergence"] = {}
-    for w, sh in [("same", 0), ("post", 1)]:
+    for wn, sh in [("same", 0), ("post", 1)]:
         d = build_panel(df, jm, sh)
-        print(f"[{w}] rows: {len(d):,}", flush=True)
+        print(f"[{wn}] rows: {len(d):,}", flush=True)
         d["y_d"], it0 = demean_twoway(d["y"].to_numpy(float), d["crsp_fundno"], d["month_id"])
         for x in X:
             d[f"{x}_d"], _ = demean_twoway(d[x].to_numpy(float), d["crsp_fundno"], d["month_id"])
         d["y"] = d["y_d"]
-        out["demean_convergence"][w] = it0
+        out["demean_convergence"][wn] = it0
         res = ols_cov(d, [f"{x}_d" for x in X], d["crsp_fundno"], d["month_id"])
-        out["fe_fund_month_twoway"][w] = res
-        print(f"[FE {w}] risk_x_cbi: {res['risk_x_cbi_d']}", flush=True)
+        out["fe_fund_month_twoway"][wn] = res
+        print(f"[FE {wn}] risk_x_cbi: {res['risk_x_cbi_d']}", flush=True)
+
+    # 1b. TNA-weighted WLS (same spec) --
+    #     the class-level aggregate is TNA-weighted, so unweighted fund OLS is
+    #     NOT its micro counterpart. This is the decisive comparison.
+    #     FWL for WLS with FE: absorb FE with WEIGHTED group means, then WLS
+    #     regression on the demeaned variables (X'WX). Verified against
+    #     statsmodels WLS with explicit dummies (mock, tolerance 0.05).
+    out["fe_fund_month_twoway_wls"] = {}
+    for wn, sh in [("same", 0), ("post", 1)]:
+        d = build_panel(df, jm, sh)
+        wv = d["w"].to_numpy(float)
+        d["y_d"], _ = demean_twoway(d["y"].to_numpy(float), d["crsp_fundno"], d["month_id"], w=wv)
+        for x in X:
+            d[f"{x}_d"], _ = demean_twoway(d[x].to_numpy(float), d["crsp_fundno"], d["month_id"], w=wv)
+        d["y"] = d["y_d"]
+        res = ols_cov(d, [f"{x}_d" for x in X], d["crsp_fundno"], d["month_id"], wcol="w")
+        out["fe_fund_month_twoway_wls"][wn] = res
+        # weight concentration for honesty
+        ww = d["w"].sort_values(ascending=False)
+        out["wls_weight_concentration"] = {
+            "top1pct_weight_share": round(float(ww.iloc[:max(1, len(ww)//100)].sum() / ww.sum()), 4)}
+        print(f"[FE-WLS {wn}] risk_x_cbi: {res['risk_x_cbi_d']} | top1% weight share: "
+              f"{out['wls_weight_concentration']['top1pct_weight_share']}", flush=True)
 
     # 2. leave-one-MEETING-out on the interaction (DFBETAS diagnostic)
     e = build_panel(df, jm, 0)
