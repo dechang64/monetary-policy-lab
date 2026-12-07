@@ -128,7 +128,16 @@ def ols_cov(d, xs, g1, g2):
     key = d["month_id"].astype(str) + "|" + d["crsp_fundno"].astype(str)
     Smf, Gmf = meat(key)
     c = lambda G: G / (G - 1) * (n - 1) / (n - k)
-    V = XtXi @ (c(Gm)*Sm + c(Gf)*Sf - c(Gmf)*Smf) @ XtXi
+    Vm = c(Gm)*Sm + c(Gf)*Sf - c(Gmf)*Smf
+    # CGM meat can be non-PSD (negative diag after sandwich => sqrt NaN);
+    # eigenvalue-trim to PSD: congruence by XtXi preserves PSDness
+    w, P = np.linalg.eigh(Vm)
+    if (w < 0).any():
+        Vm = P @ np.diag(np.clip(w, 0, None)) @ P.T
+        trimmed = int((w < 0).sum())
+    else:
+        trimmed = 0
+    V = XtXi @ Vm @ XtXi
     se = np.sqrt(np.diag(V))
     from scipy import stats
     df_t = min(Gm, Gf) - 1
@@ -137,7 +146,28 @@ def ols_cov(d, xs, g1, g2):
     names = ["const"] + list(xs)
     return {nm: {"beta": round(float(b[i]), 3), "se": round(float(se[i]), 3),
                  "t": round(float(t[i]), 3), "p": round(float(p[i]), 4)}
-            for i, nm in enumerate(names)} | {"n": int(n), "G_month": int(Gm), "G_fund": int(Gf)}
+            for i, nm in enumerate(names)} | {"n": int(n), "G_month": int(Gm), "G_fund": int(Gf),
+                                               "cgm_neg_eig_trimmed": trimmed}
+
+def build_panel(df, jm, shift):
+    """shift=0: same month; shift=1: flow taken from the month AFTER the shock.
+    Module-level so it can be unit-tested without a WRDS connection."""
+    cols = ["crsp_fundno", "month", "month_id", "risk", "flow_pct"]
+    if shift == 0:
+        e = df[df["month_id"].isin(jm.index)][cols].copy()
+    else:
+        # column-pruned copy: avoids duplicating the full frame in RAM
+        nxt = df[cols].copy()
+        nxt["month_id"] = (nxt["month"] - pd.DateOffset(months=1)).dt.to_period("M")
+        e = nxt[nxt["month_id"].isin(jm.index)].copy()
+    e = e.merge(jm, left_on="month_id", right_index=True, how="left")
+    e["y"] = e["flow_pct"].astype(float) * 100.0
+    e["risk_x_cbi"] = e["risk"] * e["cbi_jk"]
+    e["risk_x_mp"] = e["risk"] * e["mp_jk"]
+    e["month_id"] = e["month_id"].astype(str)
+    # defensive dropna: a single NaN would poison bincount group means
+    e = e.dropna(subset=["y", "risk_x_cbi", "risk_x_mp", "crsp_fundno", "month_id"])
+    return e
 
 # ---------------- main ----------------
 def main():
@@ -168,31 +198,11 @@ def main():
 
     X = ["risk_x_cbi", "risk_x_mp"]
 
-    COLS = ["crsp_fundno", "month", "risk", "flow_pct"]
-
-    def build_panel(shift):
-        """shift=0: same month; shift=1: flow taken from the month AFTER the shock."""
-        if shift == 0:
-            e = df[df["month_id"].isin(jm.index)][COLS].copy()
-        else:
-            # column-pruned copy: avoids duplicating the full frame in RAM
-            nxt = df[COLS].copy()
-            nxt["month_id"] = (nxt["month"] - pd.DateOffset(months=1)).dt.to_period("M")
-            e = nxt[nxt["month_id"].isin(jm.index)].copy()
-        e = e.merge(jm, left_on="month_id", right_index=True, how="left")
-        e["y"] = e["flow_pct"].astype(float) * 100.0
-        e["risk_x_cbi"] = e["risk"] * e["cbi_jk"]
-        e["risk_x_mp"] = e["risk"] * e["mp_jk"]
-        e["month_id"] = e["month_id"].astype(str)
-        # defensive dropna: a single NaN would poison bincount group means
-        e = e.dropna(subset=["y", "risk_x_cbi", "risk_x_mp", "crsp_fundno", "month_id"])
-        return e
-
     # 1. headline fund-level FE regression (two-way FE + CGM two-way cluster SE)
     out["fe_fund_month_twoway"] = {}
     out["demean_convergence"] = {}
     for w, sh in [("same", 0), ("post", 1)]:
-        d = build_panel(sh)
+        d = build_panel(df, jm, sh)
         print(f"[{w}] rows: {len(d):,}", flush=True)
         d["y_d"], it0 = demean_twoway(d["y"].to_numpy(float), d["crsp_fundno"], d["month_id"])
         for x in X:
@@ -204,7 +214,7 @@ def main():
         print(f"[FE {w}] risk_x_cbi: {res['risk_x_cbi_d']}", flush=True)
 
     # 2. leave-one-MEETING-out on the interaction (DFBETAS diagnostic)
-    e = build_panel(0)
+    e = build_panel(df, jm, 0)
     e["y_d"], _ = demean_twoway(e["y"].to_numpy(float), e["crsp_fundno"], e["month_id"])
     for x in X:
         e[f"{x}_d"], _ = demean_twoway(e[x].to_numpy(float), e["crsp_fundno"], e["month_id"])
