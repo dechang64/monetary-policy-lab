@@ -141,13 +141,20 @@ def ols_cov(d, xs, g1, g2):
     se = np.sqrt(np.diag(V))
     from scipy import stats
     df_t = min(Gm, Gf) - 1
-    t = b / se
-    p = 2 * stats.t.sf(np.abs(t), df_t)
+    # constant term is structurally 0/0 after two-way demeaning (demeaned y has
+    # no intercept) -- report beta/se only, skip t/p
+    t = np.where(se > 0, b / np.where(se > 0, se, 1.0), np.nan)
+    p = np.where((se > 0) & np.isfinite(t), 2 * stats.t.sf(np.abs(t), df_t), np.nan)
     names = ["const"] + list(xs)
-    return {nm: {"beta": round(float(b[i]), 3), "se": round(float(se[i]), 3),
-                 "t": round(float(t[i]), 3), "p": round(float(p[i]), 4)}
-            for i, nm in enumerate(names)} | {"n": int(n), "G_month": int(Gm), "G_fund": int(Gf),
-                                               "cgm_neg_eig_trimmed": trimmed}
+    out = {"n": int(n), "G_month": int(Gm), "G_fund": int(Gf), "cgm_neg_eig_trimmed": trimmed}
+    for i, nm in enumerate(names):
+        entry = {"beta": round(float(b[i]), 3), "se": round(float(se[i]), 3)}
+        if se[i] > 0 and np.isfinite(t[i]):
+            entry |= {"t": round(float(t[i]), 3), "p": round(float(p[i]), 4)}
+        else:  # constant term: structurally unidentified after two-way demeaning
+            entry |= {"t": None, "p": None}
+        out[nm] = entry
+    return out
 
 def build_panel(df, jm, shift):
     """shift=0: same month; shift=1: flow taken from the month AFTER the shock.
