@@ -74,7 +74,7 @@ def build_sql(cap=None, weight="vw", top5=False):
     FROM j GROUP BY asset_class, crsp_fundno
   ) r WHERE rn <= 5
 )"""
-    join_t5 = " LEFT JOIN t5 t ON j.asset_class = t.asset_class AND j.crsp_fundno = t.crsp_fundno" if top5 else ""
+    join_t5 = " LEFT JOIN t5 t ON f.asset_class = t.asset_class AND f.crsp_fundno = t.crsp_fundno" if top5 else ""
     cap_cond = f"AND ABS((mtna - mtna_prev * (1 + COALESCE(mret,0))) / mtna_prev) <= {cap}" if cap else ""
     where_t5 = " AND t.crsp_fundno IS NULL" if top5 else ""
     if weight == "vw":
