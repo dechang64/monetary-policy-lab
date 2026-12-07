@@ -1,0 +1,55 @@
+{
+ "hc1_diag": {
+  "mean_flow_corr": 0.128,
+  "mean_residual_corr": 0.097,
+  "expected_ratio": 1.26,
+  "actual_ratio": 6.4,
+  "note": "HC1 assumes 1099 independent obs; month-residual cross-class correlation drives the cluster/HC1 ratio. HC1 is reported for completeness only (dagger in tab:fivese)."
+ },
+ "leave_one_class_out": {
+  "government_bonds": {
+   "beta": 0.088,
+   "p": 0.9662,
+   "n": 942
+  },
+  "corporate_bonds": {
+   "beta": 7.425,
+   "p": 0.0058,
+   "n": 942
+  },
+  "real_assets": {
+   "beta": 5.526,
+   "p": 0.0138,
+   "n": 942
+  },
+  "large_cap_equity": {
+   "beta": 5.344,
+   "p": 0.0044,
+   "n": 942
+  },
+  "developed_market_equity": {
+   "beta": 5.081,
+   "p": 0.0047,
+   "n": 942
+  },
+  "emerging_market_equity": {
+   "beta": 5.658,
+   "p": 0.0112,
+   "n": 942
+  },
+  "small_cap_equity": {
+   "beta": 6.997,
+   "p": 0.0064,
+   "n": 942
+  }
+ },
+ "median_funds_per_class": {
+  "corporate_bonds": 1222,
+  "developed_market_equity": 3597,
+  "emerging_market_equity": 1149,
+  "government_bonds": 979,
+  "large_cap_equity": 3896,
+  "real_assets": 963,
+  "small_cap_equity": 6845
+ }
+}

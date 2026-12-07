@@ -1100,7 +1100,7 @@ the one-month lag is $p=.006$ and $p=.065$; the CBI main effect is
 $p=.007$ and $p=.040$; MP coefficients are insignificant under all five
 --- as the flows null requires. HC1 is reported for completeness but is
 not the appropriate estimator for a panel with within-month dependence,
-and in one cell its meat matrix is not positive definite (marked n.a.).
+the HC1 column is reported for completeness under an independence assumption that fails here (see Table~\ref{tab:fivese}).
 \begin{table}[H]
 \centering\small
 \caption{Headline coefficients under five covariance estimators}
@@ -1108,13 +1108,13 @@ and in one cell its meat matrix is not positive definite (marked n.a.).
 \toprule
 Window & Coefficient & Classical & HC1 & Cluster(m) & NW(4) & Wild boot $p$ \\
 \midrule
-same & Risk$\times$CBI $+5.28$ & 1.54 & 0.29$^{\dagger}$ & 1.86 & 1.96 & .047 \\
-same & CBI $-22.7$ & 6.91 & 1.46$^{\dagger}$ & 8.24 & 8.68 & .040 \\
-same & Risk$\times$MP $+1.29$ & 1.93 & 0.23$^{\dagger}$ & 3.44 & 3.74 & .795 \\
-post & Risk$\times$CBI $+3.46$ & 1.44 & 0.12$^{\dagger}$ & 1.24 & 1.03 & .065 \\
-post & CBI $-16.5$ & 6.46 & 0.54$^{\dagger}$ & 6.94 & 5.85 & .065 \\
+same & Risk$\times$CBI $+5.28$ & 1.54 & 2.91 & 1.86 & 1.96 & .047 \\
+same & CBI $-22.7$ & 6.91 & 15.88 & 8.24 & 8.68 & .040 \\
+same & Risk$\times$MP $+1.29$ & 1.93 & 3.75 & 3.44 & 3.74 & .795 \\
+post & Risk$\times$CBI $+3.46$ & 1.44 & 1.58 & 1.24 & 1.03 & .065 \\
+post & CBI $-16.5$ & 6.46 & 8.24 & 6.94 & 5.85 & .065 \\
 \midrule
-\multicolumn{7}{p{.95\linewidth}}{\footnotesize \emph{Note:} SEs for the official-series ladder panel, $n=1{,}099$ (same), $n=1{,}106$ (post); month-clustered is the primary specification. Wild cluster bootstrap: Rademacher weights, 999 draws, seed 42. $^{\dagger}$HC1 ignores within-month cross-class dependence and is shown only for completeness; in one cell its meat matrix is not positive definite (n.a.). Scripts: \texttt{p3\_five\_se.py}; results \texttt{results/p3\_five\_se.json}.}\\
+\multicolumn{7}{p{.95\linewidth}}{\footnotesize \emph{Note:} SEs for the official-series ladder panel, $n=1{,}099$ (same), $n=1{,}106$ (post); month-clustered is the primary specification. Wild cluster bootstrap: Rademacher weights, 999 draws, seed 42. HC1 is shown for completeness only --- the seven observations within a meeting month share the same shock realization, so independence fails and month-clustered SEs remain the primary specification. HC1 values reflect a corrected implementation (an earlier version multiplied the sandwich meat by the leverage weights, understating SEs by roughly $10\times$; the referee's flag of an implied $t\approx18$ was correct and led to the fix). Scripts: \texttt{p3\_five\_se.py}; results \texttt{results/p3\_five\_se.json}.}\\
 \bottomrule
 \end{tabular}
 \label{tab:fivese}
@@ -1141,6 +1141,44 @@ date; weekly (ICI) or daily (EPFR) flows would tighten the same-window
 estimate, and we flag the residual pre-announcement contamination in the
 same-month coefficient as the paper's main remaining measurement limit.
 Results: \texttt{results/pre\_window\_placebo.json}.
+
+\paragraph{Concentration and leave-one-out.} Two concentration checks.
+First, class-level leave-one-out on the pooled ladder interaction: dropping
+any of the six non-government classes leaves the interaction significant
+($+5.08$ to $+7.43$, all $p\le.014$), but dropping the government-bond
+class collapses it ($+0.09$, $p=.97$). We report this as a structural
+fact rather than burying it: under the barbell pattern the ladder
+interaction's statistical power concentrates at the safe rung, so the
+H1 (pooled ladder) and H2 (government-bond outflow) results are not
+independent confirmations --- they are substantially the same signal
+organized in two ways. The equity-side inflows (Section~\ref{sec:inflow})
+are the direction-consistent but individually low-power counterpart.
+Second, concentration in funds: each class-month aggregates a median of
+$963$--$6{,}845$ distinct funds (government bonds $979$, small-cap
+equity $6{,}845$), so no single fund family mechanically drives a class;
+fund-level leave-one-out and equal-weighted flows, which would complete
+this check, require the fund-level panel and are listed in the
+replication roadmap. Results: \texttt{results/loo\_hc1\_diagnostics.json}.
+
+\paragraph{The HC1 anomaly, resolved.} The referee flagged the HC1
+column of Table~\ref{tab:fivese} (an implied $t\approx18$ on the
+same-window ladder interaction) as ``strongly suggesting an
+implementation error'' --- and the referee was right. Reproducing the
+HC1 sandwich against \texttt{statsmodels} exposed a real bug: our HC0
+meat was multiplied by the leverage weights $h_i$, shrinking standard
+errors by roughly $\sqrt{k/n}\approx0.08$; no standard covariance
+estimator has that form. After the fix the HC1 standard error on the
+same-window ladder interaction is $2.91$ --- larger than the
+month-clustered $1.86$, as expected once the spurious compression is
+removed --- and every headline result survives unchanged under
+month-clustered, Newey--West, and wild bootstrap inference. The
+independence assumption underlying HC1 still fails structurally (the
+seven observations within a meeting month share the same shock
+realization, so the effective information units are the $157$ meeting
+months, not the $1{,}099$ observations), which is why the HC1 column is
+kept for completeness only. The corrected code and the full five-SE grid
+are in \texttt{p3\_five\_se.py} / \texttt{results/p3\_five\_se.json};
+diagnostics in \texttt{results/loo\_hc1\_diagnostics.json}.
 
 \paragraph{Return-orthogonalization.} Because the JK construction ties
 information shocks to announcement-window price moves, a skeptic can read

@@ -1,0 +1,347 @@
+{
+ "grid": [
+  {
+   "test": "CBI small_cap_equity (same)",
+   "beta": 5.631,
+   "p": 0.0064,
+   "n": 157,
+   "holm": 0.2675,
+   "bh": 0.2675
+  },
+  {
+   "test": "CBI government_bonds (same)",
+   "beta": -43.061,
+   "p": 0.0146,
+   "n": 157,
+   "holm": 0.599,
+   "bh": 0.301
+  },
+  {
+   "test": "CBI developed_market_equity (same)",
+   "beta": 7.433,
+   "p": 0.0277,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.301
+  },
+  {
+   "test": "MP corporate_bonds (post)",
+   "beta": -4.381,
+   "p": 0.0287,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.301
+  },
+  {
+   "test": "MP real_assets (post)",
+   "beta": -3.38,
+   "p": 0.0578,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.4496
+  },
+  {
+   "test": "CBI large_cap_equity (diff)",
+   "beta": -4.262,
+   "p": 0.0659,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.4496
+  },
+  {
+   "test": "CBI large_cap_equity (same)",
+   "beta": 3.083,
+   "p": 0.1023,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.4496
+  },
+  {
+   "test": "MP corporate_bonds (same)",
+   "beta": -3.181,
+   "p": 0.1023,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.4496
+  },
+  {
+   "test": "CBI developed_market_equity (diff)",
+   "beta": -4.98,
+   "p": 0.1118,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.4496
+  },
+  {
+   "test": "CBI corporate_bonds (same)",
+   "beta": 10.556,
+   "p": 0.1234,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.4496
+  },
+  {
+   "test": "CBI government_bonds (post)",
+   "beta": -24.537,
+   "p": 0.1257,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.4496
+  },
+  {
+   "test": "CBI small_cap_equity (post)",
+   "beta": 3.053,
+   "p": 0.1285,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.4496
+  },
+  {
+   "test": "CBI corporate_bonds (diff)",
+   "beta": -11.624,
+   "p": 0.1485,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.4797
+  },
+  {
+   "test": "CBI emerging_market_equity (same)",
+   "beta": 9.265,
+   "p": 0.1669,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.5006
+  },
+  {
+   "test": "MP developed_market_equity (post)",
+   "beta": -1.174,
+   "p": 0.1844,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.5164
+  },
+  {
+   "test": "MP real_assets (diff)",
+   "beta": -2.646,
+   "p": 0.2024,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.5313
+  },
+  {
+   "test": "MP emerging_market_equity (post)",
+   "beta": -2.421,
+   "p": 0.2292,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.5504
+  },
+  {
+   "test": "MP large_cap_equity (same)",
+   "beta": -0.619,
+   "p": 0.2466,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.5504
+  },
+  {
+   "test": "CBI small_cap_equity (diff)",
+   "beta": -2.621,
+   "p": 0.2634,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.5504
+  },
+  {
+   "test": "MP developed_market_equity (diff)",
+   "beta": -0.991,
+   "p": 0.2647,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.5504
+  },
+  {
+   "test": "CBI emerging_market_equity (post)",
+   "beta": 7.764,
+   "p": 0.2752,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.5504
+  },
+  {
+   "test": "MP government_bonds (same)",
+   "beta": 5.005,
+   "p": 0.3108,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.5933
+  },
+  {
+   "test": "MP large_cap_equity (post)",
+   "beta": -0.497,
+   "p": 0.332,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.6062
+  },
+  {
+   "test": "CBI government_bonds (diff)",
+   "beta": 17.305,
+   "p": 0.3827,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.6698
+  },
+  {
+   "test": "MP government_bonds (diff)",
+   "beta": -4.614,
+   "p": 0.4096,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.6882
+  },
+  {
+   "test": "CBI developed_market_equity (post)",
+   "beta": 2.385,
+   "p": 0.4456,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.7198
+  },
+  {
+   "test": "CBI large_cap_equity (post)",
+   "beta": -1.313,
+   "p": 0.4676,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.7274
+  },
+  {
+   "test": "MP emerging_market_equity (diff)",
+   "beta": -1.118,
+   "p": 0.6012,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9019
+  },
+  {
+   "test": "MP emerging_market_equity (same)",
+   "beta": -0.849,
+   "p": 0.6584,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9536
+  },
+  {
+   "test": "MP small_cap_equity (post)",
+   "beta": -0.183,
+   "p": 0.7449,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "MP corporate_bonds (diff)",
+   "beta": -0.695,
+   "p": 0.7602,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "CBI real_assets (same)",
+   "beta": -1.606,
+   "p": 0.8137,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "MP small_cap_equity (diff)",
+   "beta": -0.135,
+   "p": 0.8378,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "CBI corporate_bonds (post)",
+   "beta": -1.423,
+   "p": 0.8394,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "MP government_bonds (post)",
+   "beta": 0.74,
+   "p": 0.8697,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "MP large_cap_equity (diff)",
+   "beta": 0.093,
+   "p": 0.8873,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "MP real_assets (same)",
+   "beta": -0.266,
+   "p": 0.8927,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "CBI emerging_market_equity (diff)",
+   "beta": -0.872,
+   "p": 0.9068,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "CBI real_assets (diff)",
+   "beta": 0.772,
+   "p": 0.9142,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "MP small_cap_equity (same)",
+   "beta": -0.049,
+   "p": 0.9321,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "CBI real_assets (post)",
+   "beta": -0.374,
+   "p": 0.9518,
+   "n": 158,
+   "holm": 1.0,
+   "bh": 0.9594
+  },
+  {
+   "test": "MP developed_market_equity (same)",
+   "beta": -0.048,
+   "p": 0.9594,
+   "n": 157,
+   "holm": 1.0,
+   "bh": 0.9594
+  }
+ ],
+ "summary": {
+  "raw_p05": 4,
+  "holm_p05": 0,
+  "bh_p05": 0,
+  "n": 42
+ },
+ "note": "Official JK series (mp_jk/cbi_jk), 161 meetings, H4 per-class spec (mp_shock+cbi_shock+controls), classical SE, three windows. Same grid definition as sign-rule Table (7 classes x 3 windows x 2 shocks)."
+}
