@@ -11,8 +11,8 @@ the referee's "7 clusters" criticism, since fund-level clustering has ~10k
 clusters.
 
 Also outputs: leave-one-MEETING-out interaction betas (DFBETAS at the meeting
-level), and the same regression without month FE (month-clustered only) for
-comparison with the class-level panel.
+level). (A fund-FE-only variant is not implemented; the class-level comparison
+lives in results/referee_local_battery.json.)
 
 Usage (Wharton JupyterHub):
     %cd /home/xjtlu/dechang/wrds_out     # files: jk_shocks_meeting.csv
@@ -66,7 +66,7 @@ cls AS (
   FROM crsp_q_mutualfunds.fund_style s
   WHERE s.enddt >= '2005-01-01' AND s.crsp_fundno IS NOT NULL
 )
-SELECT j.crsp_fundno, date_trunc('month', j.caldt)::date AS month, j.asset_class,
+SELECT DISTINCT j.crsp_fundno, date_trunc('month', j.caldt)::date AS month, j.asset_class,
        j.mtna_prev, j.mtna,
        (j.mtna - j.mtna_prev * (1 + COALESCE(j.mret,0))) / j.mtna_prev AS flow_pct
 FROM (
@@ -85,13 +85,16 @@ def demean_twoway(y, g1, g2, tol=1e-10, max_iter=60):
     """Absorb fund (g1) and month (g2) FE by alternating projections.
 
     Pure numpy grouping (factorize + bincount): no pandas index alignment,
-    so duplicate/ragged frame indices cannot trigger reindex errors."""
+    so duplicate/ragged frame indices cannot trigger reindex errors.
+    Returns (demeaned_y, n_iter_used); n_iter == max_iter means NOT converged."""
     y = np.asarray(y, dtype=float).copy()
     c1 = pd.factorize(pd.Series(np.asarray(g1)).to_numpy())[0]
     c2 = pd.factorize(pd.Series(np.asarray(g2)).to_numpy())[0]
     n1 = np.bincount(c1)
     n2 = np.bincount(c2)
-    for _ in range(max_iter):
+    it = max_iter
+    for i in range(max_iter):
+        it = i + 1
         prev = y.copy()
         m1 = np.bincount(c1, weights=y) / np.maximum(n1, 1)
         y -= m1[c1]
@@ -99,7 +102,10 @@ def demean_twoway(y, g1, g2, tol=1e-10, max_iter=60):
         y -= m2[c2]
         if np.max(np.abs(y - prev)) < tol * (1 + np.max(np.abs(y))):
             break
-    return y
+    if it == max_iter:
+        print(f"  [WARN] demean_twoway hit max_iter={max_iter} without converging "
+              f"(last delta={np.max(np.abs(y - prev)):.2e})", flush=True)
+    return y, it
 
 def ols_cov(d, xs, g1, g2):
     """OLS with two-way cluster SE (CGM): V = XtXi (Sm + Sf - Smf) XtXi * corrections."""
@@ -162,12 +168,15 @@ def main():
 
     X = ["risk_x_cbi", "risk_x_mp"]
 
+    COLS = ["crsp_fundno", "month", "risk", "flow_pct"]
+
     def build_panel(shift):
         """shift=0: same month; shift=1: flow taken from the month AFTER the shock."""
         if shift == 0:
-            e = df[df["month_id"].isin(jm.index)].copy()
+            e = df[df["month_id"].isin(jm.index)][COLS].copy()
         else:
-            nxt = df.copy()
+            # column-pruned copy: avoids duplicating the full frame in RAM
+            nxt = df[COLS].copy()
             nxt["month_id"] = (nxt["month"] - pd.DateOffset(months=1)).dt.to_period("M")
             e = nxt[nxt["month_id"].isin(jm.index)].copy()
         e = e.merge(jm, left_on="month_id", right_index=True, how="left")
@@ -175,25 +184,30 @@ def main():
         e["risk_x_cbi"] = e["risk"] * e["cbi_jk"]
         e["risk_x_mp"] = e["risk"] * e["mp_jk"]
         e["month_id"] = e["month_id"].astype(str)
+        # defensive dropna: a single NaN would poison bincount group means
+        e = e.dropna(subset=["y", "risk_x_cbi", "risk_x_mp", "crsp_fundno", "month_id"])
         return e
 
     # 1. headline fund-level FE regression (two-way FE + CGM two-way cluster SE)
     out["fe_fund_month_twoway"] = {}
+    out["demean_convergence"] = {}
     for w, sh in [("same", 0), ("post", 1)]:
-        d = build_panel(sh).copy()
-        d["y_d"] = demean_twoway(d["y"].to_numpy(float), d["crsp_fundno"], d["month_id"])
+        d = build_panel(sh)
+        print(f"[{w}] rows: {len(d):,}", flush=True)
+        d["y_d"], it0 = demean_twoway(d["y"].to_numpy(float), d["crsp_fundno"], d["month_id"])
         for x in X:
-            d[f"{x}_d"] = demean_twoway(d[x].to_numpy(float), d["crsp_fundno"], d["month_id"])
+            d[f"{x}_d"], _ = demean_twoway(d[x].to_numpy(float), d["crsp_fundno"], d["month_id"])
         d["y"] = d["y_d"]
+        out["demean_convergence"][w] = it0
         res = ols_cov(d, [f"{x}_d" for x in X], d["crsp_fundno"], d["month_id"])
         out["fe_fund_month_twoway"][w] = res
         print(f"[FE {w}] risk_x_cbi: {res['risk_x_cbi_d']}", flush=True)
 
     # 2. leave-one-MEETING-out on the interaction (DFBETAS diagnostic)
-    e = build_panel(0).copy()
-    e["y_d"] = demean_twoway(e["y"].to_numpy(float), e["crsp_fundno"], e["month_id"])
+    e = build_panel(0)
+    e["y_d"], _ = demean_twoway(e["y"].to_numpy(float), e["crsp_fundno"], e["month_id"])
     for x in X:
-        e[f"{x}_d"] = demean_twoway(e[x].to_numpy(float), e["crsp_fundno"], e["month_id"])
+        e[f"{x}_d"], _ = demean_twoway(e[x].to_numpy(float), e["crsp_fundno"], e["month_id"])
     base = out["fe_fund_month_twoway"]["same"]["risk_x_cbi_d"]["beta"]
     loo = {}
     for m in sorted(e["month_id"].unique()):
