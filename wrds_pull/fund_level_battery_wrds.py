@@ -168,11 +168,20 @@ def make_panel(agg, fomc_off):
     a["log_tna"] = np.log(a["tna_lag"].where(a["tna_lag"] > 0))
     a["flow_vol_12m"] = a.groupby("asset_class")["flow_pct"].transform(
         lambda s: s.rolling(12, min_periods=6).std())
+    # defensive: a duplicated 'date' column makes fm["date"] a DataFrame
+    if isinstance(fomc_off["date"], pd.DataFrame):
+        fomc_off = fomc_off.copy()
+        fomc_off["date"] = fomc_off["date"].iloc[:, 0]
     out = {}
     for w, shift in [("same", 0), ("post", 1)]:
         d = a.copy()
         d["key"] = (d["month"] - pd.DateOffset(months=shift)).dt.to_period("M")
-        fm = fomc_off.reset_index().rename(columns={"index": "date"})
+        fm = fomc_off.reset_index()
+        if "index" in fm.columns:
+            fm = fm.rename(columns={"index": "date"})
+        if isinstance(fm["date"], pd.DataFrame):
+            fm["date"] = fm["date"].iloc[:, 0]
+        fm["date"] = pd.to_datetime(fm["date"])
         fm["key"] = fm["date"].dt.to_period("M")
         p = d.merge(fm, on="key", how="inner")
         p["flow"] = p["flow_pct"] * 100
@@ -189,10 +198,14 @@ def main():
 
     fomc = pd.read_csv("fomc_dataset_2006_latest.csv", parse_dates=["date"])
     jk = pd.read_csv("jk_shocks_meeting.csv", parse_dates=["date"])
+    # defensive: dedup column names (older exports on the hub may carry dup 'date')
+    fomc = fomc.loc[:, ~pd.Index(fomc.columns).duplicated()]
+    jk = jk.loc[:, ~pd.Index(jk.columns).duplicated()]
     jk["date"] = jk["date"].dt.normalize()
     fomc_off = fomc.merge(jk, on="date", how="left")
     fomc_off["mp_shock"], fomc_off["cbi_shock"] = fomc_off["mp_jk"], fomc_off["cbi_jk"]
     print(f"meetings: {fomc_off['date'].nunique()}, with JK shocks: {fomc_off['mp_shock'].notna().sum()}")
+    print("fomc cols:", list(fomc.columns))
 
     variants = [
         ("baseline_vw_cap50",   dict(cap=0.5,  weight="vw")),
