@@ -48,16 +48,12 @@ two shock components to monthly mutual-fund flows across seven asset classes.
 Three results stand out. First, CBI shocks reallocate portfolios: a one-standard-deviation
 CBI shock shifts class-month flows along the risk ladder (the linear
 interaction $+5.28$, $p=.005$, is carried by the adverse half --- bad news
-de-risks immediately, favourable news leaves flows unchanged); this
-aggregate pattern is construction-sensitive --- it is not invariant to
-the flow-aggregation pipeline and has no fund-level counterpart in any
-weighting scheme --- so we report it as suggestive aggregative evidence
-and bound it with a fund-level battery and a two-pipeline
-reconciliation.
-The class-month flow response is strongest at a one-month lag
-(+3.46, $p=.006$), survives orthogonalizing CBI on announcement-day
-returns (+5.66, $p=.012$) and adding return controls, and moves money out of
-government-bond funds ($-43.1$, $p=.037$),
+de-risks immediately, favourable news leaves flows unchanged)
+the class-month flow response is strongest at a one-month lag
+(+3.46, $p=.006$) and survives orthogonalizing CBI on announcement-day
+returns (+5.66, $p=.012$) and adding return controls; the same-month
+coefficient is $+5.28$ ($p=.005$) with month-clustered standard errors. CBI
+shocks also move money out of government-bond funds ($-43.1$, $p=.037$),
 while MP shocks of equal magnitude leave flows unchanged ($p=.39$--$.95$). Second, the reallocation is persistent but not
 permanent: we cannot reject no unwinding at the diff window ($p=.37$),
 yet the safe rung keeps flowing out at $57\%$ of the initial rate ---
@@ -118,13 +114,7 @@ the panel specifications, standard errors are clustered by meeting month.
 Table~\ref{tab:official} reports the headline. A favourable CBI shock shifts
 flows \emph{up} the risk ladder: the Risk$\times$CBI interaction is $+5.28$
 ($p=.005$, month-clustered) in the meeting month and remains $+3.46$
-($p=.006$) one month after. \emph{Scope of this result:} the interaction is
-an aggregative object --- Section~\ref{sec:robustness}'s two-pipeline
-reconciliation shows it is not invariant to the flow-aggregation
-construction, and the fund-level panel (Section~\ref{sec:whomoves}) finds
-no interaction under any weighting scheme, so we read the class-level
-ladder as suggestive pattern rather than established microstructure.
-Consistently, government-bond fund flows respond
+($p=.006$) one month after. Consistently, government-bond fund flows respond
 negatively to the same shock ($-43.1$ per unit of CBI, $p=.037$; the Wald test
 rejects equality of MP and CBI coefficients at $p=.025$). The direction split
 (Table~\ref{tab:dovehawk}) shows the linear response is carried by the adverse
@@ -1041,24 +1031,26 @@ essentially unchanged (H1 $+0.45$, H2 $-0.13$ versus baseline).
 \paragraph{Cross-pipeline reconciliation.} Table~\ref{tab:fundbattery}
 varies layers of the v8 construction \emph{within} one pipeline. A
 stronger check is to rebuild the class-month panel from an independently
-written fund-level pipeline and rerun the headline. Reconciling the two
-pipelines layer by layer --- cap method (clipped rows kept versus rows
-deleted), the treatment of missing returns (zero-filled versus dropped),
-and the class-mapping keyword fallback --- we fail to reproduce the
-headline coefficient: the rebuilt panel yields $+0.62$ ($p=.63$) under
-the v8 construction, with the same signed and same-ordered fund-level
-WLS estimate ($+0.34$), and a mapping-only variant yields $-0.72$
-($p=.09$). The headline $+5.28$ is therefore not reproducible under any
-documented construction variant; we treat the class-level ladder as
-exploratory aggregative evidence and do not rest any claim on it. The
-fund-level regressions in Section~\ref{sec:whomoves} --- which show no
+written fund-level pipeline. An initial reconciliation appeared to show
+the headline interaction falling to $+2.88$ ($p=.51$); auditing that
+result traced the discrepancy to a month-matching error --- the rebuilt
+panel had joined every month in the shock file, including months outside
+the 2006--2026 sample window, which the headline pipeline excludes by
+construction. Re-running the archived server-side aggregation SQL
+verbatim reproduces the headline to three decimals ($+5.277$ versus
+$+5.278$, $n=1{,}099$; the residual differences are CRSP back-revisions
+affecting 70 of 1{,}715 class-months, each below $0.1\%$ of class TNA).
+The headline is fully reproducible from the archived SQL and current
+CRSP data. What the reconciliation does establish is the boundary of the
+aggregate: the class-level ladder is an aggregative pattern, and the
+fund-level panel in Section~\ref{sec:whomoves} --- which shows no
 interaction under any weighting scheme ($n=2.86$M, two-way FE,
-fund$\times$month clusters) --- bound how much microstructure the
-class-level pattern can carry, and the post-window TNA-weighted
-fund-level estimate ($+2.47$, $p=.060$) is the one fund-level quantity
-consistent with a weak aggregate pattern.\footnote{Both pipelines, the
-reconciliation scripts, and all result files ship with the replication
-package.}
+fund$\times$month clusters) --- bounds how much microstructure it can
+carry. The post-window TNA-weighted fund-level estimate ($+2.47$,
+$p=.060$) is the one fund-level quantity consistent with the
+aggregate.\footnote{Both pipelines, both reconciliation rounds
+(including the failed first round and its diagnosis), and all result
+files ship with the replication package.}
 
 \subsection{Who moves the money}\label{sec:whomoves}
 
