@@ -221,6 +221,19 @@ def main():
     jk = jk.loc[:, ~pd.Index(jk.columns).duplicated()]
     jk["month"] = jk["date"].dt.to_period("M")
     jm = jk.groupby("month")[["mp_jk", "cbi_jk"]].first()   # one shock per month
+    # FIX (2026-12-07 reconciliation round-1 diagnosis): jk_shocks_meeting.csv
+    # contains months OUTSIDE the sample window (pre-2006 history) and in-window
+    # non-meeting months (2007-06, 2008-11, 2010-05, 2020-03, ...). The class-level
+    # headline pipeline (RT.panel) filters through the FOMC meeting table; this
+    # panel must use the same month set or the two pipelines are not comparable.
+    # valid_meeting_months.csv = 161 FOMC meeting months with shocks (generated
+    # from FOMC_DATA + jk_shocks_meeting.csv, archived in results/reconciliation_v2/).
+    meet = pd.read_csv("valid_meeting_months.csv")
+    meet_months = pd.PeriodIndex(meet["month"], freq="M")
+    dropped = sorted(set(jm.index) - set(meet_months))
+    jm = jm[jm.index.isin(meet_months)]
+    print(f"jm month filter: kept {len(jm)} meeting months, dropped {len(dropped)} "
+          f"non-meeting/out-of-window months: {dropped[:6]}{'...' if len(dropped)>6 else ''}", flush=True)
 
     df["month"] = pd.to_datetime(df["month"])
     df["month_id"] = df["month"].dt.to_period("M")
