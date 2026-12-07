@@ -108,7 +108,8 @@ def demean_twoway(y, g1, g2, tol=1e-10, max_iter=60):
     return y, it
 
 def ols_cov(d, xs, g1, g2):
-    """OLS with two-way cluster SE (CGM): V = XtXi (Sm + Sf - Smf) XtXi * corrections."""
+    """OLS with two-way cluster SE (CGM): V = XtXi (Sm + Sf - Smf) XtXi * corrections.
+    Passing the SAME column as g1 and g2 degenerates to one-way cluster SE."""
     d = d.dropna(subset=xs + ["y"])
     Y = d["y"].to_numpy(float)
     X = np.column_stack([np.ones(len(d))] + [d[x].to_numpy(float) for x in xs])
@@ -123,10 +124,11 @@ def ols_cov(d, xs, g1, g2):
         S = np.zeros((G, k))
         np.add.at(S, codes, Xe)
         return S.T @ S, G
-    Sm, Gm = meat(d["month_id"])
-    Sf, Gf = meat(d["crsp_fundno"])
-    key = d["month_id"].astype(str) + "|" + d["crsp_fundno"].astype(str)
-    Smf, Gmf = meat(key)
+    g1s = pd.Series(np.asarray(g1)).astype(str).to_numpy()
+    g2s = pd.Series(np.asarray(g2)).astype(str).to_numpy()
+    Sm, Gm = meat(g1s)
+    Sf, Gf = meat(g2s)
+    Smf, Gmf = meat(g1s + "|" + g2s)
     c = lambda G: G / (G - 1) * (n - 1) / (n - k)
     Vm = c(Gm)*Sm + c(Gf)*Sf - c(Gmf)*Smf
     # CGM meat can be non-PSD (negative diag after sandwich => sqrt NaN);
@@ -229,7 +231,7 @@ def main():
     loo = {}
     for m in sorted(e["month_id"].unique()):
         d = e[e["month_id"] != m]
-        loo[m] = round(float(_quick_beta(d, "y_d", [f"{x}_d" for x in X])[0]), 3)
+        loo[m] = round(float(_quick_beta(d, "y_d", [f"{x}_d" for x in X])[1]), 3)  # [1]=interaction, [0]=const(=0)
     arr = np.array(list(loo.values()))
     out["loo_meeting_risk_x_cbi"] = {
         "baseline_beta": base, "n_months": len(months := sorted(e["month_id"].unique())),
@@ -239,6 +241,20 @@ def main():
         "per_month": loo}
     print(f"[LOO] sign share: {out['loo_meeting_risk_x_cbi']['same_sign_share']}, "
           f"range [{arr.min():.2f},{arr.max():.2f}]", flush=True)
+
+    # 3. month-FE-only variant (no fund FE): the spec closest to the class-level
+    #    aggregate -- identifies cross-fund reallocation within class-months.
+    #    Passing month_id as BOTH groups degenerates demean/CGM to one-way.
+    out["fe_month_only"] = {}
+    for w, sh in [("same", 0), ("post", 1)]:
+        d = build_panel(df, jm, sh)
+        d["y_d"], _ = demean_twoway(d["y"].to_numpy(float), d["month_id"], d["month_id"])
+        for x in X:
+            d[f"{x}_d"], _ = demean_twoway(d[x].to_numpy(float), d["month_id"], d["month_id"])
+        d["y"] = d["y_d"]
+        res = ols_cov(d, [f"{x}_d" for x in X], d["month_id"], d["month_id"])
+        out["fe_month_only"][w] = res
+        print(f"[FE month-only {w}] risk_x_cbi: {res['risk_x_cbi_d']}", flush=True)
 
     json.dump(out, open("fund_level_fe_results.json", "w"), indent=1)
     print("written fund_level_fe_results.json")
