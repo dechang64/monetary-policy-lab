@@ -168,22 +168,36 @@ def make_panel(agg, fomc_off):
     a["log_tna"] = np.log(a["tna_lag"].where(a["tna_lag"] > 0))
     a["flow_vol_12m"] = a.groupby("asset_class")["flow_pct"].transform(
         lambda s: s.rolling(12, min_periods=6).std())
-    # defensive: a duplicated 'date' column makes fm["date"] a DataFrame
-    if isinstance(fomc_off["date"], pd.DataFrame):
-        fomc_off = fomc_off.copy()
-        fomc_off["date"] = fomc_off["date"].iloc[:, 0]
+    # normalize the fomc table once. Three real-world shapes to survive:
+    #   (a) date-indexed            -> reset_index yields a proper date column
+    #   (b) date column present     -> keep it
+    #   (c) CSV exported with index -> an int 'index' column exists; renaming it
+    #       to 'date' would poison the panel with epoch-1970 dates, so only a
+    #       datetime-typed column may serve as 'date'
+    fm = fomc_off.reset_index()
+    if "date" not in fm.columns:
+        if "index" in fm.columns and np.issubdtype(fm["index"].dtype, np.datetime64):
+            fm = fm.rename(columns={"index": "date"})
+        else:
+            sys.exit("fomc table has no datetime 'date' column; cols: " + str(list(fm.columns))[:300])
+    fm = fm.loc[:, ~pd.Index(fm.columns).duplicated()]
+    if isinstance(fm["date"], pd.DataFrame):
+        cand = [i for i in range(fm["date"].shape[1])
+                if np.issubdtype(fm["date"].iloc[:, i].dtype, np.datetime64)]
+        if not cand:
+            sys.exit("duplicate 'date' columns but none is datetime64")
+        fm["date"] = fm["date"].iloc[:, cand[0]]
+    if not np.issubdtype(fm["date"].dtype, np.datetime64):
+        fm["date"] = pd.to_datetime(fm["date"])
+    if fm["date"].dt.year.min() < 2000:  # epoch-poisoning sanity gate
+        sys.exit("fomc 'date' looks poisoned (pre-2000 values); check the CSV export")
     out = {}
     for w, shift in [("same", 0), ("post", 1)]:
         d = a.copy()
         d["key"] = (d["month"] - pd.DateOffset(months=shift)).dt.to_period("M")
-        fm = fomc_off.reset_index()
-        if "index" in fm.columns:
-            fm = fm.rename(columns={"index": "date"})
-        if isinstance(fm["date"], pd.DataFrame):
-            fm["date"] = fm["date"].iloc[:, 0]
-        fm["date"] = pd.to_datetime(fm["date"])
-        fm["key"] = fm["date"].dt.to_period("M")
-        p = d.merge(fm, on="key", how="inner")
+        fmk = fm.copy()
+        fmk["key"] = fmk["date"].dt.to_period("M")
+        p = d.merge(fmk, on="key", how="inner")
         p["flow"] = p["flow_pct"] * 100
         p["risk"] = p["asset_class"].map(RISK)
         p["month_id"] = p["key"].astype(str)
