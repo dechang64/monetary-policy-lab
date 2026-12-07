@@ -110,7 +110,7 @@ the panel specifications, standard errors are clustered by meeting month.
 \paragraph{1. Information shocks reallocate portfolios; policy shocks do not.}
 Table~\ref{tab:official} reports the headline. A favourable CBI shock shifts
 flows \emph{up} the risk ladder: the Risk$\times$CBI interaction is $+5.28$
-($p=.005$, month-clustered) in the meeting month and remains $+3.45$
+($p=.005$, month-clustered) in the meeting month and remains $+3.46$
 ($p=.006$) one month after. Consistently, government-bond fund flows respond
 negatively to the same shock ($-43.1$ per unit of CBI, $p=.037$; the Wald test
 rejects equality of MP and CBI coefficients at $p=.025$). The conventional MP
@@ -503,7 +503,7 @@ Fund-level screens complete the flow construction (Appendix~A): funds must repor
 monthly share changes; the flow window must start at the meeting month or
 later (\texttt{gap\ ≤\ 3} calendar months); point-in-time Morningstar
 classification at the aggregation date; and flows bounded at 50\% of TNA to
-contain outliers. The panel aggregates to 1,099 fund-month observations
+contain outliers. The panel aggregates to 1,099 class-month observations
 across seven asset classes (government bonds, corporate bonds, real assets,
 large-cap equity, developed-market equity, emerging-market equity,
 small-cap equity) over 157 meeting months.
@@ -589,7 +589,7 @@ windows (rows). In the meeting
 month, a favourable CBI shock pushes flows up the ladder ($+5.28$, $p=.005$)
 and out of government bonds ($-43.1$, $p=.037$); the MP coefficient is
 insignificant everywhere. One month later the CBI effects persist at roughly
-$60$--$70\%$ of the initial magnitude (ladder $+3.45$, $p=.006$; gov-bond
+$60$--$70\%$ of the initial magnitude (ladder $+3.46$, $p=.006$; gov-bond
 $-24.5$, $p=.024$). By the difference window the ladder effect is statistically
 exhausted ($-1.79$, $p=.37$).
 
@@ -655,7 +655,7 @@ Small-cap equity & +5.63$^{*}$ & +3.05$^{***}$ \\
 Window & MP & CBI & Risk$\times$MP & Risk$\times$CBI \\
 \midrule
 Meeting month & +5.0 (0.469) & -43.1$^{**}$ (0.037) & -0.41 (0.562) & +5.28$^{***}$ (0.005) \\
-Month after & +0.7 (0.884) & -24.5$^{**}$ (0.024) & -0.03 (0.953) & +3.45$^{***}$ (0.006) \\
+Month after & +0.7 (0.884) & -24.5$^{**}$ (0.024) & -0.03 (0.953) & +3.46$^{***}$ (0.006) \\
 Diff (post $-$ same) & -4.6 (0.337) & +17.3 (0.369) & +0.42 (0.392) & -1.79 (0.368) \\
 \midrule
 \multicolumn{5}{p{.92\linewidth}}{\footnotesize \emph{Note:} Government-bond class flow (\% of lagged TNA) on the shock, $n=157$ class-months (HC1); pooled seven-class ladder panel with Risk$\times$shock interactions, $n=1099$ (month-clustered). Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. Wald MP $=$ CBI: $p=.025$ (same), $p=.032$ (post), $p=.27$ (diff). A
@@ -898,9 +898,9 @@ An earlier draft used an LLM score proxied from meeting metadata; it is retired.
 \item
   Correlation with dictionary tone: \textbf{r = +0.351} --- the two measures overlap but are far from redundant.
 \item
-  Correlation with the CBI shock: \textbf{r = +0.027} --- as Pillar 1 requires. The inversion outcome must not be a property of the text; if it were, the decomposition of Section 2.2 would be circular.
+  Correlation with the CBI shock: \textbf{r = +0.027} --- as Pillar 1 requires. The inversion outcome must not be a property of the text; if it were, the decomposition of Section~\ref{pillar-2-from-measurement-window-to-shock-decomposition} would be circular.
 \item
-  No flow contribution (p = 0.17 in the Section 5 specification), mirroring tone --- the null extends to every text measure.
+  No flow contribution (p = 0.17 in the Section~\ref{sec:flows} specification), mirroring tone --- the null extends to every text measure.
 \end{itemize}
 
 \paragraph{Divergence is resolution loss, not bias}\label{divergence-is-resolution-loss-not-bias}
@@ -925,7 +925,7 @@ LLM measures invite a legitimate objection --- hallucination. We therefore porte
   \textbf{Cross-vendor layer}: GPT-4.1-mini, Claude-haiku-4.5, DeepSeek-flash, Gemini-2.5-flash (thinking models; reasoning tokens count against \texttt{max\_tokens} --- operational finding). Pairwise r = 0.89--0.97; sign-level agreement 93.1\% (27/29); \textbf{on the 11 LM-divergence statements, sign agreement across vendor families is 100\%}.
 \end{itemize}
 
-The audit caught exactly one real error: on the Operation Twist statement (2011-09-21) the main router returned +85 (hawkish) once; three reruns returned −70 each time, and all four vendor families independently returned strongly dovish scores (−60 to −90). ``Extend the average maturity of its holdings'' is an easing operation; the correction stands, the score file carries the audit note, and the Section 4 correlations moved r = 0.335 → 0.351.
+The audit caught exactly one real error: on the Operation Twist statement (2011-09-21) the main router returned +85 (hawkish) once; three reruns returned −70 each time, and all four vendor families independently returned strongly dovish scores (−60 to −90). ``Extend the average maturity of its holdings'' is an easing operation; the correction stands, the score file carries the audit note, and the Section~\ref{sec:measurement} correlations moved r = 0.335 → 0.351.
 
 The scatter of dictionary tone against the LLM score makes the same point
 visually: the dictionary compresses the 161 statements into a narrow band
@@ -938,7 +938,7 @@ models.
 
 \section{Robustness}\label{sec:robustness}
 
-\paragraph{Inference.} Table~\ref{tab:se} reports the six-covariance-estimator
+\paragraph{Inference.} Table~\ref{tab:fivese} reports the five-covariance-estimator
 grid for the headline sign-rule regressions. The FG-period tone result
 survives everything (classical/HC1/NW/wild: $p=.003$--$.012$); the sign-rule
 flow results do not (HC1 $p=.34$--$.43$, cluster $p=.47$). This is why the
@@ -1064,7 +1064,7 @@ mean-12b1 variant agrees in sign but not in significance ($p=.22$).
 Window & Official \jk{} series & Sign-rule series \\
 \midrule
 same & +5.28$^{***}$ (1.86) & -0.07 (0.09) \\
-post & +3.45$^{***}$ (1.24) & +0.04 (0.05) \\
+post & +3.46$^{***}$ (1.24) & +0.04 (0.05) \\
 diff & -1.79 (1.98) & +0.11$^{*}$ (0.05) \\
 \midrule
 \multicolumn{3}{p{.85\linewidth}}{\footnotesize \emph{Note:} Month-clustered standard errors in parentheses, $n=1{,}099$; the grid behind the sign-rule column is Table~\ref{tab:multiple} (42 tests, none surviving correction), so its coefficients should be read as a fragile baseline, not a competing estimate. The sign-rule diff coefficient is small but noisy-positive --- consistent with \S\ref{sec:robustness}, where the sign-rule flow grid fails every multiple-testing correction.}\\
@@ -1111,7 +1111,7 @@ Window & Coefficient & Classical & HC1 & Cluster(m) & NW(4) & Wild boot $p$ \\
 same & Risk$\times$CBI $+5.28$ & 1.54 & 0.29$^{\dagger}$ & 1.86 & 1.96 & .047 \\
 same & CBI $-22.7$ & 6.91 & 1.46$^{\dagger}$ & 8.24 & 8.68 & .040 \\
 same & Risk$\times$MP $+1.29$ & 1.93 & 0.23$^{\dagger}$ & 3.44 & 3.74 & .795 \\
-post & Risk$\times$CBI $+3.45$ & 1.44 & 0.12$^{\dagger}$ & 1.24 & 1.03 & .065 \\
+post & Risk$\times$CBI $+3.46$ & 1.44 & 0.12$^{\dagger}$ & 1.24 & 1.03 & .065 \\
 post & CBI $-16.5$ & 6.46 & 0.54$^{\dagger}$ & 6.94 & 5.85 & .065 \\
 \midrule
 \multicolumn{7}{p{.95\linewidth}}{\footnotesize \emph{Note:} SEs for the official-series ladder panel, $n=1{,}099$ (same), $n=1{,}106$ (post); month-clustered is the primary specification. Wild cluster bootstrap: Rademacher weights, 999 draws, seed 42. $^{\dagger}$HC1 ignores within-month cross-class dependence and is shown only for completeness; in one cell its meat matrix is not positive definite (n.a.). Scripts: \texttt{p3\_five\_se.py}; results \texttt{results/p3\_five\_se.json}.}\\
@@ -1200,7 +1200,8 @@ component distinguishes itself in forecast revisions for real GDP growth,
 unemployment, or CPI inflation (all Wald MP $=$ CBI $p > .08$; component
 $p$-values $.16$--$.99$). Under the official series the scale changes and
 one coefficient turns significant --- MP predicts downward revisions of
-unemployment forecasts ($-1.39$, $p=.019$), consistent with the
+unemployment forecasts ($-1.39$, $p=.019$ --- one significant cell among
+nine tested and to be read as such), consistent with the
 Fed-information channel (tightening news revealing stronger conditions) ---
 but the MP $=$ CBI
 contrast remains indistinguishable everywhere (Wald $p \geq .09$), which is
@@ -1217,7 +1218,7 @@ On median splits of the BAA--AAA spread and 12-month CPI inflation the
 state interactions are insignificant ($p \geq .18$ throughout), and the
 ladder interaction survives in both halves. The continuous (standardized)
 versions are more informative: high spread states show a \emph{weaker}
-ladder interaction ($-0.20$, $p=.010$) and a larger government-bond CBI
+ladder interaction ($-0.20$, $p=.010$; standardized units, not comparable one-for-one with the raw-scale $+5.28$) and a larger government-bond CBI
 response ($+1.92$, $p=.006$) --- the reallocation concentrates in calm
 states, consistent with risk-appetite channels shutting down during
 distress. We read the state dependence as suggestive rather than settled:
