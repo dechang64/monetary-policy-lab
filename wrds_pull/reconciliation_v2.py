@@ -85,8 +85,8 @@ def main():
     sql = """
     SELECT j.crsp_fundno, j.caldt AS month, j.mtna, j.mret, s.crsp_obj_cd,
            s.lipper_class_name, s.lipper_obj_name
-    FROM crsp_m_mutualfunds.monthly_tna_ret_nav AS j
-    JOIN crsp_m_mutualfunds.fund_style AS s
+    FROM crsp_q_mutualfunds.monthly_tna_ret_nav AS j
+    JOIN crsp_q_mutualfunds.fund_style AS s
       ON j.crsp_fundno = s.crsp_fundno AND j.caldt BETWEEN s.begdt AND s.enddt
     """
     df = conn.raw_sql(sql)
