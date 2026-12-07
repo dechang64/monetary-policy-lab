@@ -210,4 +210,34 @@ b += ("""\\begin{tablenotes}\\footnotesize
 open(f"{OUT}/t7_multiple_testing.tex", "w").write("% --- auto-generated ---\n" + b)
 print("t7_multiple_testing written")
 
+
+# ── Table 8: dove/hawk asymmetry across seven asset classes (class-month panel) ──
+FC = json.load(open(f"{ROOT}/direction2/flow_class_response_v1.json"))
+ORDER = ['emerging_market_equity','developed_market_equity','small_cap_equity',
+         'large_cap_equity','real_assets','corporate_bonds','government_bonds']
+LABS = {'emerging_market_equity':'Emerging-Market Equity','developed_market_equity':'Developed-Market Equity',
+        'small_cap_equity':'Small-Cap Equity','large_cap_equity':'Large-Cap Equity',
+        'real_assets':'Real Assets','corporate_bonds':'Corporate Bonds','government_bonds':'Government Bonds'}
+def _fc(shock, ac):
+    r = [x for x in FC if x['Asset Class'] == LABS[ac] and x['Shock'] == shock][0]
+    return r
+b = ("\\begin{tabular}{lcc}\n\\toprule\n"
+     "Asset class & Dove CBI & Hawk CBI \\\\\n\\midrule\n")
+for ac in ORDER:
+    cells = []
+    for shock in ['Dove CBI', 'Hawk CBI']:
+        r = _fc(shock, ac)
+        cells.append(f"{r['beta']:+.5f}{stars(r['p'])} ({r['p']:.3f})" if r['p'] >= .001
+                     else f"{r['beta']:+.5f}{stars(r['p'])} ($<$ .001)")
+    disp = {'emerging_market_equity':'Emerging-market equity','developed_market_equity':'Developed-market equity',
+            'small_cap_equity':'Small-cap equity','large_cap_equity':'Large-cap equity',
+            'real_assets':'Real assets','corporate_bonds':'Corporate bonds','government_bonds':'Government bonds'}[ac]
+    b += f"{disp} & " + " & ".join(cells) + " \\\\\n"
+b += ("\\bottomrule\n\\end{tabular}\n")
+b += ("""\\begin{tablenotes}\\footnotesize
+\\item \\textbf{Note.} Class-month panel (7 CRSP asset classes $\\times$ 245 months, 2006--2025), official \\jk{} monthly series (CBI\\_pm), month-clustered standard errors; each cell is a separate regression of class flow (\\% of TNA) on the shock with a linear trend. Dove = negative CBI (favourable information), hawk = positive. Within the dove family, EM, DM, large-cap and government-bond coefficients survive Benjamini--Hochberg at 5\\\\%; hawk coefficients are jointly insignificant. Tier interaction (MP $\\times$ retail tier, pooled): $+0.00064$, $p=.036$. Source: direction2/flow\\_class\\_response\\_v1.json (WRDS CRSP class-level panel, 2026-12-07).
+\\end{tablenotes}""")
+open(f"{OUT}/t8_dove_hawk.tex", "w").write("% --- auto-generated ---\n" + b)
+print("t8_dove_hawk written")
+
 print("all tables ->", OUT)

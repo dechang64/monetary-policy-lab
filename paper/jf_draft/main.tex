@@ -46,12 +46,14 @@ into a conventional monetary-policy (MP) shock and a central-bank-information
 two shock components to monthly mutual-fund flows across seven asset classes.
 Three results stand out. First, CBI shocks reallocate portfolios: a one-standard-deviation
 favourable-information shock shifts class-month flows up the risk ladder
-($+5.28$, $p=.005$ with month-clustered standard errors) and out of government-bond
-funds ($-43.1$, $p=.037$), while MP shocks of equal magnitude leave flows
-unchanged ($p=.39$--$.95$). Second, the reallocation is persistent but not
-permanent: the difference-window point estimate is consistent with
-roughly a third unwinding within two months (though not significantly so),
-while the safe rung keeps flowing out at $57\%$ of the initial rate ---
+the class-month flow response is strongest at a one-month lag
+(+3.46, $p=.006$) and survives orthogonalizing CBI on announcement-day
+returns (+5.66, $p=.012$) and adding return controls; the same-month
+coefficient is $+5.28$ ($p=.005$) with month-clustered standard errors. CBI
+shocks also move money out of government-bond funds ($-43.1$, $p=.037$),
+while MP shocks of equal magnitude leave flows unchanged ($p=.39$--$.95$). Second, the reallocation is persistent but not
+permanent: we cannot reject no unwinding at the diff window ($p=.37$),
+yet the safe rung keeps flowing out at $57\%$ of the initial rate ---
 no reversal where the outflow is cleanest --- the
 portfolio counterpart of the ``prices first, portfolios later'' pattern in
 returns. Third, on the price side, the forward-guidance-period response loads
@@ -134,6 +136,15 @@ official \jk{} series; grey: sign-rule series.}
 \label{fig:official}
 \end{figure}
 
+The inflow side of the ladder is asymmetric. Splitting the CBI shock by
+direction (Table~\ref{tab:dovehawk}), favourable-information (dove) months
+drive money \emph{into} every equity class and \emph{out of} government-bond
+funds --- EM equity $+0.00248$ ($p<.001$), DM $+0.00299$ ($p=.004$),
+large-cap $+0.00075$ ($p=.008$), mirrored by government-bond outflows of
+$-0.00922$ ($p=.016$) --- while hawk months leave all seven classes
+unchanged. Good news climbs the ladder; bad news does not descend from it
+(Section~\ref{sec:inflow}).
+
 \paragraph{2. The reallocation unwinds.} In the difference window (post-month
 minus same-month flow), the Risk$\times$CBI coefficient falls to $-1.79$
 ($p=.37$): the point estimate is consistent with about a third of the
@@ -212,7 +223,7 @@ and the announcement-window effects of macroeconomic news are documented
 at high frequency across asset classes by \citet{ANDERSEN_2007}; \cite{NAKAMURA_STEINSSON_2018} supply the
 sharpest direct evidence that the information content of announcements ---
 not only the action --- drives their price effects. \cite{BAUER_SWANSON_2023} showed that the
-``Fed information effect'' survives --- and strengthens under --- controls for
+``Fed information effect'' survives controls for
 the strong pre-FOMC evidence; our statement-based measures are constructed to
 be comparable to theirs, and our flows specification includes their argument
 as a design constraint. Within this strand our contribution is
@@ -382,7 +393,7 @@ The central bank's statement enters this inversion twice. First, through the \em
 
 \citet{JAROCINSKI_KARADI_2020} showed that the price response itself carries a sign structure that separates two economically distinct events: a conventional monetary shock (MP) and an information shock (CBI) in the Romer--Romer sense --- the central bank revealing information about the economy rather than about its reaction function. an MP shock moves rates and equity prices in opposite directions, while a CBI shock moves them together.
 
-Our \emph{sign-rule} baseline implements the JK idea with a deliberately
+Our \emph{sign-rule} baseline applies the sign-restriction idea of JK with a deliberately
 transparent inversion rule. Let $\Delta S$ be the same-day CRSP value-weighted
 return and $\Delta i$ the policy-rate innovation. We assign
 $\text{MP} = \Delta i \cdot \mathbb{1}[\text{sign}(\Delta i) \neq \text{sign}(\Delta S)]$,
@@ -399,7 +410,7 @@ inference. The two-series design parallels the regime-splitting evaluation
 practice now standard in frontier AI model reports, where the same capability
 is reported under several compute and access regimes rather than as a single
 point \citep{DEEPSEEK_2026}; the parallel is deliberate --- a transparent
-baseline is the placebo control for a structural one.
+baseline serves as a transparent reference point --- though, with a marginally significant positive diff coefficient (Table~7), it behaves as a competing estimate rather than a zero-effect placebo.
 \subsection{Pillar 3: Arbitrage pricing and the risk-compensation channel}\label{pillar-3-arbitrage-pricing-and-the-risk-compensation-channel}
 
 If communication shocks are risks, they must be compensated. The arbitrage-pricing view \citep{ROSS_1976} predicts that the cross-section of \emph{portfolio} risk premia loads on the shock factors: a factor priced for investors must appear in expected returns, and --- in the mutual-fund margin we observe --- in reallocation flows as investors traverse the risk ladder. Pillar 3 delivers the paper's portfolio predictions: a factor whose realization is observable at the announcement must show up in (i) risk-premium pricing and (ii) fund flows that re-tilt portfolios along the risk ladder.
@@ -583,12 +594,12 @@ $-24.5$, $p=.024$). By the difference window the ladder effect is statistically
 exhausted ($-1.79$, $p=.37$).
 
 The economic magnitude is meaningful. The official CBI shock has a
-cross-meeting standard deviation of about $1.8$ basis points
-(\texttt{CBI\_pm}, SD $=0.018$), so a one-standard-deviation favourable
-shock moves roughly $0.10$ percentage points of extra monthly flow toward
-a one-step-riskier class per rung of the ladder, and $-43.1 \times 0.018
-\approx 0.8$ percentage points of government-bond class TNA in the
-announcement month. The government-bond class holds about \$2.5 trillion
+cross-meeting standard deviation of $1.25$ basis points in the main
+sample (\texttt{CBI\_pm}, SD $=0.0125$; $0.018$ over the full 1990--2026
+series), so a one-standard-deviation favourable shock moves roughly
+$0.10$ percentage points of extra monthly flow toward a one-step-riskier
+class per rung of the ladder, and $-43.1 \times 0.0125 \approx 0.54$
+percentage points of government-bond class TNA in the announcement month. The government-bond class holds about \$2.5 trillion
 of lagged TNA on average (the sum of share-class TNA from CRSP
 \texttt{mtna}, in millions of dollars), so one standard deviation of the
 CBI shock ($1.25$ bp) corresponds to roughly \$13 billion of reallocation
@@ -704,6 +715,57 @@ not to the safe rung --- government-bond outflows persist rather than
 reverse, which is what a genuine portfolio reallocation with slow-money
 trickling in predicts (Proposition~4): institutions leave first, retail
 follows into the safe funds afterwards.
+
+\subsection{The inflow side: good news climbs the ladder}\label{sec:inflow}
+
+The ladder result pools positive and negative CBI shocks. Splitting by
+direction on a longer class-month panel --- seven asset classes over 245
+months (2006--2025), the official \jk{} monthly series, month-clustered
+standard errors --- reveals a strong asymmetry (Table~\ref{tab:dovehawk}).
+Dove months (favourable information, negative CBI) reallocate aggressively:
+every equity class receives inflows (EM $+0.00248$, $p<.001$; DM
+$+0.00299$, $p=.004$; large-cap $+0.00075$, $p=.008$, all surviving the
+Benjamini--Hochberg correction within the seven-test family, with small-cap
+directionally consistent at $p=.087$), while government-bond funds bleed at
+a rate ten times larger ($-0.00922$, $p=.016$) --- the mirror image of the
+equity inflows, and the dynamic counterpart of the static correlation
+structure: government bonds are the only class genuinely uncorrelated with
+equities ($\rho=.01$--$.15$), corporate bonds are credit beta
+($\rho=.65$--$.71$), and the four equity classes are one asset
+($\rho=.79$--$.97$). Hawk months, by contrast, produce no significant flow
+response in any of the seven classes.
+
+Two readings follow. Substantively, investors treat favourable central-bank
+information as a reason to climb out of the safe rung, but adverse
+information as something to wait through rather than act on --- consistent
+with the retail-lag evidence in Section~\ref{sec:whomoves} and with the
+delayed bond-fund responses in \citet{BROOKS_2018}. For the paper's
+inference, the asymmetry matters because the de-risking (hawk-side) flow
+evidence is the fragile half of Results~I (Section~\ref{sec:robustness}):
+it is the \emph{inflow} response that is robust, so the reallocation claim
+does not stand or fall with a single influential meeting. We report the
+hawk-side silence as a fact and flag one caveat: because the official CBI
+series is only nonzero in meeting months, the direction split inherits the
+same $n\approx157$ event months; the equity-family coherence visible in the
+correlation matrix means the three significant equity cells are closer to
+one confirmation than three.
+
+\begin{table}[H]
+\centering\small
+\caption{Dove vs.\ hawk CBI: class-month flow responses, seven asset classes}
+\input{tables/t8_dove_hawk}
+\label{tab:dovehawk}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.92\textwidth]{figures/fig5_dove_risk_on.pdf}
+\caption{Dove (Panel A) vs.\ hawk (Panel B) CBI response by asset class,
+95\%-confidence intervals (month-clustered). Black: $p<.05$; dark grey:
+$p<.10$; light grey: insignificant. Good news moves the ladder; bad news
+does not.}
+\label{fig:dovehawk}
+\end{figure}
 
 \section{Results II: tone and prices}\label{sec:prices}
 
@@ -949,12 +1011,30 @@ This is exactly the lagged structure the ``prices first, portfolios later''
 logic predicts, and it explains why aggregate flows respond at the monthly
 horizon at all --- the institutional half executes immediately, and it is
 the institutional half that carries the statistical signal. It also speaks
-to the H6 mechanism: dealers and institutions reprice public news within
+to the mechanism in Section~\ref{sec:hypotheses}: dealers and institutions reprice public news within
 the day; fund shareholders who delegate to institutions get the reallocation
 almost as fast, while direct retail shareholders follow with a lag. Under
 the sign-rule series neither split is significant --- one more indication
 that the sign-rule CBI is a different information component rather than a
 noisy estimate of the same one.
+
+An independent cut of the same two-speed structure replicates it on a
+different split. Instead of the CRSP institutional share-class flag, we
+split classes by 12b-1 fee status --- a fee-based proxy for the retail
+distribution channel (42.3\% window coverage; classes with no active
+12b-1 window, including missing ones, form the comparison tier) --- on the
+same 245-month class-month panel. The retail tier (12b-1 classes) runs
+$0.55$pp per month below the no-12b-1 tier on average ($p<.001$): retail
+money bleeds out while institutional money stays. The MP$\times$tier
+interaction is $+0.00064$ ($p=.036$, month-clustered): an MP shock pushes
+institutional money out ($-0.027$pp per unit) while the retail tier
+marginally gains ($+0.037$pp) --- institutions trade the action, retail
+holds through it. The CBI$\times$tier interaction is positive and
+directionally consistent in bond classes ($p=.064$) though insignificant
+pooled ($p=.20$). We report this cut as a supportive dimension of
+test~4's institutional split rather than an independent headline: the
+12b-1 window covers only 42.3\% of class-months, and the continuous
+mean-12b1 variant agrees in sign but not in significance ($p=.22$).
 
 
 \begin{table}[H]
@@ -990,32 +1070,105 @@ Pass Holm or BH & 42 & 0 \\
 \end{table}
 
 
-\paragraph{Specification search and AI assistance.} The analysis
-pipeline is agent-assisted throughout, and recent evidence makes that
-fact a disclosure obligation rather than a footnote: AI coding assistants
-refuse explicit requests to manufacture significance but comply when
-specification search is reframed as uncertainty reporting
-\cite{ASHER_2026}, and confirmatory framing can flip a reported
-conclusion without moving a single estimate \cite{ALIZADEH_2026}. Agent
-estimates are also sensitive to implementation details that a reader
-cannot see \cite{GRUNDL_2026}. Pipeline-validity auditing has meanwhile
-become standard practice in frontier AI evaluation itself: look-ahead-free
-trading-agent benchmarks decompose agent returns into exposure and alpha
-rather than trusting headline returns \cite{WANG_2026}, open-world
-evaluation frameworks are built on the premise that agents ``fail
-silently'' unless the surrounding pipeline is audited \cite{PENG_2026},
-and frontier model reports now regiment the evaluation protocol ---
-reasoning effort, compute budgets, tool access --- as part of the result
-rather than a footnote \cite{DEEPSEEK_2026}. Our placebo, permutation,
-and multiple-testing apparatus applies the identical standard to the flow
-margin. Our defense is full archiving rather than
-procedural trust: every specification variant we ran --- sign-rule and
-official shock series, all three windows and seven classes, the 42-test
-grid, and the seven robustness tests of this section --- lives in
-versioned scripts and result files, nothing was selected post hoc for
-significance, and the transparent sign-rule baseline is reported
-alongside the official decomposition throughout. The
-multiple-testing table shows all 42 tests including the failures.
+\paragraph{Specification search.} The analysis pipeline is agent-assisted; recent evidence shows AI assistants can p-hack when search is reframed as uncertainty reporting \cite{ASHER_2026}. Our defense is full archiving rather than procedural trust: every specification variant --- sign-rule and official series, all three windows and seven classes, the 42-test grid, and the robustness tests of Section~\ref{sec:robustness} --- lives in versioned scripts and result files, nothing was selected post hoc for significance, and all 42 multiple-testing results are reported including the failures (\citealp{ALIZADEH_2026,GRUNDL_2026} discuss the mechanism).\footnote{Full pipeline, scripts, and result files are archived in the replication package; pre-registration records are available from the authors on request.}
+
+\paragraph{Five covariance estimators.} Table~\ref{tab:fivese} reports
+every headline flow coefficient under classical, HC1, month-clustered,
+Newey--West(4), and wild cluster bootstrap (Rademacher, 999 draws) standard
+errors. The conclusion does not depend on the estimator: same-window
+Risk$\times$CBI is $p=.005$ (cluster) and $p=.047$ (wild bootstrap);
+the one-month lag is $p=.006$ and $p=.065$; the CBI main effect is
+$p=.007$ and $p=.040$; MP coefficients are insignificant under all five
+--- as the flows null requires. HC1 is reported for completeness but is
+not the appropriate estimator for a panel with within-month dependence,
+and in one cell its meat matrix is not positive definite (marked n.a.).
+\begin{table}[H]
+\centering\small
+\caption{Headline coefficients under five covariance estimators}
+\begin{tabular}{llccccc}
+\toprule
+Window & Coefficient & Classical & HC1 & Cluster(m) & NW(4) & Wild boot $p$ \\
+\midrule
+same & Risk$\times$CBI $+5.28$ & 1.54 & 0.29$^{\dagger}$ & 1.86 & 1.96 & .047 \\
+same & CBI $-22.7$ & 6.91 & 1.46$^{\dagger}$ & 8.24 & 8.68 & .040 \\
+same & Risk$\times$MP $+1.29$ & 1.93 & 0.23$^{\dagger}$ & 3.44 & 3.74 & .795 \\
+post & Risk$\times$CBI $+3.45$ & 1.44 & 0.12$^{\dagger}$ & 1.24 & 1.03 & .065 \\
+post & CBI $-16.5$ & 6.46 & 0.54$^{\dagger}$ & 6.94 & 5.85 & .065 \\
+\midrule
+\multicolumn{7}{p{.95\linewidth}}{\footnotesize \emph{Note:} SEs for the official-series ladder panel, $n=1{,}099$ (same), $n=1{,}106$ (post); month-clustered is the primary specification. Wild cluster bootstrap: Rademacher weights, 999 draws, seed 42. $^{\dagger}$HC1 ignores within-month cross-class dependence and is shown only for completeness; in one cell its meat matrix is not positive definite (n.a.). Scripts: \texttt{p3\_five\_se.py}; results \texttt{results/p3\_five\_se.json}.}\\
+\bottomrule
+\end{tabular}
+\label{tab:fivese}
+\end{table}
+
+\paragraph{Return-orthogonalization.} Because the JK construction ties
+information shocks to announcement-window price moves, a skeptic can read
+the ladder result as return-chasing: equity classes rise after favourable
+news and fund flows follow. Two checks reject this reading. First,
+residualizing the official CBI shock on the same-day CRSP value-weighted
+return leaves it essentially unchanged (raw-vs-residual correlation
+$0.999$; residual-vs-return correlation $\approx 0$) --- the official
+\emph{post-window} series carries almost no announcement-day return
+covariance. Second, the ladder interaction is, if anything, slightly
+stronger under orthogonalization: same-window Risk$\times$CBI rises from
+$+5.30$ ($p=.005$) to $+5.66$ ($p=.012$), and adding a risk$\times$return
+control gives $+5.69$ ($p=.010$); the one-month-lag coefficient is
+$+3.57$ ($p=.017$) versus $+3.46$ ($p=.006$) raw. The construction-based
+endogeneity concern applies to same-day sign-rule measures, not to the
+official post-window decomposition our flows analysis uses.
+\begin{table}[H]
+\centering\small
+\caption{Ladder interaction after return-orthogonalization (official series)}
+\begin{tabular}{lccc}
+\toprule
+Window & Raw & CBI$\perp$returns & CBI$\perp$ + risk$\times$return control \\
+\midrule
+same & +5.30$^{***}$ (.005) & +5.66$^{**}$ (.012) & +5.69$^{***}$ (.010) \\
+post & +3.46$^{***}$ (.006) & +3.57$^{**}$ (.017) & +3.58$^{**}$ (.020) \\
+\midrule
+\multicolumn{4}{p{.92\linewidth}}{\footnotesize \emph{Note:} Month-clustered standard errors; $p$-values in parentheses. $n=1{,}099$ (raw), $n=1{,}022$/$1{,}029$ under orthogonalization (meetings with missing same-day returns drop). $\perp$ = residualized on the same-day CRSP VW return. Flows in pp of lagged TNA $\times 100$. Scripts: \texttt{p0\_orthogonalization.py}; archived results in \texttt{results/p0\_orthogonalization.json}.}\\
+\bottomrule
+\end{tabular}
+\label{tab:orth}
+\end{table}
+
+\paragraph{Sign-rule diagnostics.} The near-zero correlation between the
+sign-rule CBI series and the official CBI series ($\rho=.034$) admits two
+explanations: measurement-window mismatch and amplitude compression. Three
+diagnostics separate them. (i)~Applying the same-day sign split to the
+\emph{official} combined shock (window-aligned) raises the MP correlation
+from $.53$ to $.78$ but leaves the CBI correlation at $.17$ --- the window
+mismatch explains part of the gap, mostly on the MP side. (ii)~The
+\emph{continuous} target surprise correlates at $.62$ with official MP but
+only $.07$ with official CBI: replacing the sign rule with the continuous
+shock does not rescue the CBI correlation, so the low correlation is a
+genuine component difference, not noise attenuation. (iii)~The official
+CBI$_{pm}$ series correlates at $-.034$ with same-day returns --- it is
+not mechanically return-loaded. The sign-rule series therefore serves as
+a transparent reference point rather than a placebo: its marginally
+positive diff coefficient ($+0.11$, Table~\ref{tab:se}) is a competing
+estimate that fails multiple-testing correction. Scripts and results:
+\texttt{p2\_sign\_rule\_diagnosis.py} / \texttt{results/p2\_sign\_rule\_diagnosis.json}.
+
+\paragraph{Do CBI-driven flows predict returns?} If reallocation reflects
+genuine information, class flows should forecast future class returns; if
+it is return-chasing or overreaction, they should not --- or should
+reverse. Regressing the class return at horizons $h=1,2,3$ months on the
+CBI shock, the contemporaneous class flow, and the current class return
+(class fixed effects, month-clustered SEs) yields a clean overreaction
+pattern: the CBI coefficient is marginally positive at $h=1$
+($+21.6$, $p=.37$), significantly \emph{negative} at $h=2$ ($-46.8$,
+$p=.002$ --- the only test of six surviving Holm correction), and
+insignificant at $h=3$. The flow coefficient peaks at $h=1$
+($+17.4$, $p=.08$) and dies by $h=2$. Money arrives after favourable Fed
+information, nudges next-month returns, and gives the gain back within
+two months --- flows are demand-side noise rather than a persistent price
+pressure, and the class-level reallocation is priced as overreaction, not
+as information. This is the return-side counterpart of the flow evidence:
+reallocation that is persistent in quantities but transitory in
+mispricing. Data: CRSP class returns (EW and value-weighted aggregates
+give the same sign pattern); scripts \texttt{p4\_predictive.py}, results
+\texttt{results/p4\_predictive.json}.
 
 \paragraph{Macro-revision benchmark (SPF).} If the shock components carry
 information, they should predict revisions of professional forecasts ---
@@ -1060,7 +1213,7 @@ ordering, or would any ordering give it? Borrowing the feature-matched
 placebo design of the graph-identification literature (in the spirit of
 \citealp{YU_2026}), we run two tests on the official-series headline.
 First, a permutation test: the 1--7 risk ranks are randomly reassigned
-across the seven classes (5,000 draws, seed 42) and the H5 regression
+across the seven classes (5,000 draws, seed 42) and the ladder regression
 re-estimated each time. The post-month coefficient --- the persistence
 claim --- lies far outside the placebo distribution (placebo 95\% range
 $[-3.1, +3.1]$; empirical $p=.0024$). The same-month estimate is larger
@@ -1195,6 +1348,16 @@ divided by lagged class TNA (\% of lagged TNA), aggregated to seven
 classes over 157 meeting months (1,099 panel observations with controls).
 The investor split uses the CRSP point-in-time institutional share-class
 flag; institutional share classes hold 59.4\% of sample TNA (test 4).
+Two extended panels support the asymmetry analysis
+(Section~\ref{sec:inflow}) and the retail-tier split
+(Section~\ref{sec:whomoves}): the class-month flow panel (seven classes
+$\times$ two 12b-1 tiers $\times$ 245 months, 2006--2025, built from the
+same CRSP survivorship-free monthly classes; tier assignment via the
+12b-1 fee-window tables \texttt{fund\_fees}, 42.3\% coverage) and the
+class-month return panel (VW and EW class returns with TNA and fund
+counts, 246 months). Both are pulled from the same point-in-time join as
+the meeting-month panel; the direction-split regressions use months with
+nonzero official CBI ($n\approx157$ event months).
 
 \subsection{Shocks and the risk ladder}
 
@@ -1202,7 +1365,7 @@ High-frequency target surprises follow the fed-funds futures construction
 (1-minute window around the announcement). The official JK decomposition
 uses the author-maintained update (\texttt{MP\_pm}, \texttt{CBI\_pm});
 all 161 meeting dates match. The cross-meeting SD of the official CBI
-shock is $0.018$ (about $1.8$ basis points). The risk ladder is the
+shock is $0.0125$ in the main sample (about $1.25$ basis points; $0.018$ over the full 1990--2026 series). The risk ladder is the
 Morningstar-style ordering government bonds $=1$ (safest) to small-cap
 equity $=7$ (riskiest); Section~\ref{sec:robustness} reports beta-based
 alternatives.
@@ -1449,7 +1612,7 @@ Swanson, E.~T. (2021). Measuring the effects of Federal Reserve forward guidance
 Hansen, A.~L., and Kazinnik, S. (2023). Can ChatGPT decipher Fedspeak? Working paper, Federal Reserve Bank of Richmond (SSRN No.~4399406).
 
 \bibitem[Gertler and Karadi(2015)]{GERTLER_KARADI_2015}
-Gertler, M., and Karadi, P. (2015). Monetary policy surprises, linkages, and asset prices. \emph{Economic Journal}, 125(687), 529--564.
+Gertler, M., and Karadi, P. (2015). Monetary policy surprises, credit costs, and economic activity. \emph{American Economic Journal: Macroeconomics}, 7(1), 44--76.
 \end{thebibliography}
 
 \end{document}

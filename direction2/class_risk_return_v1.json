@@ -1,0 +1,72 @@
+[
+ {
+  "Asset class":"Gov Bonds",
+  "Ann. ret (VW)":0.0192513017,
+  "Ann. vol":0.0076280626,
+  "Sharpe":2.5237472054,
+  "Mean mo":0.0015927006,
+  "Max DD":-0.0089215386,
+  "Worst mo":-0.0038101756,
+  "N":246
+ },
+ {
+  "Asset class":"Corp Bonds",
+  "Ann. ret (VW)":0.0469950559,
+  "Ann. vol":0.0567940813,
+  "Sharpe":0.8274639683,
+  "Mean mo":0.0039697455,
+  "Max DD":-0.1567667444,
+  "Worst mo":-0.0874503134,
+  "N":246
+ },
+ {
+  "Asset class":"Real Assets",
+  "Ann. ret (VW)":0.0709069293,
+  "Ann. vol":0.1681428342,
+  "Sharpe":0.4217065189,
+  "Mean mo":0.0069465985,
+  "Max DD":-0.5359799035,
+  "Worst mo":-0.2953865761,
+  "N":246
+ },
+ {
+  "Asset class":"Large-Cap Eq",
+  "Ann. ret (VW)":0.1119037673,
+  "Ann. vol":0.1592412643,
+  "Sharpe":0.7027309645,
+  "Mean mo":0.0099410641,
+  "Max DD":-0.5066689306,
+  "Worst mo":-0.1792569523,
+  "N":246
+ },
+ {
+  "Asset class":"DM Eq",
+  "Ann. ret (VW)":0.0684623842,
+  "Ann. vol":0.1461732143,
+  "Sharpe":0.468364772,
+  "Mean mo":0.0064336464,
+  "Max DD":-0.5052435506,
+  "Worst mo":-0.1859915607,
+  "N":246
+ },
+ {
+  "Asset class":"Small-Cap Eq",
+  "Ann. ret (VW)":0.0943258357,
+  "Ann. vol":0.1507128905,
+  "Sharpe":0.6258644195,
+  "Mean mo":0.0084963218,
+  "Max DD":-0.4929682875,
+  "Worst mo":-0.1833746371,
+  "N":246
+ },
+ {
+  "Asset class":"EM Eq",
+  "Ann. ret (VW)":0.0694665399,
+  "Ann. vol":0.1856238329,
+  "Sharpe":0.3742328712,
+  "Mean mo":0.0070704795,
+  "Max DD":-0.581549316,
+  "Worst mo":-0.2615703938,
+  "N":246
+ }
+]
