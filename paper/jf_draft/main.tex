@@ -264,10 +264,21 @@ the flow--return relationship first documented at the aggregate level by
 momentum and reversal through a feedback channel
 \citep{VAYANOS_WOOLLEY_2013}; \cite{KOIJEN_YOGO_2019} provide the
 demand-system framework within which class-level flow responses are
-portfolio choices. Our MP null speaks directly to this demand-system
+portfolio choices, and the inelastic-markets evidence of
+\citet{GABAIX_KOIJEN_2021} sharpens the quantity margin that framework
+implies: dollar flows move prices when demand is inelastic, which makes
+the cross-sectional pattern of \emph{where} flows go --- not merely their
+aggregate size --- the economically relevant object. Our MP null speaks directly to this demand-system
 margin: an action surprise moves prices through the discount rate without
 moving the quantity allocated, which is what a demand-system reading of
-``prices without quantities'' predicts. On the international margin, US monetary policy
+``prices without quantities'' predicts. On the fund-manager side,
+\citet{HONG_PAN_TIAN_2026} document persistent FOMC-day outperformance by
+macro-active bond funds and show that these funds' pre-FOMC duration
+adjustments predict high-frequency policy shocks; they study the
+\emph{return and positioning} margin of macro-investing skill, which is
+complementary to our \emph{flow allocation} margin --- their funds are
+precisely the investors whose rebalancing our class-level ladder is
+designed to detect. On the international margin, US monetary policy
 reshapes the global financial system's balance sheet
 \citep{MIRANDA_AGRIPPINO_REY_2020}, and
 \cite{ACOSTA_2026} provide the event-study database that quantifies
@@ -972,7 +983,7 @@ consistency with the ladder is weak, Spearman $.07$ same / $.61$ post).
 The official series is not exempted from the correction --- but the
 quantitative claim does not rest on its per-class grid either. What
 carries the load is the pooled ladder interaction (one pre-registered
-test on $n=1{,}099$ observations, $p=.005$ month-clustered, $p=.047$ wild
+test on $n=1{,}099$ observations, $p=.005$ month-clustered, $p=.052$ wild (4{,}999 draws)
 bootstrap), its permutation distribution ($p=.0024$ on the post-month
 coefficient), and the investor-type split (Table~\ref{tab:investor}),
 which is the paper's sharpest evidence precisely because it is a single
@@ -1016,6 +1027,25 @@ consistent with an immediate reallocation response. Concentration is not the
 driver: excluding the five largest funds per class leaves both results
 essentially unchanged (H1 $+0.45$, H2 $-0.13$ versus baseline).
 \input{tables/t9_fund_battery}
+
+\paragraph{Cross-pipeline reconciliation.} Table~\ref{tab:fundbattery}
+varies layers of the v8 construction \emph{within} one pipeline. A
+stronger check is to rebuild the class-month panel from an independently
+written fund-level pipeline (different SQL, same CRSP tables, same
+$\pm50\%$ filter) and rerun the headline on the rebuilt panel. The pooled
+interaction falls to $+2.88$ ($p=.51$): the headline coefficient is not
+invariant to construction choices that the within-pipeline battery does
+not traverse --- chiefly whether cap violations are \emph{clipped} (rows
+kept, values truncated) or \emph{deleted} (rows dropped), and the
+keyword fallback of the class mapping. We therefore treat the
+class-level ladder as exploratory aggregative evidence; the fund-level
+regressions in Section~\ref{sec:whomoves} --- which show no interaction
+under any weighting scheme ($n=2.86$M, two-way FE, fund$\times$month
+clusters) --- bound how much microstructure the class-level pattern can
+carry, and the post-window TNA-weighted fund-level estimate ($+2.47$,
+$p=.060$) is the one fund-level quantity consistent with the
+aggregate.\footnote{Both pipelines are archived; the reconciliation
+script and result file ship with the replication package.}
 
 \subsection{Who moves the money}\label{sec:whomoves}
 
@@ -1118,14 +1148,23 @@ Pass Holm or BH & 42 & 0 \\
 
 \paragraph{Five covariance estimators.} Table~\ref{tab:fivese} reports
 every headline flow coefficient under classical, HC1, month-clustered,
-Newey--West(4), and wild cluster bootstrap (Rademacher, 999 draws) standard
-errors. The conclusion does not depend on the estimator: same-window
-Risk$\times$CBI is $p=.005$ (cluster) and $p=.047$ (wild bootstrap);
+Newey--West(4), and wild cluster bootstrap (Rademacher, null-imposed WCR)
+standard errors. The conclusion does not depend on the estimator: same-window
+Risk$\times$CBI is $p=.005$ (cluster) and $p=.052$ (wild bootstrap, 4{,}999
+draws);
 the one-month lag is $p=.006$ and $p=.065$; the CBI main effect is
 $p=.007$ and $p=.040$; MP coefficients are insignificant under all five
 --- as the flows null requires. HC1 is reported for completeness but is
 not the appropriate estimator for a panel with within-month dependence,
 the HC1 column is reported for completeness under an independence assumption that fails here (see Table~\ref{tab:fivese}).
+The wild-bootstrap row also exposes the limit of the class-level design:
+with the cross-section restricted to seven asset classes, clustering by
+class rather than by month leaves the interaction undistinguishable from
+zero ($p=.37$, 999 draws). The class-level ladder therefore carries
+identification from the time series of 157 meeting months, not from the
+cross-section, and we flag it as aggregative evidence; the fund-level
+panel below, with 42{,}659 fund clusters, is the panel where this
+constraint does not bind.
 \begin{table}[H]
 \centering\small
 \caption{Headline coefficients under five covariance estimators}
@@ -1133,13 +1172,13 @@ the HC1 column is reported for completeness under an independence assumption tha
 \toprule
 Window & Coefficient & Classical & HC1 & Cluster(m) & NW(4) & Wild boot $p$ \\
 \midrule
-same & Risk$\times$CBI $+5.28$ & 1.54 & 2.91 & 1.86 & 1.96 & .047 \\
+same & Risk$\times$CBI $+5.28$ & 1.54 & 2.91 & 1.86 & 1.96 & .052 \\
 same & CBI $-22.7$ & 6.91 & 15.88 & 8.24 & 8.68 & .040 \\
 same & Risk$\times$MP $+1.29$ & 1.93 & 3.75 & 3.44 & 3.74 & .795 \\
 post & Risk$\times$CBI $+3.46$ & 1.44 & 1.58 & 1.24 & 1.03 & .065 \\
 post & CBI $-16.5$ & 6.46 & 8.24 & 6.94 & 5.85 & .065 \\
 \midrule
-\multicolumn{7}{p{.95\linewidth}}{\footnotesize \emph{Note:} SEs for the official-series ladder panel, $n=1{,}099$ (same), $n=1{,}106$ (post); month-clustered is the primary specification. Wild cluster bootstrap: Rademacher weights, 999 draws, seed 42. HC1 is shown for completeness only --- the seven observations within a meeting month share the same shock realization, so independence fails and month-clustered SEs remain the primary specification. HC1 values reflect a corrected implementation (an earlier version multiplied the sandwich meat by the leverage weights, understating SEs by roughly $10\times$; the referee's flag of an implied $t\approx18$ was correct and led to the fix). Scripts: \texttt{p3\_five\_se.py}; results \texttt{results/p3\_five\_se.json}.}\\
+\multicolumn{7}{p{.95\linewidth}}{\footnotesize \emph{Note:} SEs for the official-series ladder panel, $n=1{,}099$ (same), $n=1{,}106$ (post); month-clustered is the primary specification. Wild cluster bootstrap: WCR (null-imposed), Rademacher weights, 4{,}999 draws, seed 42. HC1 is shown for completeness only --- the seven observations within a meeting month share the same shock realization, so independence fails and month-clustered SEs remain the primary specification. HC1 values reflect a corrected implementation (an earlier version multiplied the sandwich meat by the leverage weights, understating SEs by roughly $10\times$; the referee's flag of an implied $t\approx18$ was correct and led to the fix). Scripts: \texttt{p3\_five\_se.py}; results \texttt{results/p3\_five\_se.json}.}\\
 \bottomrule
 \end{tabular}
 \label{tab:fivese}
@@ -1337,7 +1376,7 @@ reversal of the safe-to-risky direction requires. The estimated object is
 therefore the economic ordering itself, not a generic activity gradient.
 
 \emph{Reconciling the two inference engines.} The wild cluster bootstrap
-($p=.047$ same, $.065$ post) and the permutation test ($p=.13$ same,
+($p=.052$ same, $.065$ post) and the permutation test ($p=.13$ same,
 $.0024$ post) answer different questions, and the apparent contradiction
 is informative. The bootstrap holds the economic ordering fixed and asks
 whether sampling and clustering noise could generate the coefficient ---
@@ -1638,6 +1677,12 @@ Cochrane, J.~H. (2011). Presidential address: Discount rates. \emph{Journal of F
 
 \bibitem[Curti and Kazinnik(2023)]{CURTI_KAZINNIK_2023}
 Curti, F., and Kazinnik, S. (2023). Let's face it: Quantifying the impact of nonverbal communication in FOMC press conferences. \emph{Journal of Monetary Economics}, 139, 110--126.
+
+\bibitem[Gabaix and Koijen(2021)]{GABAIX_KOIJEN_2021}
+Gabaix, X., and Koijen, R.~S.~J. (2021). In search of the origins of financial fluctuations: The inelastic markets hypothesis. NBER Working Paper No.~28967.
+
+\bibitem[Hong et al.(2026)]{HONG_PAN_TIAN_2026}
+Hong, C.~Y., Pan, J., and Tian, S. (2026). What can macro-active bond funds tell us about monetary policy change? \emph{Journal of Monetary Economics}, forthcoming.
 
 \bibitem[Frazzini and Lamont(2008)]{FRAZZINI_LAMONT_2008}
 Frazzini, A., and Lamont, O.~A. (2008). Dumb money: Mutual fund flows and the cross-section of stock returns. \emph{Journal of Financial Economics}, 88(2), 299--322.

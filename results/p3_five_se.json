@@ -10,7 +10,10 @@
   },
   "p_classical": 0.0006221718008878699,
   "p_cluster": 0.005099295988409621,
-  "p_wild": 0.047
+  "p_wild": 0.0516,
+  "p_wild_old_999": 0.047,
+  "wild_B": 4999,
+  "wild_method": "WCR null-imposed Rademacher"
  },
  "same:cbi_jk": {
   "beta": -22.694837492221197,
@@ -76,5 +79,10 @@
   "p_classical": 0.33760748014055664,
   "p_cluster": 0.467870282553311,
   "p_wild": 0.5
+ },
+ "wcr_class7": {
+  "p": 0.3734,
+  "B": 999,
+  "G": 7
  }
 }
