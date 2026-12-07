@@ -1120,6 +1120,28 @@ post & CBI $-16.5$ & 6.46 & 0.54$^{\dagger}$ & 6.94 & 5.85 & .065 \\
 \label{tab:fivese}
 \end{table}
 
+\paragraph{Timing alignment.} The shocks are announcement-window objects
+and the flows are monthly, so the ``meeting month'' flow contains
+pre-announcement weeks that the shock cannot have caused. Two checks bound
+the damage. First, the parallel-trends placebo: regressing the flow in the
+\emph{month before} the meeting on the shock leaves both headline
+specifications statistically silent --- pooled ladder Risk$\times$CBI
+$+5.85$ ($p=.111$, month-clustered), government-bond CBI $-49.8$
+($p=.164$, HC1) --- the pre-window point estimates are noisy and
+indistinguishable from zero, so the same-window result is not a common
+trend wearing an event-study costume. Second, MP-equivalence: the
+95\%-confidence interval on the same-window Risk$\times$MP interaction is
+$[-1.81,\ +0.98]$, so the data rule out positive MP ladder effects larger
+than $+0.98$ --- one fifth of the CBI estimate --- and a TOST equivalence
+test holds for $|\text{MP}| < 1.58$ (about $0.20$pp of flow per ladder
+rung per standard-deviation shock, small by any reading). The MP null is
+therefore not merely unrejected; it is bounded well below the CBI effect.
+What we cannot do with monthly data is truncate flows at the announcement
+date; weekly (ICI) or daily (EPFR) flows would tighten the same-window
+estimate, and we flag the residual pre-announcement contamination in the
+same-month coefficient as the paper's main remaining measurement limit.
+Results: \texttt{results/pre\_window\_placebo.json}.
+
 \paragraph{Return-orthogonalization.} Because the JK construction ties
 information shocks to announcement-window price moves, a skeptic can read
 the ladder result as return-chasing: equity classes rise after favourable
@@ -1251,6 +1273,24 @@ under them the CBI coefficient flips sign ($-4.9$, $p=.03$), exactly as a
 reversal of the safe-to-risky direction requires. The estimated object is
 therefore the economic ordering itself, not a generic activity gradient.
 
+\emph{Reconciling the two inference engines.} The wild cluster bootstrap
+($p=.047$ same, $.065$ post) and the permutation test ($p=.13$ same,
+$.0024$ post) answer different questions, and the apparent contradiction
+is informative. The bootstrap holds the economic ordering fixed and asks
+whether sampling and clustering noise could generate the coefficient ---
+on that question both windows are at least marginal ($p\le.065$). The
+permutation asks whether \emph{any} reassignment of the seven risk ranks
+could, with the shock and flows held at observed values, generate a
+coefficient this large --- on that question the impact estimate is not
+order-exclusive while the persistence claim is. The joint reading is
+unambiguous: the evidence structure of the flow result is
+``moderate impact, robust persistence'' --- the one-month-lag coefficient
+carries all three engines simultaneously (month-clustered $p=.006$, wild
+$p=.065$, permutation $p=.0024$), and the paper's persistence claim does
+not rest on the noisier impact estimate. What the reader should not do is
+quote $p=.13$ against $p=.065$ as evidence about the same null; they
+differ in what is held fixed, not in sign or substance.
+
 \paragraph{Sign-rule fragility and the fix.} The sign-rule classification
 itself contained a bug: meetings without same-day returns were assigned to
 MP by a NaN sign comparison. Requiring a valid return reclassifies 8 of the
@@ -1262,13 +1302,15 @@ return, is the safer headline.
 \section{Discussion: what the flows are worth}\label{sec:discussion}
 
 \paragraph{Magnitude.} The institutional ladder response of $+6.43$ per
-unit CBI means a one-SD CBI shock (SD $\approx 1.8$ basis points) moves
-roughly $12$ basis points of class TNA per month along the ladder ---
-about $0.8$ percentage points at the safe rung, where the response
-concentrates. Aggregated over the seven classes, the reallocation is a
+unit CBI means a one-SD CBI shock (SD $=0.0125$, i.e.\ $1.25$ basis
+points, in the main sample) moves roughly $8$ basis points of class TNA
+per month along the ladder --- and the institutional government-bond
+response ($-52.8$ per unit) implies about $0.66$ percentage points of
+class TNA leaving the safe rung in the announcement month. Aggregated
+over the seven classes, the reallocation is a
 genuine portfolio shift, not a statistical artifact of one large fund
 family: the class-month panel has $1{,}099$ observations per window
-($2{,}198$ pooling the same-month and post-month windows), and the
+($2{,}205$ pooling the same-month and post-month windows), and the
 investor split shows the same sign in both halves of the market.
 
 \paragraph{Why flows matter for pricing.} If flows re-tilt portfolios

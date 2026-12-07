@@ -1,0 +1,65 @@
+{
+ "pre_minus1": {
+  "n": 1099,
+  "G": 157,
+  "ladder_risk_x_cbi": {
+   "beta": 5.8482,
+   "se": 3.673,
+   "p": 0.1113
+  },
+  "ladder_cbi": {
+   "beta": -25.424,
+   "p": 0.1594
+  },
+  "gov_cbi_hc1": {
+   "beta": -49.76,
+   "p": 0.1639
+  }
+ },
+ "same": {
+  "n": 1099,
+  "G": 157,
+  "ladder_risk_x_cbi": {
+   "beta": 5.2775,
+   "se": 1.858,
+   "p": 0.0045
+  },
+  "ladder_cbi": {
+   "beta": -22.695,
+   "p": 0.0059
+  },
+  "gov_cbi_hc1": {
+   "beta": -43.06,
+   "p": 0.0351
+  }
+ },
+ "post_plus1": {
+  "n": 1106,
+  "G": 158,
+  "ladder_risk_x_cbi": {
+   "beta": 3.449,
+   "se": 1.237,
+   "p": 0.0053
+  },
+  "ladder_cbi": {
+   "beta": -16.506,
+   "p": 0.0173
+  },
+  "gov_cbi_hc1": {
+   "beta": -24.54,
+   "p": 0.0223
+  }
+ },
+ "mp_ladder_same": {
+  "beta": -0.414,
+  "se": 0.711,
+  "ci": [
+   -1.81,
+   0.98
+  ],
+  "mde80": 1.99,
+  "n": 1099,
+  "tost_delta_min": 1.58
+ },
+ "note": "Timing-alignment placebo + MP equivalence. flow_offset: -1 = flow in the month BEFORE the meeting (parallel trends), 0 = meeting month, +1 = month after. Pooled ladder month-clustered; gov HC1. MP equivalence: 95% CI [lo,hi] on Risk x MP (same window); TOST-min-delta = smallest delta at which the 90% CI lies inside (-delta, delta). CBI same-window estimate = +5.277 for scale comparison."
+}
