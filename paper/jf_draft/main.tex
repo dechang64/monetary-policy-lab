@@ -232,7 +232,16 @@ not only the action --- drives their price effects. \cite{BAUER_SWANSON_2023} sh
 ``Fed information effect'' survives controls for
 the strong pre-FOMC evidence; our statement-based measures are constructed to
 be comparable to theirs, and our flows specification includes their argument
-as a design constraint. Within this strand our contribution is
+as a design constraint. A recent strand builds shocks
+\emph{directly} from communication: \citet{FERNANDEZ_FUERTES_2025} uses a
+multi-agent LLM framework to extract conditional expectations from Beige
+Books and Minutes, yielding narrative surprises with lower measured error
+than market-based ones. Our statement-based sign-rule series is an early
+instance of the same program, and its fragility under standard-error
+discipline (Section~\ref{sec:whymatters}) is a caution that
+text-constructed shocks should be validated against the market-based
+benchmark before being carried into outcome regressions --- precisely the
+validation his framework's lower measurement error is designed to ease. Within this strand our contribution is
 positioning: the identification tree --- futures windows,
 heteroskedasticity, SVAR sign restrictions, and the JK decomposition ---
 all recover the policy-path component with high fidelity, but they differ
@@ -250,8 +259,16 @@ surprise), the risk-ladder interaction, and the unwind result.
 \cite{BANEGAS_2022} estimate flow responses to monetary-policy shocks by fund
 strategy using a factor-augmented VAR shock; \cite{BROOKS_2018} document
 post-FOMC announcement drift in bond markets, consistent with slow
-adjustment after the announcement day. Neither separates the
-information component, which is precisely where our results live. More
+adjustment after the announcement day. Closest on the institutional
+margin, \citet{GARG_2024} develops a bank-versus-fund model in which
+contractionary shocks push mutual funds into equity outflows that bank
+balance sheets absorb, and documents the pattern empirically under
+conventional surprises. None of these separates the information
+component, which is precisely where our results live: our MP null under
+the official decomposition is consistent with his demand-system margin
+(action surprises move prices through discount rates without moving
+allocated quantities), while the CBI response shows that it is the
+information component that reallocates quantities across asset classes. More
 broadly, our outcome variable connects to the fund-flow literature:
 flows transmit shocks into prices through fire-sale and fire-purchase
 externalities \citep{COVAL_STAFFORD_2007}, respond to expected returns
@@ -1686,11 +1703,17 @@ Curti, F., and Kazinnik, S. (2023). Let's face it: Quantifying the impact of non
 \bibitem[Gabaix and Koijen(2021)]{GABAIX_KOIJEN_2021}
 Gabaix, X., and Koijen, R.~S.~J. (2021). In search of the origins of financial fluctuations: The inelastic markets hypothesis. NBER Working Paper No.~28967.
 
+\bibitem[Garg(2024)]{GARG_2024}
+Garg, P. (2024). Equity flows induced by monetary policy: The roles of financial intermediaries. Working paper, Yale University.
+
 \bibitem[Hong et al.(2026)]{HONG_PAN_TIAN_2026}
-Hong, C.~Y., Pan, J., and Tian, S. (2026). What can macro-active bond funds tell us about monetary policy change? \emph{Journal of Monetary Economics}, forthcoming.
+Hong, C.~Y., Pan, J., and Tian, S. (2026). What can macro-active bond funds tell us about monetary policy change? \emph{Journal of Financial Economics}, 185, 104378.
 
 \bibitem[Frazzini and Lamont(2008)]{FRAZZINI_LAMONT_2008}
 Frazzini, A., and Lamont, O.~A. (2008). Dumb money: Mutual fund flows and the cross-section of stock returns. \emph{Journal of Financial Economics}, 88(2), 299--322.
+
+\bibitem[Fernandez-Fuertes(2025)]{FERNANDEZ_FUERTES_2025}
+Fernandez-Fuertes, R. (2025). Monetary policy shocks: A new hope --- Large language models and central bank communication. SSRN Working Paper No.~5669212; AFA 2026 poster session.
 
 \bibitem[G\"{u}rkaynak et al.(2005)]{GURKAYNAK_2005}
 G\"{u}rkaynak, R. S., Sack, B., and Swanson, E. T. (2005). Do actions speak louder than words? The response of asset prices to monetary policy actions and statements. \emph{International Journal of Central Banking}, 1(1), 55--93.
