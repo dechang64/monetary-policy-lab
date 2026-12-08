@@ -679,7 +679,8 @@ statistically silent.)
 
 The official series also reveals a cross-class pattern the sign-rule
 baseline obscured. Table~\ref{tab:h4grid} reports the CBI coefficient for
-every asset class in the meeting month and the month after. The linear coefficients pool both halves; the direction split
+every asset class in the month before, the meeting month and the month
+after. The linear coefficients pool both halves; the direction split
 (Table~\ref{tab:dovehawk}) shows the significant action is on the
 \emph{adverse} half, where government-bond classes --- the safe rung ---
 \emph{gain} funds on bad news ($-58.7$ per adverse unit, $p=.008$) and
@@ -692,6 +693,20 @@ disciplined null for MP is unchanged: no MP coefficient is significant in
 either series at the class level except corporate bonds in the post month
 ($-4.4$, $p=.034$), which is consistent with a slow duration response
 rather than an announcement effect.
+
+We state the reading of these grid coefficients plainly, as the referee
+requires: the same-month coefficients in Table~\ref{tab:h4grid} are
+\emph{not} clean announcement effects. The month-before column shows
+that the same gradient is already present in the preceding month ---
+pooled Risk$\times$CBI $+5.85$ ($p=.113$, month-clustered) before
+against $+5.28$ ($p=.005$) in the meeting month, a difference the data
+cannot reject ($p=.90$) --- and of the 28 grid cells exactly one
+survives multiple-testing correction, emerging-market equity in the
+month \emph{before} (raw $p=.0013$). What the grid documents is a
+common component of announcement-month and pre-announcement-month
+flows, whose timing cannot be pinned to the announcement day at monthly
+frequency; the announcement-window interpretation is a reading of that
+common component, not an established causal event effect.
 
 \paragraph{Independent aggregation check (ICI).} CRSP class-level flows
 are constructed from share-class TNA and NAV, so a natural concern is
@@ -713,19 +728,19 @@ additional identification.
 \begin{table}[H]
 \centering\small
 \caption{CBI shock and class flows, all seven classes (official \jk{} series)}
-\begin{tabular}{lcc}
+\begin{tabular}{lccc}
 \toprule
-Asset class & Same month & Month after \\
+Asset class & Month before & Same month & Month after \\
 \midrule
-Government bonds & -43.06$^{**}$ & -24.54$^{**}$ \\
-Corporate bonds & +10.56 & -1.42 \\
-Real assets & -1.61 & -0.37 \\
-Large-cap equity & +3.08 & -1.31 \\
-Developed-market equity & +7.43 & +2.38 \\
-Emerging-market equity & +9.27$^{*}$ & +7.76 \\
-Small-cap equity & +5.63$^{*}$ & +3.05$^{***}$ \\
+Government bonds & $-49.76$ & -43.06$^{**}$ & -24.54$^{**}$ \\
+Corporate bonds & +12.66$^{*}$ & +10.56 & -1.42 \\
+Real assets & +4.07 & -1.61 & -0.37 \\
+Large-cap equity & +1.69 & +3.08 & -1.31 \\
+Developed-market equity & +4.55 & +7.43 & +2.38 \\
+Emerging-market equity & +14.40$^{***}$ & +9.27$^{*}$ & +7.76 \\
+Small-cap equity & +3.35$^{*}$ & +5.63$^{*}$ & +3.05$^{***}$ \\
 \midrule
-\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} HC1 standard errors; $n = 157$ class-months per class. Dependent variable: class flow (\% of lagged TNA) on the official CBI shock. Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. Cross-class reading: the response concentrates at the two ends of the ladder --- the safe rung loses ($-43.1^{**}$) and the risky equity rungs gain --- while intermediate classes absorb little, consistent with a barbell reallocation rather than a uniform tilt. **Multiple testing, stated plainly:** none of the 21 CBI coefficients (7 classes $\times$ 3 windows) survives Holm or Benjamini--Hochberg correction, and the raw-sign pattern is not orderly (Spearman rank correlation with the ladder: $.07$ same, $.61$ post; equity classes positive in $5/6$ same-month cells). Each cell has $n=157$ and HC1 standard errors, so per-class power is low by construction; the quantitative claim of the paper rests on the government-bond class response (Table~\ref{tab:official}, columns 1--2), the investor-type split within it (Table~\ref{tab:investor}), and the permutation-robust post-window persistence of the pooled interaction --- not on this grid, which is displayed for transparency. *** $p<.01$, ** $p<.05$, * $p<.10$.}\\
+\multicolumn{4}{p{.9\linewidth}}{\footnotesize \emph{Note:} HC1 standard errors; $n = 157$ class-months per class in every window. Dependent variable: class flow (\% of lagged TNA) on the official CBI shock; ``Month before'' matches the meeting month to the \emph{preceding} month's flow (verification: the government-bond same-month coefficient reproduces the audited grid exactly). Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. **Multiple testing, stated plainly:** across the 28 CBI cells (7 classes $\times$ 4 windows), exactly one survives Holm and Benjamini--Hochberg correction --- emerging-market equity in the month \emph{before} (raw $p=.0013$, adjusted $.037$). The survivor is a pre-announcement cell, not an announcement cell: it strengthens the reading, developed in the text, that the class-level coefficients are a common component of announcement-month and pre-announcement-month flows rather than a clean announcement effect. The same/post/diff cells (21 of the 28) survive none of the corrections, and the raw-sign pattern is not orderly (Spearman rank correlation with the ladder: $.07$ same, $.61$ post; equity classes positive in $5/6$ same-month cells). Each cell has $n=157$ and HC1 standard errors, so per-class power is low by construction; the quantitative claim of the paper rests on the government-bond class response (Table~\ref{tab:official}, columns 1--2), the investor-type split within it (Table~\ref{tab:investor}), and the permutation-robust post-window persistence of the pooled interaction --- not on this grid, which is displayed for transparency. *** $p<.01$, ** $p<.05$, * $p<.10$.}\\
 \bottomrule
 \end{tabular}
 \label{tab:h4grid}
@@ -1290,7 +1305,11 @@ pooled ladder Risk$\times$CBI $+5.85$ ($p=.111$) against $+5.28$ ($p=.005$)
 in the meeting month, and government-bond CBI $-49.8$ ($p=.164$) against
 $-43.1$ ($p=.037$). The same-minus-pre difference is $-0.41$ ($p=.90$,
 month-clustered): we cannot reject that the announcement-month gradient
-equals the pre-month gradient. Monthly data cannot separate two
+equals the pre-month gradient. Accordingly, the headline class-level and
+ladder coefficients (Table~\ref{tab:h4grid}, Table~\ref{tab:official})
+are now presented side by side with their pre-window counterparts and are
+read throughout as a common component of announcement-month and
+pre-announcement-month flows, not as event effects. Monthly data cannot separate two
 explanations --- a common-factor correlation (CBI shocks occur in market
 states that also drive slow reallocation) from slow expectation formation
 (investors price Fed information before it is announced, as the

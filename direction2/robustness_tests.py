@@ -224,6 +224,11 @@ def panel(agg, fomc, window="same"):
         a = a.merge(nxt.rename(columns={"flow_pct": "f_next"}), on=keys + ["month"], how="inner")
         a["flow_pct"] = a["f_next"] - a["flow_pct"]
         a["key"] = a["month"].dt.to_period("M")
+    elif window == "pre":
+        # meeting month m -> flow of month m-1. flow(5月) must match a June
+        # meeting: add one month to the flow month, NOT subtract (the 12-07
+        # double-negation bug shifted pre/post labels silently).
+        a["key"] = (a["month"] + pd.DateOffset(months=1)).dt.to_period("M")
     else:
         shift = 1 if window == "post" else 0
         a["key"] = (a["month"] - pd.DateOffset(months=shift)).dt.to_period("M")
