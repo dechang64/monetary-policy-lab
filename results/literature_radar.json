@@ -2776,9 +2776,41 @@
       "already_cited": false,
       "discovered_date": "2026-12-07",
       "scan_id": "20261207_0930"
+    },
+    {
+      "title": "A Survey of Large Language Models in Financial Prediction",
+      "url": "https://arxiv.org/html/2510.05533v1",
+      "snippet": "Large language models are reshaping quantitative investing by turning unstructured financial information into evidence-grounded signals and ...",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_2510.05533",
+      "relevance_score": 0.2,
+      "matched_keywords": [
+        "large language model"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-08",
+      "scan_id": "20261208_0852"
+    },
+    {
+      "title": "Should Central Banks Care About Text Mining? A Literature Review",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4998272",
+      "snippet": "by JC Bricongne · 2024 · Cited by 7 — Besides, the analysis of central banks' communication provides a feedback tool on how to best convey decisions. Albeit powerful, text mining ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_4998272",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-08",
+      "scan_id": "20261208_0852"
     }
   ],
-  "last_scan": "2026-12-07 09:30",
+  "last_scan": "2026-12-08 08:52",
   "scan_history": [
     {
       "date": "2026-05-29 18:55",
@@ -3143,6 +3175,13 @@
       "high_relevance": 0,
       "medium_relevance": 0,
       "low_relevance": 5
+    },
+    {
+      "date": "2026-12-08 08:52",
+      "new_papers": 2,
+      "high_relevance": 0,
+      "medium_relevance": 0,
+      "low_relevance": 2
     }
   ]
 }

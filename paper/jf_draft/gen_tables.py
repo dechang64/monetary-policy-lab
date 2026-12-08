@@ -211,34 +211,50 @@ open(f"{OUT}/t7_multiple_testing.tex", "w").write("% --- auto-generated ---\n" +
 print("t7_multiple_testing written")
 
 
-# ── Table 8: dove/hawk asymmetry across seven asset classes (class-month panel) ──
-FC = json.load(open(f"{ROOT}/direction2/flow_class_response_v1.json"))
-ORDER = ['emerging_market_equity','developed_market_equity','small_cap_equity',
-         'large_cap_equity','real_assets','corporate_bonds','government_bonds']
-LABS = {'emerging_market_equity':'Emerging-Market Equity','developed_market_equity':'Developed-Market Equity',
-        'small_cap_equity':'Small-Cap Equity','large_cap_equity':'Large-Cap Equity',
-        'real_assets':'Real Assets','corporate_bonds':'Corporate Bonds','government_bonds':'Government Bonds'}
-def _fc(shock, ac):
-    r = [x for x in FC if x['Asset Class'] == LABS[ac] and x['Shock'] == shock][0]
-    return r
-b = ("\\begin{tabular}{lcc}\n\\toprule\n"
-     "Asset class & Dove CBI & Hawk CBI \\\\\n\\midrule\n")
-for ac in ORDER:
+# ── Table 8 (v2): favourable vs adverse CBI class-month responses ──
+# updated 2026-12-08: replaces the retired dove/hawk table; the v1 block
+# below was left stale in this script once and a rerun silently downgraded
+# the shipped table -- the generator and the artifact must stay in sync.
+FC2 = json.load(open(f"{ROOT}/direction2/flow_class_response_v2.json"))["results"]
+def _fc2(ac, window, shock):
+    r = [x for x in FC2 if x['asset_class'] == ac and x['window'] == window
+         and x['shock'] == shock]
+    return r[0] if r else None
+LABS2 = {'government_bonds': 'Government bonds', 'corporate_bonds': 'Corporate bonds',
+         'real_assets': 'Real assets', 'large_cap_equity': 'Large-cap equity',
+         'developed_market_equity': 'Developed-market equity',
+         'emerging_market_equity': 'Emerging-market equity',
+         'small_cap_equity': 'Small-cap equity'}
+b2 = ("\\begin{tabular}{lcccc}\n\\toprule\n"
+      " & \\multicolumn{2}{c}{Same month} & \\multicolumn{2}{c}{Month after} \\\\\n"
+      "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}\n"
+      "Asset class & Favourable & Adverse & Favourable & Adverse \\\\\n\\midrule\n")
+for ac in LABS2:
     cells = []
-    for shock in ['Dove CBI', 'Hawk CBI']:
-        r = _fc(shock, ac)
-        cells.append(f"{r['beta']:+.5f}{stars(r['p'])} ({r['p']:.3f})" if r['p'] >= .001
-                     else f"{r['beta']:+.5f}{stars(r['p'])} ($<$ .001)")
-    disp = {'emerging_market_equity':'Emerging-market equity','developed_market_equity':'Developed-market equity',
-            'small_cap_equity':'Small-cap equity','large_cap_equity':'Large-cap equity',
-            'real_assets':'Real assets','corporate_bonds':'Corporate bonds','government_bonds':'Government bonds'}[ac]
-    b += f"{disp} & " + " & ".join(cells) + " \\\\\n"
-b += ("\\bottomrule\n\\end{tabular}\n")
-b += ("""\\begin{tablenotes}\\footnotesize
-\\item \\textbf{Note.} Class-month panel (7 CRSP asset classes $\\times$ 245 months, 2006--2025), official \\jk{} monthly series (CBI\\_pm), month-clustered standard errors; each cell is a separate regression of class flow (\\% of TNA) on the shock with a linear trend. Dove = negative CBI (favourable information), hawk = positive. Within the dove family, EM, DM, large-cap and government-bond coefficients survive Benjamini--Hochberg at 5\\\\%; hawk coefficients are jointly insignificant. Tier interaction (MP $\\times$ retail tier, pooled): $+0.00064$, $p=.036$. Source: direction2/flow\\_class\\_response\\_v1.json (WRDS CRSP class-level panel, 2026-12-07).
-\\end{tablenotes}""")
-open(f"{OUT}/t8_dove_hawk.tex", "w").write("% --- auto-generated ---\n" + b)
-print("t8_dove_hawk written")
+    for window in ("same", "post"):
+        for shock in ("favourable", "adverse"):
+            r = _fc2(ac, window, shock)
+            cells.append(f"{r['beta']:+.2f}{stars(r['p'])} ({r['se']:.2f})")
+    b2 += f"{LABS2[ac]} & " + " & ".join(cells) + " \\\\\n"
+b2 += ("\\bottomrule\n\\end{tabular}\n")
+b2 += ("""\\begin{minipage}{.92\\linewidth}
+\\footnotesize \\emph{Note:} Event-month class panel ($n=157$ months with a nonzero official \\jk{} shock),
+headline specification (controls \\texttt{log\\_tna}, \\texttt{flow\\_vol\\_12m}), month-clustered standard errors
+in parentheses. Symbol convention (Section~\\ref{sec:framework}): a positive CBI shock is favourable news
+(rates and stock prices move up together; \\corrsp{}), adverse $=\\min(\\text{CBI},0)$, favourable
+$=\\max(\\text{CBI},0)$. The significant half is the \\emph{adverse} one: negative CBI shocks produce
+government-bond \\emph{inflows} and equity \\emph{outflows} --- de-risking, the same direction the pooled
+ladder interaction implies for negative shocks. The favourable half is silent in every class. Within the
+seven-test family (same-month adverse), the government-bond coefficient has raw $p=.008$ (BH-adjusted
+$0.056$); no class-level cell survives correction, and the load rests on the pooled interaction
+and the fund-level estimates. This table replaces the earlier dove/hawk table, whose labels inverted the
+symbol convention and whose underlying data file is retired.
+\\end{minipage}""")
+open(f"{OUT}/t8_dove_hawk.tex", "w").write(
+    "% --- auto-generated by gen_tables.py from direction2/flow_class_response_v2.json (t8 v2); do not edit numbers by hand ---\n"
+    "\\small\n\\caption{Favourable vs.\\ adverse CBI: class-month flow responses (official JK series)}\n"
+    "\\label{tab:dovehawk}\n" + b2 + "\n")
+print("t8_dove_hawk written (v2)")
 
 # ── Table 10: holdings-level exposure x CBI -> fund-month flows (TFN s12) ──
 import math

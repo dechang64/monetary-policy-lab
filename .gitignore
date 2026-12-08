@@ -64,3 +64,4 @@ delivery_v9.2/*.zip
 results/paper2_*.json
 delivery_v9.2.zip
 *.zip
+data/jk_official/
