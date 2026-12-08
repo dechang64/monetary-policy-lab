@@ -28,7 +28,8 @@ import numpy as np
 import pandas as pd
 
 CHUNK_DIR = "crsp_holdings_chunks"
-OUT_CSV = "crsp_holdings_fund_exposure.csv"
+OUT_CSV = "crsp_holdings_fund_exposure.csv.gz"  # gzip: the plain CSV died
+# on JupyterHub's home quota (Errno 122); gz is ~10x smaller
 PROGRESS = "agg_progress.json"
 DATE_CANDS = ["report_dt", "eff_dt", "effective_date", "report_date", "hdate", "fdate", "date"]
 VAL_CANDS = ["percent_tna", "hldval", "holding_value", "market_val", "market_value"]
@@ -242,7 +243,26 @@ def main():
     else:
         log("WRDS unreachable: CSV keeps crsp_portno (fund link can be added later)")
 
-    ex.to_csv(OUT_CSV, index=False)
+    # disk-space preflight: the quota death happened exactly here
+    try:
+        st = os.statvfs(".")
+        free_mb = st.f_bavail * st.f_frsize / 1e6
+        log(f"disk free: {free_mb:,.0f} MB")
+        if free_mb < 200:
+            log("cleaning per-chunk intermediates to free space "
+                "(safe: they are only needed to resume)")
+            for f_ in glob.glob(f"{mid_dir}/*_agg.parquet"):
+                os.remove(f_)
+            st = os.statvfs(".")
+            free_mb = st.f_bavail * st.f_frsize / 1e6
+            log(f"disk free after cleanup: {free_mb:,.0f} MB")
+            if free_mb < 200:
+                log("WARNING: still tight -- delete old pull caches if any "
+                    "(e.g. tfn s12 chunks) or write output to /tmp")
+    except OSError:
+        pass
+
+    ex.to_csv(OUT_CSV, index=False, compression="gzip")
     log(f"SAVED {OUT_CSV}: {len(ex):,} rows")
     log("DONE -- download this CSV to the chat.")
 
