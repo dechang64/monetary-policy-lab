@@ -1,0 +1,29 @@
+{
+ "n_meetings": 161,
+ "D1": {
+  "sr_cbi vs official_cbi": 0.03388351162125083,
+  "sr_mp vs official_mp": 0.5272823392627294,
+  "sr_cbi vs official_mp": 0.3504144737419624,
+  "sr_mp vs official_cbi": 0.10086936644615353
+ },
+ "D1b_window_aligned": {
+  "official_signsplit_cbi vs official_cbi": 0.16997035422762205,
+  "official_signsplit_mp vs official_mp": 0.7791218702642222,
+  "corr(comb, target_shock)": 0.61741368309687
+ },
+ "D2_amplitude": {
+  "std_sr_cbi": 0.6152216671943695,
+  "std_official_cbi": 0.012505474340655494,
+  "std_ratio": 49.196188040166874,
+  "std_sr_mp": 0.5983922352815313,
+  "std_official_mp": 0.045282407250292034,
+  "std_ratio_mp": 13.214673680531243,
+  "corr_continuous_target_vs_official_cbi": 0.07380535057554101,
+  "corr_continuous_target_vs_official_mp": 0.6186669712714744
+ },
+ "D3": {
+  "corr_cbi_pm_vs_sameday_CRSP": -0.033993559121697346,
+  "corr_mp_pm_vs_sameday_CRSP": -0.2682555426601885,
+  "corr_target_vs_sameday_CRSP": -0.1631968293857584
+ }
+}
