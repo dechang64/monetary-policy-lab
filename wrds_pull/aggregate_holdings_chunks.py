@@ -30,8 +30,6 @@ import pandas as pd
 CHUNK_DIR = "crsp_holdings_chunks"
 OUT_CSV = "crsp_holdings_fund_exposure.csv"
 PROGRESS = "agg_progress.json"
-WRDS_SCHEMAS = ("crsp_q_mutualfunds", "crsp")
-
 DATE_CANDS = ["report_dt", "eff_dt", "effective_date", "report_date", "hdate", "fdate", "date"]
 VAL_CANDS = ["percent_tna", "hldval", "holding_value", "market_val", "market_value"]
 PORT_CANDS = ["crsp_portno", "portno"]
@@ -42,7 +40,6 @@ def log(msg):
 
 
 def detect_cols(chunk_path):
-    cols = list(pd.read_parquet(chunk_path).columns) if False else None
     # read only the schema: zero data rows
     import pyarrow.parquet as pq
     cols = pq.read_schema(chunk_path).names
@@ -200,11 +197,14 @@ def main():
         ex["crsp_portno"] = pd.to_numeric(ex["crsp_portno"], errors="coerce")
         n0 = len(ex)
         ex = ex.merge(mp, on="crsp_portno", how="inner")
-        log(f"portno merge: {len(ex):,} rows ({n0:,} portno-quarters x "
-            f"{mp['crsp_fundno'].nunique():,} funds pre-filter)")
+        log(f"portno merge: {n0:,} portno-quarters expanded to {len(ex):,} rows "
+            f"(each x map rows for that portno)")
         ex = ex[(ex["q_end"] >= ex["begdt"]) & (ex["q_end"] <= ex["enddt"])]
         log(f"date-interval filter: {len(ex):,} rows with q_end in [begdt, enddt]")
-        del ex["q_end"]
+        # interval columns served their purpose; keep the CSV schema identical
+        # on both paths (weighted and unweighted) -- audit fix: the merge
+        # otherwise leaks begdt/enddt into the unweighted output
+        ex = ex.drop(columns=["q_end", "begdt", "enddt"])
         if n0 > 0 and len(ex) == 0:
             # fuse: never write a silent 0-row CSV. Dump both sides' columns
             # and a sample so the mismatch is diagnosable from the log alone.
@@ -216,18 +216,29 @@ def main():
         if len(ex) == 0:
             sys.exit("no aggregated rows at all -- check chunk contents")
         if ex.duplicated(["crsp_fundno", "quarter"]).any():
-            # one fund with several portfolios: value-weight by n_holdings
+            # one fund with several portfolios: value-weight by n_holdings.
+            # NaN guard: a NaN pct (chunk gap on a class column) would be
+            # skipped in the weighted numerator while its weight stays in
+            # the denominator -- biased average. Exclude such rows from the
+            # weighted pool entirely and log how many were dropped.
+            pct_cols = [c for c in ex.columns if c.startswith("pct_")]
+            n_bad = int(ex[pct_cols].isna().any(axis=1).sum())
+            if n_bad:
+                log(f"weighted average: dropping {n_bad} rows with NaN pct "
+                    "(incomplete chunk coverage for that portno-quarter)")
+                ex = ex.dropna(subset=pct_cols)
             w = ex["n_holdings"].clip(lower=1)
-            for c_ in [c for c in ex.columns if c.startswith("pct_")]:
+            for c_ in pct_cols:
                 ex[c_] = ex[c_] * w
             agg = ex.groupby(["crsp_fundno", "quarter"], as_index=False).agg(
-                {**{c_: "sum" for c_ in ex.columns if c_.startswith("pct_")},
-                 "n_holdings": "sum"})
-            for c_ in [c for c_ in agg.columns if c_.startswith("pct_")]:
+                {**{c_: "sum" for c_ in pct_cols}, "n_holdings": "sum"})
+            for c_ in [x for x in agg.columns if x.startswith("pct_")]:
                 agg[c_] = agg[c_] / agg["n_holdings"]  # weighted average; pct cols still sum to 100 per fund-quarter
             ex = agg
             log("multi-portfolio funds: n_holdings-weighted average within fund-quarter")
-        ex = ex.drop(columns=["crsp_portno"])
+        # crsp_portno is gone on the weighted path (groupby consumed it);
+        # drop with errors="ignore" so both paths land on the same schema
+        ex = ex.drop(columns=["crsp_portno"], errors="ignore")
     else:
         log("WRDS unreachable: CSV keeps crsp_portno (fund link can be added later)")
 
