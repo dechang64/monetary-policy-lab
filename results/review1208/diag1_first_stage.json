@@ -1,0 +1,54 @@
+{
+ "diag1_corr": {
+  "corr(CBI_pm, S&P same-day)": 0.017,
+  "corr(MP_pm, S&P same-day)": -0.262,
+  "corr(CBI_pm, CRSP VW same-day)": -0.034,
+  "corr(MP_pm, CRSP VW same-day)": -0.268,
+  "corr(CBI_pm, 2y yield chg)": 0.056,
+  "corr(MP_pm, 2y yield chg)": 0.434,
+  "corr(CBI_pm, 10y yield chg)": -0.036,
+  "corr(MP_pm, 10y yield chg)": 0.199
+ },
+ "diag1_1ststage_sp500": {
+  "const": {
+   "beta": 0.2676,
+   "t": 0.17
+  },
+  "cbi_jk": {
+   "beta": 1.8156,
+   "t": 0.01
+  },
+  "mp_jk": {
+   "beta": -7.3291,
+   "t": -0.21
+  }
+ },
+ "diag1_1ststage_ty2_chg": {
+  "const": {
+   "beta": -0.0071,
+   "t": -1.79
+  },
+  "cbi_jk": {
+   "beta": 0.3342,
+   "t": 1.06
+  },
+  "mp_jk": {
+   "beta": 0.6677,
+   "t": 7.68
+  }
+ },
+ "diag1_1ststage_ty10_chg": {
+  "const": {
+   "beta": -0.0089,
+   "t": -1.56
+  },
+  "cbi_jk": {
+   "beta": -0.2107,
+   "t": -0.47
+  },
+  "mp_jk": {
+   "beta": 0.3354,
+   "t": 2.69
+  }
+ }
+}

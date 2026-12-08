@@ -1,0 +1,14 @@
+{
+ "corr(CBI_pm, S&P_hf_30min)": 0.289,
+ "CBI_pm->S&P_hf beta,t": [
+  11.437,
+  3.81
+ ],
+ "corr(MP_pm, S&P_hf_30min)": -0.7,
+ "MP_pm->S&P_hf beta,t": [
+  -7.645,
+  -12.36
+ ],
+ "corr(sp500_sameday, sp500_hf)": 0.302,
+ "R2(hf S&P ~ CBI+MP)": 0.57
+}
