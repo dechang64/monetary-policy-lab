@@ -37,7 +37,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() els
 
 
 def find_file(name):
-    for d in (os.getcwd(), HERE, os.path.dirname(HERE), os.path.expanduser("~")):
+    # ~/wrds_out added explicitly: the earlier pull scripts (step3_tiers,
+    # p5_p19) write there, and Dongsheng may run this script from ~ itself
+    # (his last run had the script in home, dump in ~/wrds_out)
+    home = os.path.expanduser("~")
+    for d in (os.getcwd(), HERE, os.path.dirname(HERE), home,
+              os.path.join(home, "wrds_out"), os.path.join(HERE, "wrds_out"),
+              os.path.join(os.path.dirname(HERE), "wrds_out")):
         p = os.path.join(d, name)
         if os.path.exists(p):
             return p
@@ -60,9 +66,12 @@ def fetch_monthly_tna_ret():
     (monthly_tna_ret_nav_dump.csv, verified table on the hub). Live query is
     last resort and uses the VERIFIED table name monthly_tna_ret_nav
     (columns caldt/mret/mtna) from wrds_pull_p5_p19.py -- the earlier draft's
-    monthly_tna_ret/date were guesses and would have failed on the hub."""
+    monthly_tna_ret/date were guesses and would have failed on the hub.
+    Returns (df, None) on success or (None, diagnostic) on total failure."""
+    tried = []
     for cand_name in (FLOWS_CACHE_NAME, "monthly_tna_ret_nav_dump.csv"):
         cached = find_file(cand_name)
+        tried.append(cached or f"NOT FOUND: {cand_name}")
         if cached:
             log(f"using cached {cached}")
             df = pd.read_csv(cached)
@@ -74,13 +83,13 @@ def fetch_monthly_tna_ret():
                 continue
             df = df.rename(columns={dcol: "date"})
             df["date"] = pd.to_datetime(df["date"])
-            return df
+            return df, None
     try:
         import wrds
         db = wrds.Connection()
     except Exception as e:
-        log(f"WRDS unreachable ({type(e).__name__}); cannot build flows")
-        return None
+        return None, (f"WRDS unreachable ({type(e).__name__}: {e}); "
+                      f"cache search results: {tried}")
     try:
         q = """
         SELECT crsp_fundno, caldt AS date, mtna, mret
@@ -91,10 +100,12 @@ def fetch_monthly_tna_ret():
         db.close()
         log(f"monthly_tna_ret_nav: {len(df):,} fund-months")
         df.to_csv(FLOWS_CACHE, index=False)
-        return df
+        return df, None
     except Exception as e:
-        log(f"monthly_tna_ret_nav query failed: {e}")
+        qerr = f"monthly_tna_ret_nav query failed: {e}"
+        log(qerr)
         # fallback: report available tables so the fix is one edit away
+        tbl_info = ""
         try:
             import wrds
             db = wrds.Connection()
@@ -102,13 +113,13 @@ def fetch_monthly_tna_ret():
                 try:
                     ts = [t for t in db.list_tables(lib) if "tna" in t.lower()
                           or "ret" in t.lower()]
-                    log(f"  {lib} tna/ret tables: {ts}")
+                    tbl_info += f" | {lib} tna/ret tables: {ts}"
                 except Exception:
                     pass
             db.close()
         except Exception:
             pass
-        return None
+        return None, (f"cache search: {tried}; {qerr}{tbl_info}")
 
 
 def load_shocks():
@@ -151,9 +162,9 @@ def main():
         ["crsp_fundno", "q_match", "tre_lag1", "agency_lag1", "bond_flag_lag1"]]
     log(f"lagged exposure: {len(lag):,} rows")
 
-    flows = fetch_monthly_tna_ret()
+    flows, diag = fetch_monthly_tna_ret()
     if flows is None:
-        sys.exit("no flows data -- script cannot proceed")
+        sys.exit(f"no flows data -- {diag}")
     flows = flows.sort_values(["crsp_fundno", "date"])
     flows["mtna"] = pd.to_numeric(flows["mtna"], errors="coerce")
     flows["mret"] = pd.to_numeric(flows["mret"], errors="coerce")
