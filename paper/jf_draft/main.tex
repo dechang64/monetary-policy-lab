@@ -675,8 +675,7 @@ of lagged TNA on average (the sum of share-class TNA from CRSP
 adverse CBI shock ($1.25$ bp) corresponds to roughly \$18 billion of
 flight-to-safety into government-bond funds in the announcement month.
 (These are adverse-half magnitudes; the favourable half is
-statistically silent.) The ladder
-classes.
+statistically silent.)
 
 The official series also reveals a cross-class pattern the sign-rule
 baseline obscured. Table~\ref{tab:h4grid} reports the CBI coefficient for
@@ -688,13 +687,28 @@ equity classes bleed ($+11.95$ EM, $p=.046$; $+7.73$ small-cap,
 $p=.040$), while favourable months leave all classes statistically
 unchanged. The sign-rule
 series, by contrast, concentrates all of its action in one or two classes
-with no coherent cross-class ordering. The sign-rule
-series, by contrast, concentrates all of its action in one or two classes
 with no coherent cross-class ordering. The
 disciplined null for MP is unchanged: no MP coefficient is significant in
 either series at the class level except corporate bonds in the post month
 ($-4.4$, $p=.034$), which is consistent with a slow duration response
 rather than an announcement effect.
+
+\paragraph{Independent aggregation check (ICI).} CRSP class-level flows
+are constructed from share-class TNA and NAV, so a natural concern is
+that the government-bond result is an artefact of that aggregation. The
+Investment Company Institute's monthly bond-fund flow series (Fact Book
+bond categories, percent of TNA, 2005--2025; 158 meeting months) gives
+the same picture from an independent compiler: aggregate bond-fund flows
+are statistically flat in favourable months ($+4.96$, $t=0.53$) but net
+\emph{outflows} ($+10.94$, $t=2.20$) in adverse-CBI months. Together
+with the CRSP government-bond inflow ($-58.7$, $p=.008$) and the
+positive (though low-powered) corporate-bond outflow estimate, this is
+consistent with \emph{within}-bond quality migration --- investors leave
+credit categories and enter the safe rung (flight-to-quality) --- rather
+than bond funds as a whole gaining. The ICI pre-window coefficient
+($+10.18$, $t=2.47$) mirrors the pre-trend concern documented for the
+CRSP data, so we report this as corroborating direction, not as
+additional identification.
 
 \begin{table}[H]
 \centering\small
@@ -1298,7 +1312,15 @@ the same-window interaction is the sampling-inference counterpart. The
 one-month-lag coefficient is the only object that survives both engines
 (permutation $p=.0024$; wild bootstrap and clustered $p\le.006$), and the
 paper's persistence claim rests there. Weekly (ICI) or daily (EPFR)
-flows would identify the announcement-day component.
+flows would identify the announcement-day component, and monthly
+aggregation cannot: in the ICI monthly actuals covering 2024--2026,
+FOMC months account for 68\% of the sample, so the meeting-month versus
+non-meeting-month contrast has essentially no discriminating power by
+construction (category-level mean differences are sign-inconsistent and
+small across all seven classes), and ICI's public weekly estimates roll
+only the last four weeks of history. Announcement-day identification
+therefore requires EPFR or an institutional weekly source --- the
+identification upgrade is a data-access constraint, not a design choice.
 Fourth, MP-equivalence, stated in comparable units (an earlier draft
 mixed an interaction bound with a level coefficient and reported ``one
 fifth'', then ``twelve times''; both were unit errors, corrected here).
