@@ -1,0 +1,186 @@
+{
+ "meta": {
+  "mode": "local",
+  "note": "Fund-level sensitivity battery on the official JK series, pipeline-matched: 3-month continuity filter and fund-level +-50% default cap mirror flow_server_agg.py (v8). pipeline_matched_vw_50pct should reproduce the paper's H1/H2; other variants are the referee-requested sensitivity checks (equal weighting, tighter cap, top-5-fund exclusion). H2 = gov-bond class flow on MP/CBI (HC1 + month-clustered); H1 = pooled ladder with Risk x shock interactions (month-clustered). fund-level flow = mtna_t - mtna_{t-1}*(1+mret_t)."
+ },
+ "pipeline_matched_vw_50pct": {
+  "H2_gov_cbi_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 8,
+   "hc1_se": 0.0
+  },
+  "H2_gov_cbi_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 9,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 24,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 27,
+   "hc1_se": 0.0
+  }
+ },
+ "vw_raw_no_bound": {
+  "H2_gov_cbi_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 8,
+   "hc1_se": 0.0
+  },
+  "H2_gov_cbi_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 9,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 24,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 27,
+   "hc1_se": 0.0
+  }
+ },
+ "equal_weighted_capped_50pct": {
+  "H2_gov_cbi_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 8,
+   "hc1_se": 0.0
+  },
+  "H2_gov_cbi_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 9,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 24,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 27,
+   "hc1_se": 0.0
+  }
+ },
+ "equal_weighted_capped_25pct": {
+  "H2_gov_cbi_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 8,
+   "hc1_se": 0.0
+  },
+  "H2_gov_cbi_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 9,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 24,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 27,
+   "hc1_se": 0.0
+  }
+ },
+ "vw_capped_drop_top5_funds": {
+  "H2_gov_cbi_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 8,
+   "hc1_se": 0.0
+  },
+  "H2_gov_cbi_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 9,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 24,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 27,
+   "hc1_se": 0.0
+  }
+ },
+ "ew_capped_drop_top5_funds": {
+  "H2_gov_cbi_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 8,
+   "hc1_se": 0.0
+  },
+  "H2_gov_cbi_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 9,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_same": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 24,
+   "hc1_se": 0.0
+  },
+  "H1_ladder_post": {
+   "beta": 0.0,
+   "cluster_se": 0.0,
+   "cluster_p": NaN,
+   "n": 27,
+   "hc1_se": 0.0
+  }
+ }
+}
