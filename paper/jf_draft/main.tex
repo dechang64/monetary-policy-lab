@@ -1158,6 +1158,34 @@ aggregate.\footnote{Both pipelines, both reconciliation rounds
 (including the failed first round and its diagnosis), and all result
 files ship with the replication package.}
 
+\paragraph{Holdings-level exposure.} The fund-level boundary raises one
+further question: is the class-level ladder driven by what individual
+funds actually hold? To answer it we match security-level holdings (CRSP
+s12 snapshots, 2.19M fund-quarters) to CRSP fund identifiers, compute
+each fund's lagged-quarter treasury share and agency-MBS share, and
+regress meeting-month fund flows on exposure$_{t-1}\times$CBI with fund
+and meeting-month fixed effects and two-way (fund, month) clustered
+standard errors. The result is a clean null: for bond funds, the
+treasury-exposure interaction is $-0.157\times10^{-4}$ ($t=-0.83$,
+$n=779{,}353$, 18{,}303 funds) and the agency interaction is
+economically and statistically zero ($t=-0.03$); Table~\ref{tab:holdingsexposure}
+reports the full battery. Across all fund types the interaction is
+negative and precisely estimated ($t=-5.62$) but economically negligible
+--- a one-standard-deviation CBI shock ($\sigma=0.015$ in the official
+series) moves the flow of a fund with average treasury exposure by well
+under one hundredth of a basis point of lagged TNA.
+Neither channel comes close to the class-level ladder magnitudes. We
+conclude that the safe-asset reallocation documented at the class level
+operates through the share-class/category layer --- investors and
+distribution channels moving between classes --- rather than through
+cross-sectional differences in what individual funds hold, which is
+consistent with the class-level reading of the ladder in
+Section~\ref{sec:ladder}.\footnote{The meeting-month count here (163)
+follows the official JK series collapsed to one shock per calendar
+month, which includes emergency-meeting months outside the 161-month
+class-level sample; the two samples are therefore not row-identical.}
+\input{tables/t10_holdings_exposure}
+
 \subsection{Who moves the money}\label{sec:whomoves}
 
 We split each class's flows by share-class investor type using the CRSP
