@@ -79,7 +79,7 @@ def fetch_monthly_tna_ret():
         tried.append(cached or f"NOT FOUND: {cand_name}")
         if cached:
             log(f"using cached {cached}")
-            df = pd.read_csv(cached)
+            df = read_csv_progress(cached)
             # column names differ between this script's cache and the step3
             # dump -- normalize to (crsp_fundno, date, mtna, mret)
             dcol = next((c for c in ("date", "caldt") if c in df.columns), None)
@@ -148,13 +148,33 @@ def load_shocks():
     return None
 
 
+def read_csv_progress(path, usecols=None, chunk=2_000_000):
+    """Chunked CSV read with a heartbeat line per chunk -- the silent phase
+    Dongsheng hit: hub disks make multi-GB reads take minutes with zero
+    output, which looks exactly like a hang."""
+    import time
+    t0 = time.time()
+    parts, total = [], 0
+    for i, chunk_df in enumerate(pd.read_csv(path, usecols=usecols,
+                                             chunksize=chunk), start=1):
+        parts.append(chunk_df)
+        total += len(chunk_df)
+        print(f"    ... reading {os.path.basename(path)}: {total:,} rows "
+              f"({time.time()-t0:.0f}s)", flush=True)
+    df = pd.concat(parts, ignore_index=True)
+    del parts
+    print(f"    done: {total:,} rows in {time.time()-t0:.0f}s", flush=True)
+    return df
+
+
 def main():
     ex_path = find_file(EXPOSURE_NAME)
     if ex_path is None:
         sys.exit(f"missing {EXPOSURE_NAME} -- searched cwd, {HERE}, its parent, "
                  f"and home; run aggregate_holdings_chunks.py v6 first")
     log(f"exposure file: {ex_path}")
-    ex = pd.read_csv(ex_path)
+    log("reading exposure gz (2.2M rows, ~1 min on hub disks)...")
+    ex = read_csv_progress(ex_path)
     log(f"exposure: {len(ex):,} fund-quarters, {ex['crsp_fundno'].nunique():,} funds")
     # drop the 1,421 all-NaN rows found in the sanity check
     ex = ex.dropna(subset=["pct_treasury", "pct_agency_mbs", "pct_corp"])
@@ -174,6 +194,7 @@ def main():
     flows, diag = fetch_monthly_tna_ret()
     if flows is None:
         sys.exit(f"no flows data -- {diag}")
+    log("processing flows (sort + shift + flow construction)...")
     flows = flows.sort_values(["crsp_fundno", "date"])
     flows["mtna"] = pd.to_numeric(flows["mtna"], errors="coerce")
     flows["mret"] = pd.to_numeric(flows["mret"], errors="coerce")
