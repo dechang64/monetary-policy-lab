@@ -123,9 +123,13 @@ def fetch_monthly_tna_ret():
 
 
 def load_shocks():
-    """Official Jarocinski CBI, meeting month indexed. Search several names
-    in cwd / script dir / parent / home."""
-    names = ["jk_shocks_official.csv", "jk_shocks.csv", "jarocinski_shocks.csv"]
+    """Official Jarocinski CBI, meeting month indexed. Primary candidate is
+    the project's own meeting-matched file (data/jk_shocks_meeting.csv,
+    columns date/mp_jk/cbi_jk, 329 meetings 1990-2026, 161/161 match with
+    our 2006-2026 sample -- pre-2006 meetings drop out automatically in the
+    flows merge). Falls back to generic names."""
+    names = ["jk_shocks_meeting.csv", "jk_shocks_official.csv",
+             "jk_shocks.csv", "jarocinski_shocks.csv"]
     for name in names:
         p = find_file(name)
         if p:
@@ -133,9 +137,9 @@ def load_shocks():
             log(f"shocks: {p} ({len(s)} rows, cols {list(s.columns)})")
             return s
     log("no shocks CSV found -- searched: " + ", ".join(names)
-        + " in cwd / script dir / parent / home")
-    log("place the official Jarocinski CBI file as jk_shocks_official.csv "
-        "(columns: date/month, cbi) next to this script")
+        + " in cwd / script dir / parent / home / wrds_out")
+    log("upload data/jk_shocks_meeting.csv (columns: date, mp_jk, cbi_jk) "
+        "to the hub next to this script")
     return None
 
 
@@ -181,14 +185,21 @@ def main():
     shocks = load_shocks()
     if shocks is None:
         sys.exit("no shocks file")
-    # normalize shock columns: accept (date|month) + (cbi|shock|mp)
+    # normalize shock columns: date + CBI (project file uses cbi_jk)
     dcol = next(c for c in ("date", "month") if c in shocks.columns)
-    vcol = next(c for c in ("cbi", "shock", "mp", "mp_shock") if c in shocks.columns)
+    vcol = next(c for c in ("cbi_jk", "cbi", "shock", "mp", "mp_shock")
+                if c in shocks.columns)
     shocks = shocks[[dcol, vcol]].rename(columns={dcol: "date", vcol: "cbi"})
     shocks["date"] = pd.to_datetime(shocks["date"])
     shocks["m"] = shocks["date"].dt.to_period("M")
-    shocks = shocks[["m", "cbi"]].dropna()
-    log(f"shocks: {len(shocks)} meetings, {shocks['m'].min()} -> {shocks['m'].max()}")
+    # collapse same-month meetings: flows are monthly, so two announcements
+    # in one month (e.g. 2020-03 emergency + scheduled) cannot each get the
+    # same flow row. The main script (fund_level_fe_wrds.py) uses
+    # groupby("month").first() -- keep the IDENTICAL convention or the two
+    # pipelines are not comparable.
+    shocks = shocks.groupby("m", as_index=False).first()[["m", "cbi"]].dropna()
+    log(f"shocks: {len(shocks)} meeting months after same-month collapse "
+        f"({shocks['m'].min()} -> {shocks['m'].max()})")
 
     flows["m"] = pd.to_datetime(flows["date"]).dt.to_period("M")
     # only meeting months carry CBI; all other months are excluded from the
