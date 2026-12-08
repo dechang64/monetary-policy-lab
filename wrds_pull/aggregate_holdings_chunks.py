@@ -167,8 +167,10 @@ def main():
         mport = next((c for c in ("crsp_portno", "portno") if c in mp.columns), None)
         mfund = next((c for c in ("crsp_fundno", "fundno") if c in mp.columns), None)
         mp = mp.rename(columns={mport: "crsp_portno", mfund: "crsp_fundno"})
-        for cc in ("crsp_portno", "crsp_fundno"):
-            mp[cc] = pd.to_numeric(mp[cc], errors="coerce")
+        # .assign avoids the pandas-3.0 chained-assignment FutureWarning
+        # (mp[cc] = pd.to_numeric(mp[cc], ...) reads-and-writes in two steps)
+        mp = mp.assign(**{cc: pd.to_numeric(mp[cc], errors="coerce")
+                          for cc in ("crsp_portno", "crsp_fundno")})
         mp = mp.dropna().drop_duplicates()
         ex["crsp_portno"] = pd.to_numeric(ex["crsp_portno"], errors="coerce")
         n0 = len(ex)
