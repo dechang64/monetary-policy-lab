@@ -31,23 +31,26 @@ package. We thank the seminar participants at XJTLU for comments.}}
 
 \begin{abstract}
 \noindent
-When FOMC announcements reveal good news about the economy, do investors
-move money --- and who moves first? Using the official \jk{} (2020)
-decomposition of high-frequency announcement surprises into a
-monetary-policy (MP) and a central-bank-information (CBI) shock, matched
-to 161 FOMC meetings 2006--2026, we relate both components to monthly
-mutual-fund flows across seven asset classes. The robust finding is a
-\emph{safe-asset institutional outflow}: government-bond funds lose
-$0.54\%$ of lagged TNA per one-SD CBI shock in the announcement month
-($p=.037$) and $0.31\%$ the month after ($p=.024$); institutional classes
-exit first ($-52.8$, $p=.021$) while retail money trickles out two months
-later ($+35.4$, $p=.040$). MP shocks leave flows unchanged --- their
-equivalence bound is an order of magnitude below the CBI response. The
-pooled risk-ladder interaction is \emph{not} robust (permutation $p=.13$;
-announcement-month flows resemble the month before at similar magnitude),
-so we read the evidence as institutional repricing of Fed information
-rather than a causal ladder reallocation: prices first, portfolios later
---- and institutional portfolios first.
+When FOMC announcements reveal bad news about the economy, money moves ---
+into government-bond funds first, from institutional share classes. Using
+the official \jk{} (2020) decomposition of high-frequency announcement
+surprises, matched to 161 FOMC meetings 2006--2026 and monthly mutual-fund
+flows across seven asset classes, we find: (i)~\emph{bad news descends the
+ladder} --- adverse CBI shocks drive government-bond inflows ($-58.7$ per
+unit on the adverse regressor, $p=.008$; institutional classes $-72.6$,
+$p=.002$) and equity outflows, while favourable months leave every class
+unchanged; institutional classes respond along the ladder to
+\emph{both} halves ($p=.018$ favourable, $p=.003$ adverse), retail does
+not. (ii)~MP shocks leave flows unchanged: their equivalence bound is
+$0.044$pp per rung per one-SD shock, about $1.5$ times below the CBI
+ladder response and $2.7$ times below the government-bond response.
+(iii)~The linear ladder interaction ($+5.28$, $p=.005$) is carried by the
+government-bond class and is not robust: it survives rank permutation only
+at a one-month lag, announcement-month flows resemble the month before
+(same$-$pre difference $-0.41$, $p=.90$), and a pseudo-announcement-day
+placebo does not reject a common-factor reading ($p=.10$). We therefore
+read the evidence as bad-news de-risking consistent with institutional
+repricing of Fed information, not as a cleanly identified causal response.
 \end{abstract}
 
 \newpage
@@ -91,63 +94,42 @@ the panel specifications, standard errors are clustered by meeting month.
 
 \subsection{What we find}\label{sec:findings}
 
-\paragraph{1. Information shocks move money out of safe assets, led by institutions; policy shocks do not move money at all.}
-The result we can defend cell by cell is the safe-asset response:
-government-bond fund flows fall $-43.1$ per unit of CBI in the meeting
-month ($p=.037$; $-0.54$pp per one-SD shock) and $-24.5$ one month after
-($p=.024$); the pooled risk-ladder interaction is $+5.28$ ($p=.005$) in
-the meeting month and $+3.46$ ($p=.006$) one month after, with a
-permutation $p$ of $.0024$ on the post window but $.13$ on the same
-window, and --- stated plainly --- the pooled interaction is carried by
-the government-bond class: excluding it collapses the interaction to
-$+0.09$ ($p=.97$). The investor split locates the mechanism: institutional
-classes exit government bonds on announcement day ($-52.8$, $p=.021$)
-while retail money follows two months later ($+35.4$, $p=.040$). The
-conventional MP shock --- the same regressor that moves Treasury yields
-on impact ($t=7.7$) --- produces nothing anywhere ($p=.39$--$.95$), and
-its equivalence bound is an order of magnitude below the safe-asset CBI
-response. Investors do not respond to the action; they respond to what
-the statement \emph{reveals} --- and the investors who respond first are
-institutions. Because announcement-month flows resemble the month before
-(Section~\ref{sec:ladder}), we present this as evidence
-\emph{consistent with} institutional repricing of Fed information rather
-than a cleanly identified causal effect.
-
-Figure~\ref{fig:official} plots the three-window path of both the
-risk-ladder interaction and the government-bond flow response, with
-95\%-confidence intervals; the sign-rule series is overlaid for contrast.
-The contrast between panels is the paper in one picture: under the official
-series the ladder response is large, precisely estimated, and its sign is
-economically coherent; under the sign rule it is small and noisy.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=.92\textwidth]{figures/fig1_flows_windows.pdf}
-\caption{Fund-flow responses across event windows. Panel A: Risk$\times$CBI
-interaction from the class-month panel (month-clustered 95\% intervals).
-Panel B: government-bond flow on the CBI shock (HC1 intervals). Black:
-official \jk{} series; grey: sign-rule series.}
-\label{fig:official}
-\end{figure}
-
-The adverse side of the ladder is asymmetric. Splitting the CBI shock by
-direction (Table~\ref{tab:dovehawk}), adverse-information months drive money
-\emph{into} government-bond funds and \emph{out of} equity --- bond inflow
-$-58.74$ per unit of the adverse (negative-valued) shock regressor
-($p=.008$; BH-adjusted $.056$), EM equity $+11.95$ ($p=.046$), small-cap
-$+7.73$ ($p=.040$) --- while favourable months leave all seven classes
-unchanged. Bad news descends the ladder; good news does not climb it
-(Section~\ref{sec:inflow}).
+\paragraph{1. Bad news moves money into safe assets, led by institutional share classes; good news moves nothing; policy shocks move nothing at all.}
+The direction split is where the result lives. Splitting the CBI shock at
+zero, adverse months drive money \emph{into} government-bond funds
+($-58.7$ per unit on the negative-valued adverse regressor, $p=.008$;
+institutional classes $-72.6$, $p=.002$; retail $-48.5$, $p=.012$) and
+out of equity, while favourable months leave every class unchanged ---
+bad news descends the ladder; good news does not climb it. The pooled
+ladder interaction ($+5.28$, $p=.005$ meeting month; $+3.46$, $p=.006$
+one month after) is carried entirely by the government-bond class:
+excluding it collapses the interaction to $+0.09$ ($p=.97$), and a
+rank-permutation test rejects order exclusivity only at the one-month
+lag ($p=.0024$; same month $p=.13$). Institutional share classes
+respond along the ladder to \emph{both} halves of the shock (favourable
+$+6.66$, $p=.018$; adverse $+6.36$, $p=.003$) while retail responds
+weakly at best ($p=.54$ favourable, $p=.059$ adverse) --- the
+two-speed structure. We write ``share classes'' rather than
+``investors'': the CRSP institutional flag is a distribution-channel
+proxy, not an investor-type measurement. The conventional MP shock ---
+the regressor that moves Treasury yields on impact ($t=7.7$) --- leaves
+flows unchanged everywhere, bounded below the CBI response at both
+scales (Section~\ref{sec:robustness}). Because announcement-month flows
+resemble the month before and a pseudo-announcement-day placebo does
+not reject a common-factor reading (Section~\ref{sec:ladder}), we
+present all of this as evidence \emph{consistent with} institutional
+repricing of Fed information, not as a cleanly identified causal
+effect.
 
 \paragraph{2. The reallocation unwinds.} In the difference window (post-month
 minus same-month flow), the Risk$\times$CBI coefficient falls to $-1.79$
 ($p=.37$): the point estimate is consistent with about a third of the
 initial risk-on shift reversing, though the difference is not statistically
 significant (the post-month response retains $65\%$ of the impact). At the
-safe rung the flows do not reverse at all: the government-bond outflow
-continues in the following month at $57\%$ of the same-month rate
-($-24.5$, $p=.024$; two-month cumulative $-0.85$ pp of lagged TNA per
-one-SD shock, $t=-2.93$).
+safe rung the adverse response does not reverse at all: the
+government-bond inflow on bad news continues in the following month at
+$57\%$ of the same-month rate ($-24.5$, $p=.024$; two-month cumulative
+$-0.85$ pp of lagged TNA per one-SD shock, $t=-2.93$).
 This is the portfolio counterpart of the post-announcement drift and reversal
 pattern documented for prices, and it links the flow evidence directly to the
 ``prices first, portfolios later'' logic of \S\ref{sec:prices}.
@@ -461,7 +443,7 @@ We compress the pillars into the smallest structure that generates Implications 
 
 \textbf{Proposition 2 (regime-dependent text relevance).} Tone \(\hat t\) has incremental price content, \(\partial p / \partial \hat t \neq 0\) holding \((m, c)\) fixed, if \(\tau_t\) is informative about \(\theta\) --- i.e., when the paradigm makes words carry state information (forward guidance; explicit reactions functions). In action-centric paradigms \(\tau_t \to \infty\) and the text carries no state information. This is Implication 2.
 
-\textbf{Proposition 3 (flows as residual demand).} Let investors of type \(k\) (risk rank \(r_k\)) hold claims on factor portfolios; a hawkish information update raises the required compensation on high-\(r_k\) factors, so optimal reallocation satisfies \(f_k \propto -r_k \, c\) for information news and \(f_k \perp r_k\) for pure action news --- Implication 3's ladder and MP-flow null --- with flow response at the monthly horizon an order of magnitude smaller than the price response because \(c\) is already in the price (Implication 4). \emph{Proof idea:} first-order condition of mean-variance demand with heterogeneous factor loadings; derivation in Appendix C. Under the sign convention of \S\ref{sec:twokinds}
+\textbf{Proposition 3 (flows as residual demand).} Let investors of type \(k\) (risk rank \(r_k\)) hold claims on factor portfolios; a \emph{favourable} CBI update lowers the required compensation on high-\(r_k\) factors, so flows rise with risk rank on favourable news (\(f_k \propto +r_k \, c\) for \(c>0\)); equivalently, adverse news (\(c<0\)) drives funds \emph{down} the ladder, satisfying \(f_k \propto -r_k \, |c|\). The convention throughout is favourable = positive CBI. Under pure action news \(c=0\) and \(f_k \perp r_k\) --- Implication 3's ladder and MP-flow null --- with flow response at the monthly horizon an order of magnitude smaller than the price response because \(c\) is already in the price (Implication 4). \emph{Proof idea:} first-order condition of mean-variance demand with heterogeneous factor loadings; derivation in Appendix C. Under the sign convention of \S\ref{sec:twokinds}
 (positive CBI = favourable news), the same condition reads \(f_k \propto
 +r_k\, c\) with \(c\) the favourable-information component; we state it in
 hawkish form for compactness.
@@ -652,37 +634,45 @@ CRSP VW same-day return (\%) & $-0.034$ (corr) & $-0.268$ (corr) \\
 Table~\ref{tab:official} is the paper's core table. Columns 1--2 show the
 H2 government-bond regressions (HC1) and columns 3--4 the H1 pooled
 risk-ladder panel (month-clustered); each is reported for the three
-windows (rows). In the meeting
-month, a favourable CBI shock pushes flows up the ladder ($+5.28$, $p=.005$)
-and out of government bonds ($-43.1$, $p=.037$); the MP coefficient is
-insignificant everywhere. One month later the CBI effects persist at roughly
-$60$--$70\%$ of the initial magnitude (ladder $+3.46$, $p=.006$; gov-bond
-$-24.5$, $p=.024$). By the difference window the ladder effect is statistically
-exhausted ($-1.79$, $p=.37$).
+windows (rows). In the meeting month, the CBI shock moves money ($+5.28$,
+$p=.005$; gov-bond $-43.1$, $p=.037$); the MP coefficient is
+insignificant everywhere. One month later the CBI effects persist at
+roughly $60$--$70\%$ of the initial magnitude (ladder $+3.46$, $p=.006$;
+gov-bond $-24.5$, $p=.024$). By the difference window the ladder effect
+is statistically exhausted ($-1.79$, $p=.37$). The \emph{directional}
+content of these linear coefficients is the adverse half
+(Section~\ref{sec:inflow}): the government-bond response is a
+bad-news inflow, and the favourable half is silent everywhere --- the
+linear coefficients are dominated by de-risking months, not good-news
+reallocation.
 
 The economic magnitude is meaningful. The official CBI shock has a
 cross-meeting standard deviation of $1.25$ basis points in the main
 sample (\texttt{CBI\_pm}, SD $=0.0125$; $0.018$ over the full 1990--2026
-series), so a one-standard-deviation favourable shock moves roughly
-$0.10$ percentage points of extra monthly flow toward a one-step-riskier
-class per rung of the ladder, and $-43.1 \times 0.0125 \approx 0.54$
-percentage points of government-bond class TNA in the announcement month. The government-bond class holds about \$2.5 trillion
+series), so in the adverse half a one-standard-deviation shock moves
+roughly $0.10$ percentage points of extra monthly flow toward a
+one-step-safer class per rung of the ladder, and $58.7 \times 0.0125
+\approx 0.73$ percentage points of government-bond class TNA in the
+announcement month. The government-bond class holds about \$2.5 trillion
 of lagged TNA on average (the sum of share-class TNA from CRSP
-\texttt{mtna}, in millions of dollars), so one standard deviation of the
-CBI shock ($1.25$ bp) corresponds to roughly \$13 billion of reallocation
-out of government-bond funds in the announcement month, with the ladder
-interaction aggregating similar orders of magnitude across the seven
+\texttt{mtna}, in millions of dollars), so one standard deviation of an
+adverse CBI shock ($1.25$ bp) corresponds to roughly \$18 billion of
+flight-to-safety into government-bond funds in the announcement month.
+(These are adverse-half magnitudes; the favourable half is
+statistically silent.) The ladder
 classes.
 
 The official series also reveals a cross-class pattern the sign-rule
 baseline obscured. Table~\ref{tab:h4grid} reports the CBI coefficient for
-every asset class in the meeting month and the month after. The pattern is
-exactly what favourable-information reallocation should look like:
-government-bond classes --- the safe rung --- \emph{lose} funds
-($-43.1$, $p=.037$; $-24.5$, $p=.024$), while equity classes
-\emph{gain} ($+5.6$ to $+9.3$ among the riskier equity classes), with
-lower equity-side precision, as expected when the signal is diffused
-across many classes rather than concentrated in one. The sign-rule
+every asset class in the meeting month and the month after. The linear coefficients pool both halves; the direction split
+(Table~\ref{tab:dovehawk}) shows the significant action is on the
+\emph{adverse} half, where government-bond classes --- the safe rung ---
+\emph{gain} funds on bad news ($-58.7$ per adverse unit, $p=.008$) and
+equity classes bleed ($+11.95$ EM, $p=.046$; $+7.73$ small-cap,
+$p=.040$), while favourable months leave all classes statistically
+unchanged. The sign-rule
+series, by contrast, concentrates all of its action in one or two classes
+with no coherent cross-class ordering. The sign-rule
 series, by contrast, concentrates all of its action in one or two classes
 with no coherent cross-class ordering. The
 disciplined null for MP is unchanged: no MP coefficient is significant in
@@ -829,7 +819,7 @@ in returns.
 
 \begin{table}[H]
 \centering
-\caption{Favourable vs.\ adverse CBI: class-month flow responses (official JK series)}
+\caption{Direction split (Table): flow responses on the favourable and adverse CBI halves, seven classes and three windows (official JK series)}
 \input{tables/t8_dove_hawk}
 \label{tab:dovehawk}
 \end{table}
@@ -837,7 +827,7 @@ in returns.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.92\textwidth]{figures/fig5_dove_risk_on.pdf}
-\caption{Favourable vs.\ adverse CBI response by asset class (same month),
+\caption{Direction split (Figure): same-month response by asset class,
 95\%-confidence intervals (month-clustered). Black: $p<.05$; grey:
 insignificant. Bad news descends the ladder --- bond inflows, equity
 outflows; the favourable half is silent.}
@@ -1013,7 +1003,15 @@ statements sit where the dictionary is flattest --- four consecutive 2020
 QE statements at tone ≈ 3.1--3.5 are scored −75 to −85 by the committee of
 models.
 
-\paragraph{Positioning.} Our LLM measure is a concurrent entry into the growing literature on LLM-based central-bank text scoring; its distinguishing feature is the five-layer audit trail and the demonstrated resolution advantage over dictionaries, not novelty for its own sake.
+\paragraph{Positioning.} Our LLM measure is a concurrent entry into the growing literature on LLM-based central-bank text scoring; its distinguishing feature is the five-layer audit trail and the demonstrated resolution advantage over dictionaries, not novelty for its own sake. One coupling fact must be stated plainly: the text measures add
+\emph{nothing} to the flow results (LLM hawkishness in the flow
+specification, $p=.17$; dictionary sentiment likewise), and the
+price-side horse race involves two measures correlated at $r=.351$, so
+``sentiment survives'' is a relative statement under collinearity. The
+tone chapter is therefore a self-contained measurement contribution
+about the price side; the flows chapter stands on the \jk{} decomposition
+alone. Whether the two halves belong in one paper is an editorial
+question we flag for the referee.
 
 \section{Robustness}\label{sec:robustness}
 
@@ -1140,7 +1138,7 @@ Month after & Institutional & $-31.2^{**}$ ($p=.021$) & $+5.07^{***}$ ($p=.003$)
 Diff (post $-$ same) & Retail & $+35.4^{**}$ ($p=.040$) & $-3.55$ ($p=.096$) \\
 Diff (post $-$ same) & Institutional & $+20.3$ ($p=.373$) & $-1.34$ ($p=.611$) \\
 \midrule
-\multicolumn{4}{p{.9\linewidth}}{\footnotesize \emph{Note:} Gov CBI from the government-bond cross-section (HC1, $n\approx157$); Risk$\times$CBI from the pooled ladder panel (month-clustered). Institutional share classes hold 59.4\% of sample TNA (test~4). Two-speed reading (Proposition~4): institutions execute the reallocation on announcement; retail is a net \emph{supplier} of safe-asset funds on announcement day ($-32.8$) and a net demander two months out ($+35.4^{**}$) --- slow money leaving government bonds late, not slow money chasing risk. ** $p<.05$, *** $p<.01$.}\\
+\multicolumn{4}{p{.9\linewidth}}{\footnotesize \emph{Note:} Gov CBI from the government-bond cross-section (HC1, $n\approx157$); Risk$\times$CBI from the pooled ladder panel (month-clustered). Institutional share classes hold 59.4\% of sample TNA (test~4). Two-speed reading (Proposition~4): institutions execute the reallocation on announcement; retail is a net \emph{supplier} of safe-asset funds on announcement day ($-32.8$) and a net demander two months out ($+35.4^{**}$) --- slow money moving back into government bonds late (the difference coefficient is a post-minus-same change in flow, i.e. a reversal, not a late outflow). ** $p<.05$, *** $p<.01$.}\\
 \bottomrule
 \end{tabular}
 \label{tab:investor}
@@ -1252,7 +1250,8 @@ post & CBI $-16.5$ & 6.46 & 8.24 & 6.94 & 5.85 & .065 \\
 \paragraph{Timing alignment, stated plainly.} The shocks are
 announcement-window objects and the flows are monthly, so the ``meeting
 month'' flow contains pre-announcement weeks that the shock cannot have
-caused. We do not pretend this away. The pre-window coefficients are
+caused. We do not pretend this away. Four things follow. First, the
+pre-window coefficients are
 \emph{not} small: regressing the month-before flow on the shock gives
 pooled ladder Risk$\times$CBI $+5.85$ ($p=.111$) against $+5.28$ ($p=.005$)
 in the meeting month, and government-bond CBI $-49.8$ ($p=.164$) against
@@ -1265,18 +1264,39 @@ states that also drive slow reallocation) from slow expectation formation
 pre-FOMC-drift literature documents) --- so we frame the flow evidence as
 \emph{consistent with} institutional repricing of Fed information rather
 than as a clean causal effect, and we flag pre-announcement contamination
-as the paper's main remaining measurement limit. Weekly (ICI) or daily
-(EPFR) flows would identify the announcement-day component.
-Second, MP-equivalence, in each shock's own standard deviation: the
-95\%-CI on the same-window Risk$\times$MP interaction is $[-1.81,+0.98]$,
-i.e.\ an equivalence bound of $0.98 \times 0.045 = 0.044$pp of flow per
-ladder rung per one-SD MP shock. The government-bond CBI response is
-$-43.1 \times 0.0125 = -0.54$pp per one-SD CBI shock --- \emph{twelve
-times} the MP bound --- and the MP coefficient on government-bond flows
-itself is $+4.42$ ($p=.478$). The MP null on the asset that carries the
-result is therefore bounded an order of magnitude below the CBI effect.
-(An earlier draft divided the MP bound by the CBI standard deviation and
-reported ``one fifth''; that was a unit error, corrected here.)
+as the paper's main remaining measurement limit. A pseudo-announcement-day
+placebo sharpens the concern: reassigning each meeting's shocks to
+random non-meeting months (500 draws), the real ladder estimate
+$+5.28$ sits inside the placebo 95\% range $[-5.90,+6.82]$ ($p=.10$) ---
+monthly flows are volatile enough that a gradient of this size occurs in
+months without announcements, so a common-factor reading is not
+rejected. Third, inference positioning: the rank-permutation test
+reassigns 7 rank labels ($7!=5{,}040$ orderings; our 5{,}000 draws are
+near-exhaustive); its null is ``rank labels are exchangeable'', not ``no
+effect'', so it complements rather than substitutes for sampling
+inference, and the wild-bootstrap monthly-clustered $p=.052$--$.065$ on
+the same-window interaction is the sampling-inference counterpart. The
+one-month-lag coefficient is the only object that survives both engines
+(permutation $p=.0024$; wild bootstrap and clustered $p\le.006$), and the
+paper's persistence claim rests there. Weekly (ICI) or daily (EPFR)
+flows would identify the announcement-day component.
+Fourth, MP-equivalence, stated in comparable units (an earlier draft
+mixed an interaction bound with a level coefficient and reported ``one
+fifth'', then ``twelve times''; both were unit errors, corrected here).
+Per \emph{rung}: the 95\%-CI on the same-window Risk$\times$MP
+interaction is $[-1.81,+0.98]$, an equivalence bound of
+$0.98 \times 0.045 = 0.044$pp per one-SD MP shock against the CBI
+interaction $5.28 \times 0.0125 = 0.066$pp --- the data bound the MP
+ladder response at roughly $1.5$ times below the CBI response. Per
+\emph{class} (government bonds): the MP level coefficient is $+4.42$
+($p=.478$), an equivalence bound of $4.42 \times 0.045 = 0.20$pp per
+one-SD MP shock against the CBI response of $-0.54$pp --- $2.7$ times
+below. The MP null is thus bounded meaningfully below the CBI response at
+both scales, though no longer by an order of magnitude. With seven classes the minimum detectable
+effect at 80\% power (month-clustered SEs, $\alpha=.05$) is approximately
+$2.8 \times 1.86 \approx 5.2$ interaction units per unit shock --- about
+the size of the CBI estimate itself --- so we present the MP null as a
+bounded-effect statement, not a power-precision claim.
 Results: \texttt{results/review1208/diag2\_same\_minus\_pre.json}.
 
 \paragraph{Fed-response-to-news contamination (JK 2025).} \citet{JAROCINSKI_KARADI_2025}
@@ -1670,7 +1690,7 @@ ranks (seed 42): post-month empirical $p=.0024$ (placebo 95\% range
 $[-3.1, +3.1]$); same-month $p=.13$ (range $[-5.8, +5.8]$), reported in
 Section~\ref{sec:robustness}.
 
-\section{Appendix C: Proofs}\label{app:proofs}
+\section{Appendix C: Proof sketches}\label{app:proofs}
 
 \subsection*{Proof of Proposition 1 (inversion)}
 
