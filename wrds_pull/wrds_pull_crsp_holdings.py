@@ -87,8 +87,8 @@ def pick(cands, avail, label):
             return c
     sys.exit(f"  {label}: none of {cands} found in {avail} -- inspect and add candidate.")
 
-DATE_CANDS = ["effective_date", "report_date", "eff_date", "hdate", "fdate", "date"]
-VAL_CANDS  = ["hldval", "holding_value", "value", "market_value", "hval"]
+DATE_CANDS = ["report_dt", "eff_dt", "effective_date", "report_date", "hdate", "fdate", "date"]
+VAL_CANDS  = ["percent_tna", "hldval", "holding_value", "market_val", "market_value"]
 PORT_CANDS = ["crsp_portno", "portno"]
 TYPE_CANDS = ["holding_type", "position_type", "asset_class", "sec_type", "security_type", "holding_class"]
 
@@ -115,7 +115,7 @@ for yr in range(START_YEAR, END_YEAR + 1):
         log(f"{yr}: cached, skip")
         continue
     sql = (f"SELECT {sel} FROM {SCHEMA}.{HOLD_TBL} "
-           f"WHERE {date_col} >= '{yr}-01-01' AND {date_col} < '{yr+1}-01-01'")
+           f"WHERE {date_col} >= '{yr}-01-01' AND {date_col} < '{yr+1}-01-01'")  # real cols: report_dt/eff_dt, percent_tna/market_val
     log(f"{yr}: pulling ...")
     t0 = time.time()
     chunk = db.raw_sql(sql)
@@ -155,6 +155,15 @@ for cache in chunks:
         c["acat"] = [cusip_class(u, None) for u in c["cusip"]]
     c["q"] = pd.to_datetime(c[date_col]).dt.to_period("Q")
     c = c.dropna(subset=[val_col])
+    if val_col == "percent_tna":
+        # CRSP-computed share of TNA per holding: category share = direct sum
+        g = c.groupby([port_col, "q", "acat"])[val_col].sum().unstack(fill_value=0)
+        g.columns = [f"v_{k}" for k in g.columns]
+        g["v_total"] = g.sum(axis=1)
+        g["n_holdings"] = c.groupby([port_col, "q"]).size()
+        frames.append(g.reset_index())
+        log(f"  {cache}: done (percent_tna direct-sum)")
+        continue
     g = c.groupby([port_col, "q", "acat"])[val_col].sum().unstack(fill_value=0)
     g.columns = [f"v_{k}" for k in g.columns]
     g["v_total"] = g.sum(axis=1)
