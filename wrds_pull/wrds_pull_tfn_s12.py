@@ -68,8 +68,8 @@ log("connecting to WRDS (approve Duo if prompted)...")
 db = wrds.Connection()
 log("connected.")
 
-schemas = set(db.list_schemas())
-log(f"schemas ({len(schemas)}): {sorted(s for s in schemas if 'tfn' in s or 's12' in s or 'thomson' in s)}")
+schemas = set(db.list_libraries())   # correct API: list_libraries() -> list[str]
+log(f"libraries ({len(schemas)}): {sorted(s for s in schemas if 'tfn' in s or 's12' in s or 'thomson' in s)}")
 
 SCHEMA_CANDIDATES = ["tfn", "s12", "tfn_s12", "trs_tfn", "tfncusip", "tfn_refts"]
 schema = None
@@ -104,11 +104,9 @@ log(f"holdings table: {hold_tbl} | fund header: {hdr_tbl} | co header: {co_tbl}"
 if hold_tbl is None or hdr_tbl is None:
     sys.exit("Could not identify holdings/fund-header tables -- see table list above.")
 
-# inspect columns
-hold_cols = set(r["name"] for r in db.raw_sql(
-    f"SELECT column_name AS name FROM information_schema.columns WHERE table_schema='{schema}' AND table_name='{hold_tbl}'"))
-hdr_cols = set(r["name"] for r in db.raw_sql(
-    f"SELECT column_name AS name FROM information_schema.columns WHERE table_schema='{schema}' AND table_name='{hdr_tbl}'"))
+# inspect columns (describe_table returns a DataFrame with a 'name' column)
+hold_cols = set(db.describe_table(schema, hold_tbl)["name"])
+hdr_cols = set(db.describe_table(schema, hdr_tbl)["name"])
 log(f"holdings columns ({len(hold_cols)}): {sorted(hold_cols)}")
 log(f"header columns ({len(hdr_cols)}): {sorted(hdr_cols)}")
 
