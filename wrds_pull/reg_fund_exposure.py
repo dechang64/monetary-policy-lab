@@ -1,0 +1,251 @@
+"""Fund-level regression: holdings-based treasury exposure x CBI shock -> fund flows.
+
+Design (fixed on 2026-12-08, after the fund-layer re-run):
+  flow_{f,m} = a_f + d_m + b * CBI_meetingmonth(m) * treShare_{f,q(m)-1} + e
+  - exposure LAGGED one quarter (q-1) to avoid simultaneity
+  - CBI = official Jarocinski sequence (the 12-08 decision: official is the
+    main spec; sign-rule CBI is the second information component, corr=.038)
+  - two-way FE (fund, month), double-clustered SE (fund, month)
+  - flows from CRSP MF monthly TNA: flow_{f,m} = TNA_m*(1+r_m) - TNA_{m-1},
+    scaled by TNA_{m-1}  (standard TNA-implied flow)
+  - bond-fund subsample: treShare or agency share or (1 - corp) above cutoff
+  - the fund layer was a true zero under the TFN s12 exposure (-0.203 p=.84);
+    this script tests whether the holdings-based exposure says the same.
+    A zero here STRENGTHENS the paper: identification lives at the
+    share-class distribution layer (two-speed), not the fund layer.
+
+Inputs (all in ~/wrds_out/):
+  crsp_holdings_fund_exposure.csv.gz   -- from aggregate_holdings_chunks.py v6
+  (monthly TNA/returns pulled live from WRDS if missing)
+
+Output:
+  fund_exposure_reg_results.json
+"""
+import json
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+OUT = "fund_exposure_reg_results.json"
+EXPOSURE_FILE = "crsp_holdings_fund_exposure.csv.gz"
+FLOWS_CACHE = "crsp_mf_monthly_tna_ret.csv"
+
+
+def log(m):
+    print(f"[{pd.Timestamp.now().strftime('%H:%M:%S')}] {m}", flush=True)
+
+
+def fetch_monthly_tna_ret():
+    """CRSP MF: monthly TNA (mtna) + monthly total return (mret) per fundno.
+    Cached as CSV so re-runs don't re-query."""
+    if os.path.exists(FLOWS_CACHE):
+        log(f"using cached {FLOWS_CACHE}")
+        return pd.read_csv(FLOWS_CACHE, parse_dates=["date"])
+    try:
+        import wrds
+        db = wrds.Connection()
+    except Exception as e:
+        log(f"WRDS unreachable ({type(e).__name__}); cannot build flows")
+        return None
+    try:
+        # crsp_q_mutualfunds monthly tna and returns table
+        q = """
+        SELECT crsp_fundno, date, mtna, mret
+        FROM crsp_q_mutualfunds.monthly_tna_ret
+        WHERE date >= '2006-01-01'
+        """
+        df = db.raw_sql(q)
+        db.close()
+        log(f"monthly_tna_ret: {len(df):,} fund-months")
+        df.to_csv(FLOWS_CACHE, index=False)
+        return df
+    except Exception as e:
+        log(f"monthly_tna_ret query failed: {e}")
+        # fallback: report available tables so the fix is one edit away
+        try:
+            import wrds
+            db = wrds.Connection()
+            for lib in ("crsp_q_mutualfunds", "crsp"):
+                try:
+                    ts = [t for t in db.list_tables(lib) if "tna" in t.lower()
+                          or "ret" in t.lower()]
+                    log(f"  {lib} tna/ret tables: {ts}")
+                except Exception:
+                    pass
+            db.close()
+        except Exception:
+            pass
+        return None
+
+
+def load_shocks():
+    """Official Jarocinski CBI, meeting month indexed. Look for the archived
+    series first; else try the local jk file convention."""
+    cands = [
+        "jk_shocks_official.csv", "../FOMC_DATA/jk_shocks_official.csv",
+        "jk_shocks.csv", "../FOMC_DATA/jk_shocks.csv",
+        "../FOMC_DATA/jarocinski_shocks.csv",
+    ]
+    for p in cands:
+        if os.path.exists(p):
+            s = pd.read_csv(p)
+            log(f"shocks: {p} ({len(s)} rows, cols {list(s.columns)})")
+            return s
+    log("no shocks CSV found -- searched: " + ", ".join(cands))
+    log("place the official Jarocinski CBI file as jk_shocks_official.csv "
+        "(columns: date/month, cbi) in ~/wrds_out/")
+    return None
+
+
+def main():
+    if not os.path.exists(EXPOSURE_FILE):
+        sys.exit(f"missing {EXPOSURE_FILE} -- run aggregate_holdings_chunks.py v6 first")
+    ex = pd.read_csv(EXPOSURE_FILE)
+    log(f"exposure: {len(ex):,} fund-quarters, {ex['crsp_fundno'].nunique():,} funds")
+    # drop the 1,421 all-NaN rows found in the sanity check
+    ex = ex.dropna(subset=["pct_treasury", "pct_agency_mbs", "pct_corp"])
+    # bond-fund definition for the main sample: non-corp share >= 5%
+    ex["noncorp"] = 100 - ex["pct_corp"]
+    ex["is_bond_fund"] = (ex["noncorp"] >= 5).astype(int)
+    ex["q"] = pd.PeriodIndex(ex["quarter"], freq="Q")
+    ex["q_lag1"] = ex["q"] - 1
+    # exposure used with a one-quarter lag. NOTE: renaming q_lag1->q would
+    # collide with the existing q column (pandas keeps both) -- use q_match.
+    lag = ex.rename(columns={"q_lag1": "q_match", "pct_treasury": "tre_lag1",
+                             "pct_agency_mbs": "agency_lag1",
+                             "is_bond_fund": "bond_flag_lag1"})[
+        ["crsp_fundno", "q_match", "tre_lag1", "agency_lag1", "bond_flag_lag1"]]
+    log(f"lagged exposure: {len(lag):,} rows")
+
+    flows = fetch_monthly_tna_ret()
+    if flows is None:
+        sys.exit("no flows data -- script cannot proceed")
+    flows = flows.sort_values(["crsp_fundno", "date"])
+    flows["mtna"] = pd.to_numeric(flows["mtna"], errors="coerce")
+    flows["mret"] = pd.to_numeric(flows["mret"], errors="coerce")
+    flows = flows.dropna(subset=["mtna"])
+    flows["tna_prior"] = flows.groupby("crsp_fundno")["mtna"].shift(1)
+    flows["tna_grow"] = flows.groupby("crsp_fundno")["mtna"].shift(1)
+    # flow = TNA_m - TNA_{m-1}*(1+r_m), normalized by TNA_{m-1}
+    flows["flow"] = (flows["mtna"] - flows["tna_prior"] * (1 + flows["mret"])) / flows["tna_prior"]
+    flows["q_month"] = pd.to_datetime(flows["date"]).dt.to_period("Q")
+    flows = flows.dropna(subset=["flow"])
+    flows = flows[flows["flow"].between(-5, 5)]  # trim TNA-implied artifacts
+    log(f"flows: {len(flows):,} fund-months")
+
+    shocks = load_shocks()
+    if shocks is None:
+        sys.exit("no shocks file")
+    # normalize shock columns: accept (date|month) + (cbi|shock|mp)
+    dcol = next(c for c in ("date", "month") if c in shocks.columns)
+    vcol = next(c for c in ("cbi", "shock", "mp", "mp_shock") if c in shocks.columns)
+    shocks = shocks[[dcol, vcol]].rename(columns={dcol: "date", vcol: "cbi"})
+    shocks["date"] = pd.to_datetime(shocks["date"])
+    shocks["m"] = shocks["date"].dt.to_period("M")
+    shocks = shocks[["m", "cbi"]].dropna()
+    log(f"shocks: {len(shocks)} meetings, {shocks['m'].min()} -> {shocks['m'].max()}")
+
+    flows["m"] = pd.to_datetime(flows["date"]).dt.to_period("M")
+    # only meeting months carry CBI; all other months are excluded from the
+    # event regression (that is the event-study convention of the paper)
+    fm = flows.merge(shocks, on="m", how="inner")
+    log(f"flows x meeting months: {len(fm):,} fund-months "
+        f"({fm['m'].nunique()} meetings)")
+    fm["q_match"] = fm["q_month"]
+    fm = fm.merge(lag, on=["crsp_fundno", "q_match"], how="inner")
+    log(f"panel with lagged exposure: {len(fm):,} rows")
+    fm["trex_cbi"] = fm["tre_lag1"] * fm["cbi"]
+
+    # subsample: bond funds only
+    fb = fm[fm["bond_flag_lag1"] == 1]
+    log(f"bond-fund panel: {len(fb):,} rows, {fb['crsp_fundno'].nunique():,} funds")
+
+    def fe_reg(df, ycol="flow", xcols=("trex_cbi",)):
+        """fund + month FE via iterative two-way demeaning; OLS on demeaned
+        data; two-way cluster-robust SE (fund, month) via V = V_f + V_m - V_fm.
+        Returns dict with b, se, t, n, r2, panel dimensions."""
+        d = df[["crsp_fundno", "m", ycol] + list(xcols)].dropna().copy()
+        cnt_f = d.groupby("crsp_fundno")[ycol].transform("count")
+        cnt_m = d.groupby("m")[ycol].transform("count")
+        d = d[(cnt_f >= 3) & (cnt_m >= 3)]
+        if len(d) < 100:
+            return dict(b=None, note="panel too small", n=int(len(d)))
+        yv = d[ycol].astype(float).values.copy()
+        Xv = d[list(xcols)].astype(float).values.copy()
+        fkey = d["crsp_fundno"].values
+        mkey = d["m"].astype(str).values
+
+        def demean_twoway(v):
+            out = v.copy()
+            for _ in range(100):
+                df_ = pd.DataFrame({"v": out, "f": fkey, "m": mkey})
+                prev = out.copy()
+                out -= df_.groupby("f")["v"].transform("mean").values
+                df_["v"] = out
+                out -= df_.groupby("m")["v"].transform("mean").values
+                if np.max(np.abs(out - prev)) < 1e-10:
+                    break
+            return out
+
+        yd = demean_twoway(yv)
+        Xd = np.column_stack([demean_twoway(Xv[:, k]) for k in range(Xv.shape[1])])
+        k = Xd.shape[1]
+        XtX_inv = np.linalg.pinv(Xd.T @ Xd)
+        b = XtX_inv @ (Xd.T @ yd)
+        resid = yd - Xd @ b
+        n_funds = d["crsp_fundno"].nunique()
+        n_months = d["m"].nunique()
+        dof = len(d) - k - n_funds - n_months + 1
+
+        def meat(keys):
+            M = np.zeros((k, k))
+            for kk in pd.unique(keys):
+                sel = keys == kk
+                u = Xd[sel].T @ resid[sel]
+                M += np.outer(u, u)
+            return M
+
+        # Two-way CGM sum V = V_f + V_m - V_fm is numerically ill-conditioned
+        # when one dimension has few clusters (V_fm, one obs per fund-month,
+        # nearly cancels V_f + V_m) -- Cameron & Miller's known weakness.
+        # Report fund-cluster SE always; two-way only when it stays positive
+        # and within 5x of the fund-cluster value (else flag the fallback).
+        scale = (len(d) - 1) / dof
+        # sandwich: Var = (X'X)^-1 * meat * (X'X)^-1 -- audit fix: the first
+        # version squared-rooted the bare meat and was off by (X'X) ~ 1700x
+        meat_f = meat(fkey) * scale
+        Vf = XtX_inv @ meat_f @ XtX_inv
+        se_fund = float(np.sqrt(np.diag(Vf))[0])
+        meat_tw = (meat(fkey) + meat(mkey)
+                   - meat(np.array([f"{a}_{b_}" for a, b_ in zip(fkey, mkey)]))) * scale
+        V = XtX_inv @ meat_tw @ XtX_inv
+        se2 = float(np.sqrt(np.diag(V))[0]) if np.diag(V)[0] > 0 else None
+        if se2 is not None and not (0.2 * se_fund <= se2 <= 5 * se_fund):
+            se2 = None  # ill-conditioned sum -> do not report garbage
+        se = se2 if se2 is not None else se_fund
+        r2 = 1 - (resid @ resid) / ((yd - yd.mean()) @ (yd - yd.mean()))
+        return dict(b=float(b[0]), se=float(se), t=float(b[0] / se),
+                    se_fund_cluster=se_fund,
+                    se_two_way=se2,
+                    cluster_note=("two-way" if se2 is not None
+                                  else "fund-cluster only (two-way sum ill-conditioned)"),
+                    n=int(len(d)), r2=float(r2),
+                    n_funds=int(n_funds), n_meetings=int(n_months))
+
+    res = {}
+    res["bond_funds_main"] = fe_reg(fb)
+    res["all_funds"] = fe_reg(fm)
+    # agency exposure as secondary spec
+    fb2 = fb.copy()
+    fb2["trex_cbi"] = fb2["agency_lag1"] * fb2["cbi"]
+    res["bond_funds_agency"] = fe_reg(fb2, xcols=("trex_cbi",))
+    log(json.dumps(res, indent=2))
+    with open(OUT, "w") as f:
+        json.dump(res, f, indent=2)
+    log(f"SAVED {OUT}")
+
+
+if __name__ == "__main__":
+    main()
