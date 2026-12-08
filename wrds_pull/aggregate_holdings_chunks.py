@@ -89,11 +89,15 @@ def load_progress():
 
 
 def fetch_portnomap():
-    """Find a portno->fundno map table at RUNTIME and detect its real column
-    names. The 0-row-CSV bug: the actual columns were never verified (the
-    main script's aggregation never completed), and a silent None here made
-    the inner merge match nothing. Now: probe portnomap AND crsp_portno_map,
-    print what we find, and hard-fail if no usable pair exists."""
+    """Fetch the portno->fundno map. Verified structure (Dongsheng's probe,
+    2026-12-08): crsp.crsp_portno_map has (crsp_fundno, crsp_portno, begdt,
+    enddt) and is a DATE-INTERVAL many-to-many map -- one portfolio serves
+    several share-class funds simultaneously (portno 1000001 -> fundnos
+    4273/4274/4275 with identical intervals), and intervals change over
+    time. A naive portno->fundno merge is therefore WRONG twice over; the
+    link must match each portno-quarter to map rows whose interval contains
+    the quarter-end date. crsp.portnomap (26 cols incl. fund_name,
+    retail_fund, inst_fund) is the fallback with the same interval logic."""
     try:
         import wrds
         db = wrds.Connection()
@@ -101,31 +105,24 @@ def fetch_portnomap():
         log(f"  WRDS unreachable ({type(e).__name__}) -> portno-level output")
         return None
     try:
-        for lib in WRDS_SCHEMAS:
+        for lib, tbl, cols in (("crsp", "crsp_portno_map",
+                                "crsp_fundno, crsp_portno, begdt, enddt"),
+                               ("crsp", "portnomap",
+                                "crsp_fundno, crsp_portno, begdt, enddt")):
             try:
-                tables = set(t.lower() for t in db.list_tables(lib))
-            except Exception:
-                continue
-            for cand_tbl in ("portnomap", "crsp_portno_map"):
-                if cand_tbl not in tables:
+                probe = db.raw_sql(f"SELECT {cols} FROM {lib}.{tbl} LIMIT 3")
+                missing = [c for c in ("crsp_fundno", "crsp_portno", "begdt", "enddt")
+                           if c not in probe.columns]
+                if missing:
+                    log(f"  {lib}.{tbl}: missing {missing}, next candidate")
                     continue
-                try:
-                    mp = db.raw_sql(f"SELECT * FROM {lib}.{cand_tbl} LIMIT 5")
-                    cols = list(mp.columns)
-                    log(f"  {lib}.{cand_tbl} columns: {cols}")
-                    mport = next((c for c in ("crsp_portno", "portno", "mfportno") if c in cols), None)
-                    mfund = next((c for c in ("crsp_fundno", "fundno", "mffundno") if c in cols), None)
-                    if not (mport and mfund):
-                        log(f"  {cand_tbl}: no usable portno/fundno pair, next candidate")
-                        continue
-                    mp = db.raw_sql(f"SELECT {mport}, {mfund} FROM {lib}.{cand_tbl}")
-                    mp = mp.rename(columns={mport: "crsp_portno", mfund: "crsp_fundno"})
-                    log(f"  using {lib}.{cand_tbl} ({mport} -> {mfund}), {len(mp):,} rows")
-                    db.close()
-                    return mp
-                except Exception as e:
-                    log(f"  {cand_tbl} probe failed: {e}")
-        log("  no map table with usable columns found -- portno-level output")
+                mp = db.raw_sql(f"SELECT {cols} FROM {lib}.{tbl}")
+                log(f"  using {lib}.{tbl}: {len(mp):,} interval rows")
+                db.close()
+                return mp
+            except Exception as e:
+                log(f"  {lib}.{tbl} probe failed: {e}")
+        log("  no map table with usable columns -- portno-level output")
         db.close()
     except Exception as e:
         log(f"  WRDS error ({type(e).__name__}) -> portno-level output")
@@ -186,35 +183,50 @@ def main():
     ex["quarter"] = ex["quarter"].astype(str)
     log(f"aggregated: {len(ex):,} portno-quarters, {ex['crsp_portno'].nunique():,} portfolios")
 
-    # ── portno -> fundno ──
+    # ── portno -> fundno via DATE-INTERVAL map (crsp_portno_map) ──────────
+    # Verified structure: a portfolio serves several share-class funds over
+    # dated intervals, so each portno-quarter links to every map row whose
+    # [begdt, enddt] contains the quarter-END date. Class-level funds then
+    # inherit their portfolio's exposure (same securities by construction).
     mp = fetch_portnomap()
     if mp is not None:
-        mport = next((c for c in ("crsp_portno", "portno") if c in mp.columns), None)
-        mfund = next((c for c in ("crsp_fundno", "fundno") if c in mp.columns), None)
-        mp = mp.rename(columns={mport: "crsp_portno", mfund: "crsp_fundno"})
-        # .assign avoids the pandas-3.0 chained-assignment FutureWarning
-        # (mp[cc] = pd.to_numeric(mp[cc], ...) reads-and-writes in two steps)
-        mp = mp.assign(**{cc: pd.to_numeric(mp[cc], errors="coerce")
-                          for cc in ("crsp_portno", "crsp_fundno")})
+        for cc in ("crsp_portno", "crsp_fundno"):
+            mp[cc] = pd.to_numeric(mp[cc], errors="coerce")
+        for dc in ("begdt", "enddt"):
+            mp[dc] = pd.to_datetime(mp[dc], errors="coerce")
         mp = mp.dropna().drop_duplicates()
+        # quarter string '2011Q1' -> quarter-end timestamp for interval test
+        ex["q_end"] = pd.PeriodIndex(ex["quarter"], freq="Q").end_time
         ex["crsp_portno"] = pd.to_numeric(ex["crsp_portno"], errors="coerce")
         n0 = len(ex)
         ex = ex.merge(mp, on="crsp_portno", how="inner")
-        log(f"portnomap applied: {len(ex):,}/{n0:,} linked")
+        log(f"portno merge: {len(ex):,} rows ({n0:,} portno-quarters x "
+            f"{mp['crsp_fundno'].nunique():,} funds pre-filter)")
+        ex = ex[(ex["q_end"] >= ex["begdt"]) & (ex["q_end"] <= ex["enddt"])]
+        log(f"date-interval filter: {len(ex):,} rows with q_end in [begdt, enddt]")
+        del ex["q_end"]
         if n0 > 0 and len(ex) == 0:
             # fuse: never write a silent 0-row CSV. Dump both sides' columns
             # and a sample so the mismatch is diagnosable from the log alone.
-            log("FATAL: inner merge matched 0 rows. map columns + sample:")
+            log("FATAL: interval filter matched 0 rows. map sample:")
             log(mp.head(5).to_string())
-            log("ex columns + sample:")
+            log("ex sample:")
             log(ex.head(5).to_string())
-            sys.exit("merge matched nothing -- fix the map table, chunks are safe")
+            sys.exit("interval link matched nothing -- fix the map table, chunks are safe")
         if len(ex) == 0:
             sys.exit("no aggregated rows at all -- check chunk contents")
         if ex.duplicated(["crsp_fundno", "quarter"]).any():
-            ex = ex.groupby(["crsp_fundno", "quarter"], as_index=False)[
-                [c for c in ex.columns if c.startswith("pct_")]].mean()
-            log("multi-portfolio funds averaged within fund-quarter")
+            # one fund with several portfolios: value-weight by n_holdings
+            w = ex["n_holdings"].clip(lower=1)
+            for c_ in [c for c in ex.columns if c.startswith("pct_")]:
+                ex[c_] = ex[c_] * w
+            agg = ex.groupby(["crsp_fundno", "quarter"], as_index=False).agg(
+                {**{c_: "sum" for c_ in ex.columns if c_.startswith("pct_")},
+                 "n_holdings": "sum"})
+            for c_ in [c for c_ in agg.columns if c_.startswith("pct_")]:
+                agg[c_] = agg[c_] / agg["n_holdings"]  # weighted average; pct cols still sum to 100 per fund-quarter
+            ex = agg
+            log("multi-portfolio funds: n_holdings-weighted average within fund-quarter")
         ex = ex.drop(columns=["crsp_portno"])
     else:
         log("WRDS unreachable: CSV keeps crsp_portno (fund link can be added later)")
