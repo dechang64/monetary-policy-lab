@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "n_meetings_with_predictors": 159,
+  "n_meetings_total": 161,
+  "predictors": [
+   "cpi_6m",
+   "baa_3m",
+   "spf_unemp_rev",
+   "spf_cpi_rev",
+   "spf_rgdp_rev"
+  ],
+  "frn_cbi_corr": 0.096,
+  "predictability": {
+   "n": 159,
+   "r2": 0.0915,
+   "coefs": {
+    "const": {
+     "beta": -0.01817,
+     "t": -3.21
+    },
+    "cpi_6m": {
+     "beta": 0.00977,
+     "t": 2.79
+    },
+    "baa_3m": {
+     "beta": -0.00696,
+     "t": -0.76
+    },
+    "spf_unemp_rev": {
+     "beta": -0.00402,
+     "t": -0.79
+    },
+    "spf_cpi_rev": {
+     "beta": 0.01948,
+     "t": 1.2
+    },
+    "spf_rgdp_rev": {
+     "beta": 0.00743,
+     "t": 1.11
+    }
+   }
+  },
+  "caveats": [
+   "predictor subset: missing payroll surprise, BBK index, commodity prices, yield skewness, shadow rate",
+   "SPF forecast revisions proxy the public-news terms (not true announcement surprises)",
+   "official three-component series not published (repo verified 2026-09: two components only)",
+   "meetings without predictors: FIT=0 (FRN proxy uninformative there)"
+  ]
+ },
+ "same": {
+  "no_control": {
+   "ladder_rxc": {
+    "beta": 5.277529496328934,
+    "se": 1.8576863031696427,
+    "t": 2.840915329635713,
+    "p": 0.005099295988409939
+   },
+   "gov_cbi": {
+    "beta": -43.060646923152845,
+    "se": 20.437836479050087,
+    "t": -2.1069082809862185,
+    "p": 0.03676763265088496
+   },
+   "n": 1099
+  },
+  "fit_control": {
+   "ladder_rxc": {
+    "beta": 5.2678471637293915,
+    "se": 1.8543050423552065,
+    "t": 2.8408740975209485,
+    "p": 0.005099922354602129
+   },
+   "gov_cbi": {
+    "beta": -42.16137633373256,
+    "se": 19.847040154546175,
+    "t": -2.124315565717997,
+    "p": 0.035272498253435265
+   },
+   "n": 1099
+  }
+ },
+ "post": {
+  "no_control": {
+   "ladder_rxc": {
+    "beta": 3.448992522627604,
+    "se": 1.237478216142119,
+    "t": 2.787113726639938,
+    "p": 0.005974646888502858
+   },
+   "gov_cbi": {
+    "beta": -24.53739214753935,
+    "se": 10.738227472221183,
+    "t": -2.285050508663124,
+    "p": 0.02368392496433562
+   },
+   "n": 1106
+  },
+  "fit_control": {
+   "ladder_rxc": {
+    "beta": 3.444411586415821,
+    "se": 1.2378191537211731,
+    "t": 2.7826452483475603,
+    "p": 0.006053554333075191
+   },
+   "gov_cbi": {
+    "beta": -26.504177847747407,
+    "se": 11.39184823976356,
+    "t": -2.326591549493597,
+    "p": 0.021307603047475334
+   },
+   "n": 1106
+  }
+ }
+}

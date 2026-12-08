@@ -207,7 +207,10 @@ monetary-policy shocks. \cite{KUTTNER_2001} established the fed-futures
 surprise methodology; \cite{GURKAYNAK_2005} decomposed announcements into
 policy-path and timing components; \cite{JAROCINSKI_KARADI_2020} added the
 sign-restriction separation of MP and CBI components, which we adopt in its
-officially maintained form. The high-frequency toolkit this line of work
+officially maintained form; their 2025 revision further splits the
+information component into central-bank information and the Fed's predictable
+response to news \citep{JAROCINSKI_KARADI_2025}, which we address in the
+robustness section. The high-frequency toolkit this line of work
 rests on spans the fed-futures and money-market instruments
 \citep{GERTLER_KARADI_2015} and extends to forward guidance and asset
 purchases \citep{SWANSON_2021}; alternative identification schemes ---
@@ -237,6 +240,7 @@ in how much of the \emph{information} component they retain. Our flows
 results are an argument that this difference matters downstream: whichever
 component the researcher carries into an outcome regression determines
 what the outcome can show.
+
 
 \paragraph{Portfolio consequences.} The second is the real-economy and
 portfolio consequences of policy news.
@@ -913,7 +917,7 @@ Both in the race & -1.11$^{***}$ (0.005) & -0.79$^{*}$ (0.081) \\ \\
 \label{tab:horse}
 \end{table}
 
-\section{Tone measurement: compression and the LLM}\label{sec:measurement}
+\subsection{Tone measurement: compression and the LLM}\label{sec:measurement}
 
 \begin{figure}[H]
 \centering
@@ -1275,6 +1279,26 @@ result is therefore bounded an order of magnitude below the CBI effect.
 reported ``one fifth''; that was a unit error, corrected here.)
 Results: \texttt{results/review1208/diag2\_same\_minus\_pre.json}.
 
+\paragraph{Fed-response-to-news contamination (JK 2025).} \citet{JAROCINSKI_KARADI_2025}
+show that the 2020-vintage CBI series is itself a combination of central-bank
+information and the Fed's predictable response to public news (FRN), and
+propose a three-component decomposition. For a paper whose object is the CBI
+component this is not optional. The official three-component series is not yet
+published (the maintained replication file still carries two components), so we
+implement the first step of their procedure --- the Bauer--Swanson
+predictability split, which their identification equates with FRN versus MP ---
+on the subset of predictors available to us (CPI momentum, Baa-yield momentum,
+and SPF forecast revisions for unemployment, CPI, and GDP; $n=159$,
+predictability $R^2=9.2\%$, comparable to the FOMC-subsample fit they report).
+The FRN proxy correlates only $.19$ with the official CBI. Adding it as a
+control leaves every headline unchanged: pooled ladder $+5.28 \to +5.27$
+($p=.005$), government-bond CBI $-43.1 \to -42.2$ ($p=.035$) in the meeting
+month and $-24.5 \to -26.5$ ($p=.021$) one month after. FRN contamination
+does not account for the flows result. We flag the approximation honestly: a
+full three-component re-estimation, and the residualized-CBI variant the
+procedure implies, are listed in the replication roadmap.
+Results: \texttt{direction2/p5\_three\_component.py}, \texttt{p5\_three\_component.json}.
+
 \paragraph{Concentration and leave-one-out.} Two concentration checks.
 First, class-level leave-one-out on the pooled ladder interaction: dropping
 any of the six non-government classes leaves the interaction significant
@@ -1498,6 +1522,19 @@ Committee that changes the balance of risks language changes the direction
 of managed-money reallocation in the same month --- with institutions, not
 retail, doing the moving. This is a channel communication policy can steer,
 and it is measurable in public CRSP data without proprietary fund data.
+
+\paragraph{Data and code availability.} Mutual-fund data are from WRDS
+CRSP Survivorship-Free Mutual Funds (share-class level, pulled December
+2026); high-frequency surprises are from Jaroci\'{i}nski's maintained
+replication files (public); macro control series are from FRED and the
+Philadelphia Fed SPF (public). The full replication package --- data
+sources with snapshot dates, a table-by-table code map, the reproduction
+sequence, and archived result JSONs --- accompanies the manuscript
+(\texttt{replication\_package/README.md}). Four implementation errors
+found and fixed during preparation (NaN-sign reclassification, an HC1
+sandwich bug, a month-join contamination in the fund-level panel, and a
+unit error in the MP-equivalence conversion) are documented there rather
+than silently patched.
 
 \section{Conclusion}\label{sec:conclusion}
 
@@ -1770,6 +1807,7 @@ Jaroci\'{n}ski, M., and Karadi, P. (2025). Monetary policy surprises with imperf
 
 \bibitem[Jaroci\'{n}ski and Karadi(2020)]{JAROCINSKI_KARADI_2020}
 Jaroci\'{n}ski, M., and Karadi, P. (2020). Deconstructing monetary policy surprises --- the role of information shocks. \emph{American Economic Journal: Macroeconomics}, 12(2), 1--43.
+
 
 \bibitem[Koijen and Yogo(2019)]{KOIJEN_YOGO_2019}
 Koijen, R.~S.~J., and Yogo, M. (2019). A demand system approach to asset pricing. \emph{Journal of Political Economy}, 127(2), 483--530.
