@@ -98,7 +98,8 @@ the panel specifications, standard errors are clustered by meeting month.
 The direction split is where the result lives. Splitting the CBI shock at
 zero, adverse months drive money \emph{into} government-bond funds
 ($-58.7$ per unit on the negative-valued adverse regressor, $p=.008$;
-institutional classes $-72.6$, $p=.002$; retail $-48.5$, $p=.012$) and
+with controls and both halves entered jointly, institutional classes
+$-72.6$, $p=.002$; retail $-48.5$, $p=.012$) and
 out of equity, while favourable months leave every class unchanged ---
 bad news descends the ladder; good news does not climb it. The pooled
 ladder interaction ($+5.28$, $p=.005$ meeting month; $+3.46$, $p=.006$
@@ -235,14 +236,29 @@ strategy using a factor-augmented VAR shock; \cite{BROOKS_2018} document
 post-FOMC announcement drift in bond markets, consistent with slow
 adjustment after the announcement day. Closest on the institutional
 margin, \citet{GARG_2024} develops a bank-versus-fund model in which
-contractionary shocks push mutual funds into equity outflows that bank
-balance sheets absorb, and documents the pattern empirically under
-conventional surprises. None of these separates the information
-component, which is precisely where our results live: our MP null under
-the official decomposition is consistent with his demand-system margin
-(action surprises move prices through discount rates without moving
-allocated quantities), while the CBI response shows that it is the
-information component that reallocates quantities across asset classes. More
+\emph{contractionary} shocks push mutual funds into equity outflows that
+bank balance sheets absorb, and documents the pattern empirically --- on
+the adverse side of the policy action. A parallel literature documents
+the flow counterpart of flight-to-safety episodes:
+\citet{BAELE_2020} identify flight-to-safety days from stock-bond
+comovement and show equity-fund outflows into government-bond and
+money-market funds on those days; \citet{KEKRE_LENEL_2024} give the
+safety-shock channel a quantitative general-equilibrium footing. None of
+these separates the information component of the announcement, which is
+precisely where our results live. Three structural facts emerge from the
+comparison. First, both the action channel (Garg's contractionary side)
+and the information channel (our adverse CBI half) move money only in
+the adverse state --- favourable states leave fund flows unchanged in
+both literatures, a consistency the demand-system reading predicts.
+Second, our identification is orthogonal to theirs: FTS episodes are
+dated from return comovement, our adverse half from the sign structure
+of the high-frequency surprise, and the two deliver the same flow
+direction. Third, the favourable half of the information shock --- which
+the risk-on/risk-off language of \citet{KROENCKE_2021} implicitly
+symmetrizes --- is empirically absent in flows: their risk-shift factor
+is a continuous two-sided object, and our direction split shows the
+risk-on side does not show up in fund quantities. The asymmetry is the
+increment. More
 broadly, our outcome variable connects to the fund-flow literature:
 flows transmit shocks into prices through fire-sale and fire-purchase
 externalities \citep{COVAL_STAFFORD_2007}, respond to expected returns
@@ -796,7 +812,10 @@ half.
 Two readings follow. Substantively, investors treat adverse central-bank
 information as a reason to climb \emph{down} the ladder immediately, but
 favourable information as something to wait through rather than act on ---
-asymmetry of urgency, not of direction. For the paper's inference, the
+asymmetry of urgency, not of direction. A candidate mechanism for the asymmetry is ambiguity aversion in
+the sense of \citet{LI_2017}: when signals are of uncertain quality,
+investors overweight the worst signal, and flow responses to bad
+information dominate responses to good information. For the paper's inference, the
 asymmetry matters because the class-level cells are fragile: the
 government-bond adverse coefficient has raw $p=.008$ but only
 BH-adjusted $p=.056$ within the seven-test family, and no cell survives
@@ -1773,6 +1792,16 @@ Acosta, M., Ajello, A., Bauer, M., Loria, F., and Miranda-Agrippino, S. (2026). 
 
 \bibitem[Banegas et al.(2022)]{BANEGAS_2022}
 Banegas, A., Montes-Rojas, V., and Siga, L. (2022). The effects of US monetary policy shocks on mutual fund performance and flows. \emph{Journal of Financial Intermediation}, 51.
+
+
+\bibitem[Baele et al.(2020)]{BAELE_2020}
+Baele, L., Bekaert, G., Inghelbrecht, K., and Wei, M. (2020). Flights to safety. \emph{Review of Financial Studies}, 33(2), 689--746.
+
+\bibitem[Kekre and Lenel(2024)]{KEKRE_LENEL_2024}
+Kekre, R., and Lenel, M. (2024). The flight to safety and international risk sharing. \emph{American Economic Review}, 114(6), 1650--1691.
+
+\bibitem[Li et al.(2017)]{LI_2017}
+Li, C.~W., Tiwari, A., and Tong, L. (2017). Investment decisions under ambiguity: Evidence from mutual fund investor behavior. \emph{Management Science}, 63(8).
 
 \bibitem[Bauer and Swanson(2023)]{BAUER_SWANSON_2023}
 Bauer, M. D., and Swanson, E. T. (2023). An alternative explanation for the ``Fed information effect''. \emph{American Economic Review}, 113(3), 664--700.
