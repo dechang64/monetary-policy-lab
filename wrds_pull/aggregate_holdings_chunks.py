@@ -89,25 +89,50 @@ def load_progress():
 
 
 def fetch_portnomap():
+    """Find a portno->fundno map table at RUNTIME and detect its real column
+    names. The 0-row-CSV bug: the actual columns were never verified (the
+    main script's aggregation never completed), and a silent None here made
+    the inner merge match nothing. Now: probe portnomap AND crsp_portno_map,
+    print what we find, and hard-fail if no usable pair exists."""
     try:
         import wrds
         db = wrds.Connection()
+    except Exception as e:
+        log(f"  WRDS unreachable ({type(e).__name__}) -> portno-level output")
+        return None
+    try:
         for lib in WRDS_SCHEMAS:
             try:
                 tables = set(t.lower() for t in db.list_tables(lib))
-                if "portnomap" in tables:
-                    import pyarrow.parquet as pq  # noqa
-                    mp = db.raw_sql(f"SELECT * FROM {lib}.portnomap")
+            except Exception:
+                continue
+            for cand_tbl in ("portnomap", "crsp_portno_map"):
+                if cand_tbl not in tables:
+                    continue
+                try:
+                    mp = db.raw_sql(f"SELECT * FROM {lib}.{cand_tbl} LIMIT 5")
+                    cols = list(mp.columns)
+                    log(f"  {lib}.{cand_tbl} columns: {cols}")
+                    mport = next((c for c in ("crsp_portno", "portno", "mfportno") if c in cols), None)
+                    mfund = next((c for c in ("crsp_fundno", "fundno", "mffundno") if c in cols), None)
+                    if not (mport and mfund):
+                        log(f"  {cand_tbl}: no usable portno/fundno pair, next candidate")
+                        continue
+                    mp = db.raw_sql(f"SELECT {mport}, {mfund} FROM {lib}.{cand_tbl}")
+                    mp = mp.rename(columns={mport: "crsp_portno", mfund: "crsp_fundno"})
+                    log(f"  using {lib}.{cand_tbl} ({mport} -> {mfund}), {len(mp):,} rows")
                     db.close()
                     return mp
-            except Exception as e:
-                log(f"  portnomap probe {lib}: {e}")
+                except Exception as e:
+                    log(f"  {cand_tbl} probe failed: {e}")
+        log("  no map table with usable columns found -- portno-level output")
+        db.close()
+    except Exception as e:
+        log(f"  WRDS error ({type(e).__name__}) -> portno-level output")
         try:
             db.close()
         except Exception:
             pass
-    except Exception as e:
-        log(f"  WRDS unreachable ({type(e).__name__}) -> portno-level output")
     return None
 
 
@@ -176,6 +201,16 @@ def main():
         n0 = len(ex)
         ex = ex.merge(mp, on="crsp_portno", how="inner")
         log(f"portnomap applied: {len(ex):,}/{n0:,} linked")
+        if n0 > 0 and len(ex) == 0:
+            # fuse: never write a silent 0-row CSV. Dump both sides' columns
+            # and a sample so the mismatch is diagnosable from the log alone.
+            log("FATAL: inner merge matched 0 rows. map columns + sample:")
+            log(mp.head(5).to_string())
+            log("ex columns + sample:")
+            log(ex.head(5).to_string())
+            sys.exit("merge matched nothing -- fix the map table, chunks are safe")
+        if len(ex) == 0:
+            sys.exit("no aggregated rows at all -- check chunk contents")
         if ex.duplicated(["crsp_fundno", "quarter"]).any():
             ex = ex.groupby(["crsp_fundno", "quarter"], as_index=False)[
                 [c for c in ex.columns if c.startswith("pct_")]].mean()
