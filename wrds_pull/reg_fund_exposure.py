@@ -55,12 +55,26 @@ def log(m):
 
 
 def fetch_monthly_tna_ret():
-    """CRSP MF: monthly TNA (mtna) + monthly total return (mret) per fundno.
-    Cached as CSV so re-runs don't re-query."""
-    cached = find_file(FLOWS_CACHE_NAME)
-    if cached:
-        log(f"using cached {cached}")
-        return pd.read_csv(cached, parse_dates=["date"])
+    """CRSP MF monthly TNA + returns per fundno. Cache-first: (a) this
+    script's own cache, (b) the dump wrds_pull_step3_tiers.py already pulled
+    (monthly_tna_ret_nav_dump.csv, verified table on the hub). Live query is
+    last resort and uses the VERIFIED table name monthly_tna_ret_nav
+    (columns caldt/mret/mtna) from wrds_pull_p5_p19.py -- the earlier draft's
+    monthly_tna_ret/date were guesses and would have failed on the hub."""
+    for cand_name in (FLOWS_CACHE_NAME, "monthly_tna_ret_nav_dump.csv"):
+        cached = find_file(cand_name)
+        if cached:
+            log(f"using cached {cached}")
+            df = pd.read_csv(cached)
+            # column names differ between this script's cache and the step3
+            # dump -- normalize to (crsp_fundno, date, mtna, mret)
+            dcol = next((c for c in ("date", "caldt") if c in df.columns), None)
+            if dcol is None:
+                log(f"  {cached}: no date column ({list(df.columns)}) -- skipped")
+                continue
+            df = df.rename(columns={dcol: "date"})
+            df["date"] = pd.to_datetime(df["date"])
+            return df
     try:
         import wrds
         db = wrds.Connection()
@@ -68,19 +82,18 @@ def fetch_monthly_tna_ret():
         log(f"WRDS unreachable ({type(e).__name__}); cannot build flows")
         return None
     try:
-        # crsp_q_mutualfunds monthly tna and returns table
         q = """
-        SELECT crsp_fundno, date, mtna, mret
-        FROM crsp_q_mutualfunds.monthly_tna_ret
-        WHERE date >= '2006-01-01'
+        SELECT crsp_fundno, caldt AS date, mtna, mret
+        FROM crsp_q_mutualfunds.monthly_tna_ret_nav
+        WHERE caldt >= '2006-01-01'
         """
         df = db.raw_sql(q)
         db.close()
-        log(f"monthly_tna_ret: {len(df):,} fund-months")
+        log(f"monthly_tna_ret_nav: {len(df):,} fund-months")
         df.to_csv(FLOWS_CACHE, index=False)
         return df
     except Exception as e:
-        log(f"monthly_tna_ret query failed: {e}")
+        log(f"monthly_tna_ret_nav query failed: {e}")
         # fallback: report available tables so the fix is one edit away
         try:
             import wrds
