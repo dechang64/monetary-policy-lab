@@ -24,9 +24,14 @@ Output:
 import json
 import os
 import sys
+import warnings
 
 import numpy as np
 import pandas as pd
+
+# hub runs pandas 3.x: silence FutureWarning (CoW) noise -- it buried the
+# real log output for Dongsheng. Substantive warnings stay visible.
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 # Path resolution: JupyterHub's %run keeps the notebook's cwd (usually home),
 # so relative names land wherever the notebook lives, not next to this file
@@ -217,48 +222,61 @@ def main():
     log(f"bond-fund panel: {len(fb):,} rows, {fb['crsp_fundno'].nunique():,} funds")
 
     def fe_reg(df, ycol="flow", xcols=("trex_cbi",)):
-        """fund + month FE via iterative two-way demeaning; OLS on demeaned
-        data; two-way cluster-robust SE (fund, month) via V = V_f + V_m - V_fm.
-        Returns dict with b, se, t, n, r2, panel dimensions."""
+        """fund + month FE (iterative two-way demeaning) + OLS + two-way
+        cluster SE. PURE-NUMPY KERNEL: the first version built a pandas
+        DataFrame per demeaning iteration and scanned the full array once
+        per cluster key in meat() -- on the 2M+ real panel that meant ~1e10
+        ops and a pandas-3.x FutureWarning storm that buried the log. This
+        version uses factorize + bincount group aggregation (no pandas
+        objects in the loop, O(n) per iteration, silent)."""
         d = df[["crsp_fundno", "m", ycol] + list(xcols)].dropna().copy()
-        cnt_f = d.groupby("crsp_fundno")[ycol].transform("count")
-        cnt_m = d.groupby("m")[ycol].transform("count")
-        d = d[(cnt_f >= 3) & (cnt_m >= 3)]
+        fc = d["crsp_fundno"].value_counts()
+        mc = d["m"].value_counts()
+        keep = d["crsp_fundno"].map(fc).ge(3) & d["m"].map(mc).ge(3)
+        d = d[keep]
         if len(d) < 100:
             return dict(b=None, note="panel too small", n=int(len(d)))
-        yv = d[ycol].astype(float).values.copy()
-        Xv = d[list(xcols)].astype(float).values.copy()
-        fkey = d["crsp_fundno"].values
-        mkey = d["m"].astype(str).values
+        yv = d[ycol].astype(float).values
+        Xv = d[list(xcols)].astype(float).values
+        fcode, _ = pd.factorize(d["crsp_fundno"].values)
+        mcode, _ = pd.factorize(d["m"].values)
+        nf = int(fcode.max()) + 1
+        nm = int(mcode.max()) + 1
 
         def demean_twoway(v):
             out = v.copy()
-            for _ in range(100):
-                df_ = pd.DataFrame({"v": out, "f": fkey, "m": mkey})
+            fsum = np.bincount(fcode, minlength=nf)
+            msum = np.bincount(mcode, minlength=nm)
+            for _ in range(200):
                 prev = out.copy()
-                out -= df_.groupby("f")["v"].transform("mean").values
-                df_["v"] = out
-                out -= df_.groupby("m")["v"].transform("mean").values
+                out -= (np.bincount(fcode, weights=out, minlength=nf) / fsum)[fcode]
+                out -= (np.bincount(mcode, weights=out, minlength=nm) / msum)[mcode]
                 if np.max(np.abs(out - prev)) < 1e-10:
                     break
             return out
 
         yd = demean_twoway(yv)
-        Xd = np.column_stack([demean_twoway(Xv[:, k]) for k in range(Xv.shape[1])])
+        Xd = np.column_stack([demean_twoway(Xv[:, j]) for j in range(Xv.shape[1])])
         k = Xd.shape[1]
         XtX_inv = np.linalg.pinv(Xd.T @ Xd)
         b = XtX_inv @ (Xd.T @ yd)
         resid = yd - Xd @ b
-        n_funds = d["crsp_fundno"].nunique()
-        n_months = d["m"].nunique()
+        n_funds, n_months = nf, nm
         dof = len(d) - k - n_funds - n_months + 1
 
-        def meat(keys):
+        # cluster meat via bincount: score_c = sum over cluster c of x~*u~
+        # (k=1 by construction in this script; kept general below)
+        def meat_fast(codes, nc):
             M = np.zeros((k, k))
-            for kk in pd.unique(keys):
-                sel = keys == kk
-                u = Xd[sel].T @ resid[sel]
-                M += np.outer(u, u)
+            if k == 1:
+                s = np.bincount(codes, weights=Xd[:, 0] * resid, minlength=nc)
+                M[0, 0] = float(s @ s)
+            else:
+                S = np.zeros((nc, k))
+                for j in range(k):
+                    S[:, j] = np.bincount(codes, weights=Xd[:, j] * resid,
+                                          minlength=nc)
+                M = S.T @ S
             return M
 
         # Two-way CGM sum V = V_f + V_m - V_fm is numerically ill-conditioned
@@ -269,11 +287,15 @@ def main():
         scale = (len(d) - 1) / dof
         # sandwich: Var = (X'X)^-1 * meat * (X'X)^-1 -- audit fix: the first
         # version squared-rooted the bare meat and was off by (X'X) ~ 1700x
-        meat_f = meat(fkey) * scale
+        meat_f = meat_fast(fcode, nf) * scale
         Vf = XtX_inv @ meat_f @ XtX_inv
         se_fund = float(np.sqrt(np.diag(Vf))[0])
-        meat_tw = (meat(fkey) + meat(mkey)
-                   - meat(np.array([f"{a}_{b_}" for a, b_ in zip(fkey, mkey)]))) * scale
+        # fund x month interaction: each pair is its own cluster here (flows
+        # have one row per fund-month), so V_fm = sum of squared per-obs
+        # scores -- no string keys, no per-cluster scan
+        Vfm = (Xd[:, 0] * resid) @ (Xd[:, 0] * resid) if k == 1 else float(
+            np.sum((Xd * resid[:, None]) ** 2))
+        meat_tw = (meat_fast(fcode, nf) + meat_fast(mcode, nm) - Vfm) * scale
         V = XtX_inv @ meat_tw @ XtX_inv
         se2 = float(np.sqrt(np.diag(V))[0]) if np.diag(V)[0] > 0 else None
         if se2 is not None and not (0.2 * se_fund <= se2 <= 5 * se_fund):
