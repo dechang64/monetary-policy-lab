@@ -54,7 +54,8 @@ def render():
         <p style='opacity: 0.85; margin: 0.5rem 0 0 0;'>
             Script: direction2/robustness_tests.py (numpy / pandas / scipy only)<br>
             Results: direction2/flow_rerun_output_v8/robustness_tests/results.json<br>
-            Significance: * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01
+            Significance: * p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01<br>
+            Updated 2026-12-08: fund-level month-filter fix + reconciliation closed
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -64,6 +65,14 @@ def render():
                  "`python3 direction2/robustness_tests.py --only 1 3 5 6` first.")
         return
     P = json.load(open(RES))
+
+    # ── Graphical abstract ──
+    ga_png = os.path.join(BASE, "paper", "jf_draft", "ga_preview.png")
+    if os.path.exists(ga_png):
+        with st.expander("📊 Graphical abstract — one-page summary of the flows paper", expanded=False):
+            st.image(ga_png, use_container_width=True)
+            st.caption("All numbers generated from the audited results JSONs "
+                       "(gen_graphical_abstract.py); regenerate after any results update.")
 
     # ── Data-fix note ──
     st.info("**Data fix applied (2026-11-20).** `load_fomc()` previously assigned "
@@ -461,7 +470,8 @@ def render():
                            ("B. bond classes only: CBI x tier", "CBI × retail tier (bond classes)"),
                            ("A. pooled all classes: CBI x tier", "CBI × retail tier (pooled)")]:
                 r = ft[k]
-                key = [c for c in r["params"] if "tier12b1" in c and ":" in c][0]
+                # params is a pandas Series: iterate its index (names), not values
+                key = [c for c in r["params"].index if "tier12b1" in c and ":" in c][0]
                 rows.append([lab, int(r["nobs"]),
                              f"{r['params'][key]:+.5f} (p {_p(r['pvalues'][key])})"])
             _df(rows, ["Specification", "N", "Interaction β (p)"])
@@ -476,6 +486,48 @@ def render():
                    "pulled 2026-12-07 (wrds_pull_step3_tiers.py v7).")
     else:
         st.info("Test 8 JSON not found — run direction2/flow_class_response.py first.")
+
+    # ── Fund-level reconciliation (2026-12-08) ──
+    st.markdown("---")
+    st.markdown("### Fund-level reconciliation · closed (RAN 2026-12-08)")
+    fe_path = os.path.join(BASE, "results", "fund_level_fe_results_postfix_202612.json")
+    if os.path.exists(fe_path):
+        FE = json.load(open(fe_path))
+        fe_tw = FE.get("fe_fund_month_twoway", {})
+        fe_wls = FE.get("fe_fund_month_twoway_wls", {})
+        rows = []
+        for w in ("same", "post"):
+            r = fe_tw.get(w, {}).get("risk_x_cbi_d", {})
+            if r:
+                rows.append([f"Two-way FE (fund + month), {w}", f"{r.get('n', 0):,}",
+                             _b(r.get("beta")), _p(r.get("p"))])
+        for tier in ("p99", "p999", "none"):
+            for w in ("same", "post"):
+                r = fe_wls.get(tier, {}).get(w, {}).get("risk_x_cbi_d", {})
+                if r:
+                    rows.append([f"WLS (TNA, {tier} winsorized), {w}", f"{r.get('n', 0):,}",
+                                 _b(r.get("beta")), _p(r.get("p"))])
+        _df(rows, ["Specification", "N", "Risk×CBI β", "p"])
+        st.success("**Fund-level zero is a real result, not a bug.** A month-matching "
+                   "bug (the JK shock file contains pre-2006 and in-window non-meeting "
+                   "months) was found on 2026-12-07 in the fund-level FE pipeline and "
+                   "fixed by restricting the join to the 161 FOMC meeting months "
+                   "(valid_meeting_months.csv). The corrected re-run confirms: no "
+                   "Risk×CBI interaction under any weighting scheme at the fund level "
+                   "(FE ~0, WLS same ~0). The one fund-level quantity consistent with "
+                   "the class-level ladder is the **post-window TNA-weighted estimate "
+                   "+2.49 (p = .058)**, essentially unchanged from the pre-fix value. "
+                   "n = 2.78M fund-months (the ~80k rows dropped by the fix were the "
+                   "contaminated months). The class-level headline +5.28 reproduces "
+                   "to three decimals (+5.277) on December 2026 re-pulled CRSP data.",
+                   icon="✅")
+        st.caption("All other pipelines audited for the same month-join bug (12 pipelines "
+                   "checked, 2026-12-08): headline RT.panel, p0/p2/p3/p4, professor_batch1, "
+                   "t9 fund battery, test4 retail/institutional split, gen_figures, "
+                   "fund_level_sensitivity — all clean via FOMC-table filtering. Audit "
+                   "table: CODE_AUDIT.md.")
+    else:
+        st.info("fund_level_fe_results_postfix_202612.json not found.")
 
     # Test 4 status update
     # ── Tests awaiting data ──

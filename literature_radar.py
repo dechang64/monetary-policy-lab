@@ -104,7 +104,10 @@ def paper_id(title, url="", authors="", year=""):
     m = re.search(r'abstract_?id=(\d+)', url)
     if m:
         return f"ssrn_{m.group(1)}"
-    m = re.search(r'arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})', url)
+    # (2026-11-24) 'html' added: arXiv serves the same paper under /abs/,
+    # /pdf/ and /html/<id>vN paths; html-only hits fell through to title-hash
+    # IDs and re-reported as new (arXiv 2510.00205: 11-11 hash vs 11-24 pdf).
+    m = re.search(r'arxiv\.org/(?:abs|pdf|html)/(\d{4}\.\d{4,5})(?:v\d+)?', url)
     if m:
         return f"arxiv_{m.group(1)}"
     # 2. Normalized-title fallback (strip noise prefixes/suffixes, unify case)
