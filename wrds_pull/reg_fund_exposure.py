@@ -28,9 +28,26 @@ import sys
 import numpy as np
 import pandas as pd
 
-OUT = "fund_exposure_reg_results.json"
-EXPOSURE_FILE = "crsp_holdings_fund_exposure.csv.gz"
-FLOWS_CACHE = "crsp_mf_monthly_tna_ret.csv"
+# Path resolution: JupyterHub's %run keeps the notebook's cwd (usually home),
+# so relative names land wherever the notebook lives, not next to this file
+# (Dongsheng hit exactly this: the v6 output gz ended up one level above
+# ~/wrds_out). Search cwd, this script's dir, its parent, and home; write
+# outputs next to the script and log absolute paths.
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
+
+
+def find_file(name):
+    for d in (os.getcwd(), HERE, os.path.dirname(HERE), os.path.expanduser("~")):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+EXPOSURE_NAME = "crsp_holdings_fund_exposure.csv.gz"
+FLOWS_CACHE_NAME = "crsp_mf_monthly_tna_ret.csv"
+OUT = os.path.join(HERE, "fund_exposure_reg_results.json")
+FLOWS_CACHE = os.path.join(HERE, FLOWS_CACHE_NAME)
 
 
 def log(m):
@@ -40,9 +57,10 @@ def log(m):
 def fetch_monthly_tna_ret():
     """CRSP MF: monthly TNA (mtna) + monthly total return (mret) per fundno.
     Cached as CSV so re-runs don't re-query."""
-    if os.path.exists(FLOWS_CACHE):
-        log(f"using cached {FLOWS_CACHE}")
-        return pd.read_csv(FLOWS_CACHE, parse_dates=["date"])
+    cached = find_file(FLOWS_CACHE_NAME)
+    if cached:
+        log(f"using cached {cached}")
+        return pd.read_csv(cached, parse_dates=["date"])
     try:
         import wrds
         db = wrds.Connection()
@@ -81,28 +99,29 @@ def fetch_monthly_tna_ret():
 
 
 def load_shocks():
-    """Official Jarocinski CBI, meeting month indexed. Look for the archived
-    series first; else try the local jk file convention."""
-    cands = [
-        "jk_shocks_official.csv", "../FOMC_DATA/jk_shocks_official.csv",
-        "jk_shocks.csv", "../FOMC_DATA/jk_shocks.csv",
-        "../FOMC_DATA/jarocinski_shocks.csv",
-    ]
-    for p in cands:
-        if os.path.exists(p):
+    """Official Jarocinski CBI, meeting month indexed. Search several names
+    in cwd / script dir / parent / home."""
+    names = ["jk_shocks_official.csv", "jk_shocks.csv", "jarocinski_shocks.csv"]
+    for name in names:
+        p = find_file(name)
+        if p:
             s = pd.read_csv(p)
             log(f"shocks: {p} ({len(s)} rows, cols {list(s.columns)})")
             return s
-    log("no shocks CSV found -- searched: " + ", ".join(cands))
+    log("no shocks CSV found -- searched: " + ", ".join(names)
+        + " in cwd / script dir / parent / home")
     log("place the official Jarocinski CBI file as jk_shocks_official.csv "
-        "(columns: date/month, cbi) in ~/wrds_out/")
+        "(columns: date/month, cbi) next to this script")
     return None
 
 
 def main():
-    if not os.path.exists(EXPOSURE_FILE):
-        sys.exit(f"missing {EXPOSURE_FILE} -- run aggregate_holdings_chunks.py v6 first")
-    ex = pd.read_csv(EXPOSURE_FILE)
+    ex_path = find_file(EXPOSURE_NAME)
+    if ex_path is None:
+        sys.exit(f"missing {EXPOSURE_NAME} -- searched cwd, {HERE}, its parent, "
+                 f"and home; run aggregate_holdings_chunks.py v6 first")
+    log(f"exposure file: {ex_path}")
+    ex = pd.read_csv(ex_path)
     log(f"exposure: {len(ex):,} fund-quarters, {ex['crsp_fundno'].nunique():,} funds")
     # drop the 1,421 all-NaN rows found in the sanity check
     ex = ex.dropna(subset=["pct_treasury", "pct_agency_mbs", "pct_corp"])
@@ -244,7 +263,7 @@ def main():
     log(json.dumps(res, indent=2))
     with open(OUT, "w") as f:
         json.dump(res, f, indent=2)
-    log(f"SAVED {OUT}")
+    log(f"SAVED {OUT} (absolute path)")
 
 
 if __name__ == "__main__":
