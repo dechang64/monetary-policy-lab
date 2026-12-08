@@ -1,7 +1,6 @@
 \documentclass[10pt]{article}
 \usepackage[margin=0.75in]{geometry}
 \usepackage{graphicx,booktabs,xcolor,tikz}
-\usetikzlibrary{positioning}
 \pagestyle{empty}
 \definecolor{accent}{RGB}{20,60,120}
 \begin{document}
@@ -10,28 +9,32 @@
 {\Large What the Fed Reveals and Where Investors Put Their Money}\\[3pt]
 {\color{accent}\rule{0.85\linewidth}{1pt}}\\[6pt]
 \parbox{0.92\linewidth}{\centering\itshape
-When the Fed reveals \emph{good news} (CBI shock), investors reallocate
-\emph{within} their fund portfolios --- out of government-bond funds, up the
-risk ladder --- within the month. A pure \emph{action} surprise (MP shock)
-moves prices but not the quantity allocated.}\\[10pt]
+When FOMC announcements reveal good news (a CBI shock), money leaves
+\emph{government-bond funds} --- and institutions leave first. A pure
+\emph{action} surprise (MP shock) moves prices but not the quantity
+allocated. The pooled risk-ladder interaction is not robust: the safe rung
+carries it.}\\[10pt]
 
 \begin{tikzpicture}[card/.style={draw=accent, text width=4.3cm, align=center, inner sep=6pt}]
-\node[card] at (0,0) {{\textbf{+5.28}\\p=0.005}\\ {\footnotesize Risk$\times$CBI, same month\\ month-clustered SEs\\ $n=1{,}099$ class-months}};
-\node[card] at (5.3,0) {{\textbf{-43.06}\\p=0.037}\\ {\footnotesize Gov-bond flows on CBI\\ HC1; the safe-asset\\ rung empties}};
-\node[card] at (10.6,0) {\textbf{flows $=$ null}\\ {\footnotesize MP shocks under the\\ official decomposition:\\ no flow response}};
+\node[card] at (0,0) {{\textbf{-43.06}\\p=0.037}\\ {\footnotesize Gov-bond flows on CBI, same month (HC1); $-0.54$pp per 1-SD shock}};
+\node[card] at (5.3,0) {{\textbf{-24.54}\\p=0.024}\\ {\footnotesize Gov-bond CBI, month after; the outflow persists}};
+\node[card] at (10.6,0) {\textbf{MP $=$ null}\\ {\footnotesize Equivalence bound $0.044$pp --- twelve times below the CBI response}};
 \end{tikzpicture}\\[12pt]
 
 \includegraphics[width=0.94\linewidth]{figures/fig1_flows_windows.pdf}\\[10pt]
 \parbox{0.92\linewidth}{\footnotesize
-\textbf{Institutional split:} the ladder response is an institutional
-phenomenon --- institutional classes +6.43 in the meeting month and
-+5.07 one month after; retail is a net \emph{supplier} of
-safe-asset funds on the day and a net demander two months out. About one
-third of the reallocation unwinds in the following month.\\[3pt]
-\textbf{Read with:} $+5.28$ per unit CBI shock; a one-SD CBI shock moves
-roughly $-0.54$pp of lagged TNA out of risky fund classes. Full audited
-results: Tables 1--7; all pipelines pass the cross-pipeline reconciliation
-(archived SQL reproduces the headline to three decimals on December 2026
-CRSP data).}
+\textbf{Institutional split (within government bonds):} institutional
+classes exit on announcement day (-52.8) and keep leaving the month
+after (-31.2); retail money is barely there on the day
+(-32.8) and only follows two months out ($+35.4$, $p=.040$) ---
+fast money trades, slow money trickles in.\\[3pt]
+\textbf{Stated plainly:} the pooled ladder interaction $+5.28$ ($p=.005$)
+is carried by the government-bond class (excluding it: $+0.09$, $p=.97$);
+permutation $p=.13$ same month, $.0024$ post; announcement-month flows
+resemble the month before ($+5.85$, $p=.111$; same$-$pre diff $-0.41$,
+$p=.90$), so the evidence is \emph{consistent with} institutional
+repricing of Fed information rather than a cleanly identified causal
+effect. All numbers from audited results JSONs; regeneration script
+\texttt{gen\_graphical\_abstract.py}.}
 \end{center}
 \end{document}

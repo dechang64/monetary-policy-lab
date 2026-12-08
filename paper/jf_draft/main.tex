@@ -31,42 +31,23 @@ package. We thank the seminar participants at XJTLU for comments.}}
 
 \begin{abstract}
 \noindent
-Our contribution is to \emph{asset allocation}: we trace where the money
-goes when the Fed reveals new information. The measurement instrument is
-text, but the object of study is portfolio reallocation, not textual
-analysis --- the tone results serve as a cross-check on what the market
-prices, while the paper's load-bearing evidence is the flow response
-across seven asset classes.
-
-\vspace{2pt}\noindent
-Twenty years of evidence establish that Federal Reserve communication moves asset
-prices. We show that it also moves \emph{where investors put their money}. Using
-the official \jk{} (2020) decomposition of high-frequency announcement surprises
-into a conventional monetary-policy (MP) shock and a central-bank-information
-(CBI) shock, matched to all 161 FOMC meetings from 2006 to 2026, we relate the
-two shock components to monthly mutual-fund flows across seven asset classes.
-Three results stand out. First, CBI shocks reallocate portfolios: a one-standard-deviation
-CBI shock shifts class-month flows along the risk ladder (the linear
-interaction $+5.28$, $p=.005$, is carried by the adverse half --- bad news
-de-risks immediately, favourable news leaves flows unchanged)
-the class-month flow response is strongest at a one-month lag
-(+3.46, $p=.006$) and survives orthogonalizing CBI on announcement-day
-returns (+5.66, $p=.012$) and adding return controls; the same-month
-coefficient is $+5.28$ ($p=.005$) with month-clustered standard errors. CBI
-shocks also move money out of government-bond funds ($-43.1$, $p=.037$),
-while MP shocks of equal magnitude leave flows unchanged ($p=.39$--$.95$). Second, the reallocation is persistent but not
-permanent: we cannot reject no unwinding at the diff window ($p=.37$),
-yet the safe rung keeps flowing out at $57\%$ of the initial rate ---
-no reversal where the outflow is cleanest --- the
-portfolio counterpart of the ``prices first, portfolios later'' pattern in
-returns. Third, on the price side, the forward-guidance-period response loads
-on the \emph{breadth} of statement sentiment, not on directional hawkishness:
-sentiment predicts FG-period equity returns ($p=.005$--$.010$) even when both
-measures enter together, while the LLM hawkishness score does not ($p=.081$--$.33$).
-The flows results survive an identification switch that our own
-sign-restriction series fails: the statement-based CBI proxy is nearly
-uncorrelated with the official CBI ($\rho=.038$), so the two capture different
-information components.
+When FOMC announcements reveal good news about the economy, do investors
+move money --- and who moves first? Using the official \jk{} (2020)
+decomposition of high-frequency announcement surprises into a
+monetary-policy (MP) and a central-bank-information (CBI) shock, matched
+to 161 FOMC meetings 2006--2026, we relate both components to monthly
+mutual-fund flows across seven asset classes. The robust finding is a
+\emph{safe-asset institutional outflow}: government-bond funds lose
+$0.54\%$ of lagged TNA per one-SD CBI shock in the announcement month
+($p=.037$) and $0.31\%$ the month after ($p=.024$); institutional classes
+exit first ($-52.8$, $p=.021$) while retail money trickles out two months
+later ($+35.4$, $p=.040$). MP shocks leave flows unchanged --- their
+equivalence bound is an order of magnitude below the CBI response. The
+pooled risk-ladder interaction is \emph{not} robust (permutation $p=.13$;
+announcement-month flows resemble the month before at similar magnitude),
+so we read the evidence as institutional repricing of Fed information
+rather than a causal ladder reallocation: prices first, portfolios later
+--- and institutional portfolios first.
 \end{abstract}
 
 \newpage
@@ -110,20 +91,27 @@ the panel specifications, standard errors are clustered by meeting month.
 
 \subsection{What we find}\label{sec:findings}
 
-\paragraph{1. Information shocks reallocate portfolios; policy shocks do not.}
-Table~\ref{tab:official} reports the headline. A favourable CBI shock shifts
-flows \emph{up} the risk ladder: the Risk$\times$CBI interaction is $+5.28$
-($p=.005$, month-clustered) in the meeting month and remains $+3.46$
-($p=.006$) one month after. Consistently, government-bond fund flows respond
-negatively to the same shock ($-43.1$ per unit of CBI, $p=.037$; the Wald test
-rejects equality of MP and CBI coefficients at $p=.025$). The direction split
-(Table~\ref{tab:dovehawk}) shows the linear response is carried by the adverse
-half: bad news de-risks immediately --- bond inflows, equity outflows --- while
-the favourable half is silent in every class. The conventional MP
-shock --- the same regressor that moves Treasury yields on impact --- produces
-nothing anywhere on the risk ladder ($p=.39$--$.95$). Investors do not
-reallocate in response to the action; they reallocate in response to what the
-statement \emph{reveals}.
+\paragraph{1. Information shocks move money out of safe assets, led by institutions; policy shocks do not move money at all.}
+The result we can defend cell by cell is the safe-asset response:
+government-bond fund flows fall $-43.1$ per unit of CBI in the meeting
+month ($p=.037$; $-0.54$pp per one-SD shock) and $-24.5$ one month after
+($p=.024$); the pooled risk-ladder interaction is $+5.28$ ($p=.005$) in
+the meeting month and $+3.46$ ($p=.006$) one month after, with a
+permutation $p$ of $.0024$ on the post window but $.13$ on the same
+window, and --- stated plainly --- the pooled interaction is carried by
+the government-bond class: excluding it collapses the interaction to
+$+0.09$ ($p=.97$). The investor split locates the mechanism: institutional
+classes exit government bonds on announcement day ($-52.8$, $p=.021$)
+while retail money follows two months later ($+35.4$, $p=.040$). The
+conventional MP shock --- the same regressor that moves Treasury yields
+on impact ($t=7.7$) --- produces nothing anywhere ($p=.39$--$.95$), and
+its equivalence bound is an order of magnitude below the safe-asset CBI
+response. Investors do not respond to the action; they respond to what
+the statement \emph{reveals} --- and the investors who respond first are
+institutions. Because announcement-month flows resemble the month before
+(Section~\ref{sec:ladder}), we present this as evidence
+\emph{consistent with} institutional repricing of Fed information rather
+than a cleanly identified causal effect.
 
 Figure~\ref{fig:official} plots the three-window path of both the
 risk-ladder interaction and the government-bond flow response, with
@@ -164,11 +152,11 @@ This is the portfolio counterpart of the post-announcement drift and reversal
 pattern documented for prices, and it links the flow evidence directly to the
 ``prices first, portfolios later'' logic of \S\ref{sec:prices}.
 
-\paragraph{3. On the price side, it is breadth, not direction.} The
+\paragraph{3. On the price side, it is the dictionary composite, not the LLM directional score.} The
 forward-guidance era (56 meetings, 2008--2015) is where statement language
-mattered most for prices. We show that this effect is driven by the
-\emph{breadth} of sentiment --- the combined dictionary score that aggregates
-many tone dimensions --- rather than by directional hawkishness. In a horse
+mattered most for prices. We show that this effect is carried by the
+combined dictionary sentiment score rather than by directional hawkishness
+measured by the LLM. In a horse
 race with both measures, sentiment survives ($-1.11$, $p=.005$) and the
 five-model-consensus LLM hawkishness score does not ($p=.081$--$.33$). The
 tone effect also survives the horse race with the official
@@ -430,8 +418,8 @@ The central bank's statement enters this inversion twice. First, through the \em
 Our \emph{sign-rule} baseline applies the sign-restriction idea of JK with a deliberately
 transparent inversion rule. Let $\Delta S$ be the same-day CRSP value-weighted
 return and $\Delta i$ the policy-rate innovation. We assign
-$\text{MP} = \Delta i \cdot \mathbb{1}[\text{sign}(\Delta i) \neq \text{sign}(\Delta S)]$,
-$\text{CBI} = \Delta i \cdot \mathbb{1}[\text{sign}(\Delta i) = \text{sign}(\Delta S)]$:
+$\text{MP} = \Delta i \cdot \mathbf{1}[\text{sign}(\Delta i) \neq \text{sign}(\Delta S)]$,
+$\text{CBI} = \Delta i \cdot \mathbf{1}[\text{sign}(\Delta i) = \text{sign}(\Delta S)]$:
 every observation's classification is verifiable by inspection, which matters
 for a paper whose second half is about measurement discipline. Our
 \emph{headline} specification, however, uses the official Jaroci\'{n}ski
@@ -603,8 +591,9 @@ opposite sign of the ladder result; the MP and CBI coefficients differ
 (Wald).
 \item \textbf{H3 (unwind).} The same-month flow response partially reverses
 in the post-minus-same difference.
-\item \textbf{H4 (breadth, not direction).} The FG-period price response loads
-on sentiment breadth, not on the directional hawkishness score.
+\item \textbf{H4 (dictionary composite vs.\ LLM directional score).} The FG-period
+price response loads on the composite dictionary sentiment score, not on the
+directional LLM hawkishness score.
 \end{itemize}
 
 Note the deliberate numbering: flows are the paper's contribution and are
@@ -613,7 +602,48 @@ the working-paper draft numbering.
 
 \section{Results I: fund flows}\label{sec:flows}
 
-\subsection{Headline: the ladder result}\label{sec:ladder}
+\subsection{First stage: does the CBI shock move prices?}\label{sec:firststage}
+
+It must, or the flow regressions have no economic footing. In the
+30-minute announcement window it does: the official CBI$_{pm}$ shock
+correlates $+.29$ with the high-frequency S\,P\,500 surprise
+($\beta=11.4$, $t=3.81$; MP$_{pm}$ correlates $-.70$, $t=-12.4$), and the
+two components together account for $57\%$ of the variance of the
+announcement-window price move --- consistent with the $50\%$ share the
+JK (2025) three-component decomposition attributes to CBI in the same
+window. At the \emph{daily} horizon the correlation vanishes
+($\rho(\text{CBI}_{pm}, \text{S\&P same-day}) = +.02$,
+$\rho(\text{CBI}_{pm}, \text{CRSP VW}) = -.034$, 2-year yield change
+$+.06$, $t=1.1$): the same-day return is dominated by non-announcement
+information processed during the rest of the day (its correlation with
+the window surprise is only $0.30$). The two correlations sometimes
+quoted for the official CBI --- $+.23$ and $-.034$ --- are therefore the
+same object at different horizons, not a contradiction: the first is the
+announcement window, where the shock is identified; the second is the
+trading day, where the shock is one of many inputs. All flow results use
+the official decomposition, whose price relevance is established at the
+window at which it is measured.
+
+\begin{table}[H]
+\centering\small
+\caption{First stage: shocks and asset prices at two horizons (161 meetings)}
+\begin{tabular}{lcc}
+\toprule
+Dependent variable & CBI$_{pm}$ & MP$_{pm}$ \\
+\midrule
+S\,\&\,P 500, 30-min announcement window & $+11.44^{***}$ ($t=3.81$) & $-7.65^{***}$ ($t=-12.4$) \\
+S\,\&\,P 500, same-day return (\%) & $+.017$ (corr) & $-.262$ (corr) \\
+CRSP VW same-day return (\%) & $-0.034$ (corr) & $-0.268$ (corr) \\
+2-year yield change & $+0.33$ ($t=1.06$) & $+0.67^{***}$ ($t=7.68$) \\
+10-year yield change & $-0.21$ ($t=-0.47$) & $+0.34^{**}$ ($t=2.69$) \\
+\midrule
+\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} Each cell: OLS coefficient on the shock (with intercept and the other shock as control), $t$-values from OLS standard errors; correlations for the two return rows. Window S\&P from the official \jk{} file (\texttt{SP500} column, $n=161$); same-day returns from CRSP ($n=150$, missing early meetings). The 2-year yield change row uses $n=161$. Reading: CBI is a window object --- it moves prices at the horizon where it is measured, not over the trading day. Scripts: \texttt{results/review1208/diag1\_first\_stage.json}, \texttt{diag1b\_hf\_window.json}.}\\
+\bottomrule
+\end{tabular}
+\label{tab:firststage}
+\end{table}
+
+\subsection{Headline: the safe-asset result}\label{sec:ladder}
 
 Table~\ref{tab:official} is the paper's core table. Columns 1--2 show the
 H2 government-bond regressions (HC1) and columns 3--4 the H1 pooled
@@ -671,7 +701,7 @@ Developed-market equity & +7.43 & +2.38 \\
 Emerging-market equity & +9.27$^{*}$ & +7.76 \\
 Small-cap equity & +5.63$^{*}$ & +3.05$^{***}$ \\
 \midrule
-\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} HC1 standard errors; $n = 157$ class-months per class. Dependent variable: class flow (\% of lagged TNA) on the official CBI shock. Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. Cross-class reading: the response concentrates at the two ends of the ladder --- the safe rung loses ($-43.1^{**}$) and the risky equity rungs gain --- while intermediate classes absorb little, consistent with a barbell reallocation rather than a uniform tilt. **Multiple testing, stated plainly:** none of the 21 CBI coefficients (7 classes $\times$ 3 windows) survives Holm or Benjamini--Hochberg correction, and the raw-sign pattern is not orderly (Spearman rank correlation with the ladder: $.07$ same, $.61$ post; equity classes positive in $5/6$ same-month cells). Each cell has $n=157$ and HC1 standard errors, so per-class power is low by construction; the quantitative claim of the paper rests on the pooled ladder interaction (Table~\ref{tab:official}), the permutation test on it, and the investor-type split (Table~\ref{tab:investor}) --- not on this grid, which is displayed for transparency. *** $p<.01$, ** $p<.05$, * $p<.10$.}\\
+\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} HC1 standard errors; $n = 157$ class-months per class. Dependent variable: class flow (\% of lagged TNA) on the official CBI shock. Controls: \texttt{log\_tna}, \texttt{flow\_vol\_12m}. Cross-class reading: the response concentrates at the two ends of the ladder --- the safe rung loses ($-43.1^{**}$) and the risky equity rungs gain --- while intermediate classes absorb little, consistent with a barbell reallocation rather than a uniform tilt. **Multiple testing, stated plainly:** none of the 21 CBI coefficients (7 classes $\times$ 3 windows) survives Holm or Benjamini--Hochberg correction, and the raw-sign pattern is not orderly (Spearman rank correlation with the ladder: $.07$ same, $.61$ post; equity classes positive in $5/6$ same-month cells). Each cell has $n=157$ and HC1 standard errors, so per-class power is low by construction; the quantitative claim of the paper rests on the government-bond class response (Table~\ref{tab:official}, columns 1--2), the investor-type split within it (Table~\ref{tab:investor}), and the permutation-robust post-window persistence of the pooled interaction --- not on this grid, which is displayed for transparency. *** $p<.01$, ** $p<.05$, * $p<.10$.}\\
 \bottomrule
 \end{tabular}
 \label{tab:h4grid}
@@ -822,7 +852,7 @@ same-day returns strongly: return on T, P, sentiment
 gives $-1.01$ ($p=.010$, $R^2=32.8\%$) on CRSP VW, and the full-sample
 interaction specification gives Tone$\times$FG $=-1.13$ ($p=.003$).
 
-\subsection{Breadth, not direction (H4)}\label{sec:split}
+\subsection{Dictionary composite vs.\ LLM direction (H4)}\label{sec:split}
 
 The horse race in Table~\ref{tab:horse} has a measurement reading and an
 economic one. Measurement: the LLM score is the sharper \emph{directional}
@@ -830,18 +860,27 @@ measure (Section~\ref{sec:measurement} shows it separates hikes from cuts
 at $2.0$ SD where the dictionary manages $0.39$), so its failure in the
 race is informative --- it is not that hawkishness is unmeasured, it is
 that direction is not what prices responded to in the FG regime. Economic:
-the sentiment score aggregates activity, inflation, and risk assessments
-in one number; a statement that improves all three simultaneously changes
-the \emph{joint} distribution across asset classes, which is exactly the
-object an allocation responds to (Section~\ref{sec:whystatements}).
+the composite score is an average of two directional dictionaries
+(dictionary sentiment and the central-bank lexicon, each hawkish minus
+dovish); it is \emph{not} a breadth measure in any formal sense, and we
+no longer describe it as one. The honest statement is narrower: prices in
+the FG regime responded to the dictionary composite and not to the LLM
+scalar. One candidate mechanism --- that the composite aggregates
+activity, inflation, and risk assessments and thus correlates with the
+joint cross-asset state an allocation responds to --- is a conjecture, not
+a finding. A further caveat cuts the other way: using \emph{levels}
+rather than statement-to-statement \emph{changes} mechanically favours
+the noisier measure, since a hawkish level is largely anticipated and
+noise adds variance rather than bias; the level-vs-change specification
+is listed in the replication roadmap.
 
 Figure~\ref{fig:split} runs the sentiment-versus-hawkishness split. In the FG
 subsample, the LLM hawkishness score alone is insignificant
 ($p=.23$--$.33$); when both measures enter, sentiment dominates
 ($-1.11$, $p=.005$) and hawkishness remains marginal at best ($p=.081$).
-The reading: prices respond to the \emph{richness} of the committee's
-assessment across many dimensions, not to the single directional
-hawkish/dovish axis --- consistent with the Bayesian-inversion view in which
+The reading: prices responded to what the composite dictionaries measured,
+not to the single directional hawkish/dovish axis the LLM score captures ---
+consistent with the Bayesian-inversion view in which
 the market updates on the whole state vector the statement reveals --- and
 with the stocks-bonds common-shock evidence that announcement-window
 communication contains price-relevant content beyond the rate path
@@ -868,7 +907,7 @@ Sentiment alone & -1.01$^{**}$ (0.010) & --- \\
 Hawkishness alone & --- & -0.56 (0.227) \\
 Both in the race & -1.11$^{***}$ (0.005) & -0.79$^{*}$ (0.081) \\ \\
 \midrule
-\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} Dependent variable: same-day CRSP value-weighted return; controls: target and path surprises. HC1 standard errors; $n=56$ FG meetings. Hawkishness rescaled to tone100 units (per 100 score points). Reading: the race is not a contest between good and bad measures --- the LLM score is the sharper directional measure (Table~\ref{tab:measures}) yet still loses, so the FG-period price response loads on the \emph{breadth} of the statement's assessment, not its direction. *** $p<.01$, ** $p<.05$, * $p<.10$.} \\
+\multicolumn{3}{p{.9\linewidth}}{\footnotesize \emph{Note:} Dependent variable: same-day CRSP value-weighted return; controls: target and path surprises. HC1 standard errors; $n=56$ FG meetings. Hawkishness rescaled to tone100 units (per 100 score points). Reading: the race is not a contest between good and bad measures --- the LLM score is the sharper directional measure (Table~\ref{tab:measures}) yet still loses, so the FG-period price response loads on the composite dictionary score, not on the LLM's directional hawkishness axis. *** $p<.01$, ** $p<.05$, * $p<.10$.} \\
 \bottomrule
 \end{tabular}
 \label{tab:horse}
@@ -1206,27 +1245,35 @@ post & CBI $-16.5$ & 6.46 & 8.24 & 6.94 & 5.85 & .065 \\
 \label{tab:fivese}
 \end{table}
 
-\paragraph{Timing alignment.} The shocks are announcement-window objects
-and the flows are monthly, so the ``meeting month'' flow contains
-pre-announcement weeks that the shock cannot have caused. Two checks bound
-the damage. First, the parallel-trends placebo: regressing the flow in the
-\emph{month before} the meeting on the shock leaves both headline
-specifications statistically silent --- pooled ladder Risk$\times$CBI
-$+5.85$ ($p=.111$, month-clustered), government-bond CBI $-49.8$
-($p=.164$, HC1) --- the pre-window point estimates are noisy and
-indistinguishable from zero, so the same-window result is not a common
-trend wearing an event-study costume. Second, MP-equivalence: the
-95\%-confidence interval on the same-window Risk$\times$MP interaction is
-$[-1.81,\ +0.98]$, so the data rule out positive MP ladder effects larger
-than $+0.98$ --- one fifth of the CBI estimate --- and a TOST equivalence
-test holds for $|\text{MP}| < 1.58$ (about $0.20$pp of flow per ladder
-rung per standard-deviation shock, small by any reading). The MP null is
-therefore not merely unrejected; it is bounded well below the CBI effect.
-What we cannot do with monthly data is truncate flows at the announcement
-date; weekly (ICI) or daily (EPFR) flows would tighten the same-window
-estimate, and we flag the residual pre-announcement contamination in the
-same-month coefficient as the paper's main remaining measurement limit.
-Results: \texttt{results/pre\_window\_placebo.json}.
+\paragraph{Timing alignment, stated plainly.} The shocks are
+announcement-window objects and the flows are monthly, so the ``meeting
+month'' flow contains pre-announcement weeks that the shock cannot have
+caused. We do not pretend this away. The pre-window coefficients are
+\emph{not} small: regressing the month-before flow on the shock gives
+pooled ladder Risk$\times$CBI $+5.85$ ($p=.111$) against $+5.28$ ($p=.005$)
+in the meeting month, and government-bond CBI $-49.8$ ($p=.164$) against
+$-43.1$ ($p=.037$). The same-minus-pre difference is $-0.41$ ($p=.90$,
+month-clustered): we cannot reject that the announcement-month gradient
+equals the pre-month gradient. Monthly data cannot separate two
+explanations --- a common-factor correlation (CBI shocks occur in market
+states that also drive slow reallocation) from slow expectation formation
+(investors price Fed information before it is announced, as the
+pre-FOMC-drift literature documents) --- so we frame the flow evidence as
+\emph{consistent with} institutional repricing of Fed information rather
+than as a clean causal effect, and we flag pre-announcement contamination
+as the paper's main remaining measurement limit. Weekly (ICI) or daily
+(EPFR) flows would identify the announcement-day component.
+Second, MP-equivalence, in each shock's own standard deviation: the
+95\%-CI on the same-window Risk$\times$MP interaction is $[-1.81,+0.98]$,
+i.e.\ an equivalence bound of $0.98 \times 0.045 = 0.044$pp of flow per
+ladder rung per one-SD MP shock. The government-bond CBI response is
+$-43.1 \times 0.0125 = -0.54$pp per one-SD CBI shock --- \emph{twelve
+times} the MP bound --- and the MP coefficient on government-bond flows
+itself is $+4.42$ ($p=.478$). The MP null on the asset that carries the
+result is therefore bounded an order of magnitude below the CBI effect.
+(An earlier draft divided the MP bound by the CBI standard deviation and
+reported ``one fifth''; that was a unit error, corrected here.)
+Results: \texttt{results/review1208/diag2\_same\_minus\_pre.json}.
 
 \paragraph{Concentration and leave-one-out.} Two concentration checks.
 First, class-level leave-one-out on the pooled ladder interaction: dropping
@@ -1353,7 +1400,7 @@ but the MP $=$ CBI
 contrast remains indistinguishable everywhere (Wald $p \geq .09$), which is
 the part this benchmark is designed to test. The orthogonalized tone
 measure is a borderline predictor of GDP and CPI revisions
-($p = .09$ and $.06$, signs consistent with breadth). We report this as a
+($p = .09$ and $.06$, signs consistent with the composite reading). We report this as a
 benchmark null with one caveat: the flows results do not depend on the
 shocks being macro-forecastable ex post, but the official MP's
 unemployment-revision content deserves a closer look in future work.
@@ -1466,7 +1513,7 @@ uncorrelated ($\rho = .038$): they are different objects, not different
 estimates of one object.
 
 On the price side, statement tone predicts same-day returns only in the
-forward-guidance regime, and only the breadth component survives the horse
+forward-guidance regime, and only the composite dictionary score survives the horse
 race against the shocks. The dictionaries cannot separate hikes from cuts
 at the resolution the post-2022 sample demands; the five-model LLM
 consensus can. The macro-revision benchmark is a null: the shocks do not
@@ -1598,7 +1645,7 @@ $\gamma_m, \gamma_c > 0$ (an MP shock moves rates and stocks in opposite
 directions; a CBI shock moves them together). Ignoring noise for
 clarity, the system inverts exactly: $m = (i + r)/2$, $c = (i - r)/2$
 up to scale. With noise, the estimator is the $2\times2$ moment system
-formed from $E[i\cdot\mathbb{1}_s]$, $E[r\cdot\mathbb{1}_s]$ over sign
+formed from $E[i\cdot\mathbf{1}_s]$, $E[r\cdot\mathbf{1}_s]$ over sign
 regions $s$; the sign restriction $\gamma_m\gamma_c < 0$ fixes the labels
 of $(m, c)$ relative to the observed co-movement pattern, which is the JK
 identification argument. \hfill$\square$
