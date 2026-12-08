@@ -106,6 +106,7 @@ if section == "🔬 Research Lab":
             "📐 Professor Batch 1",
             "🧪 Robustness Tests",
             "🎯 NVIDIA Hearing Watch",
+            "🏛️ FOMC Dec-9 Watch",
             "🕯️ Buffett Memorial",
             "📡 Literature Radar",
             "🧠 Federated AI Intelligence",
@@ -180,6 +181,9 @@ elif page == "🧪 Robustness Tests":
 elif page == "🎯 NVIDIA Hearing Watch":
     from modules import nvda_watch
     nvda_watch.render()
+elif page == "🏛️ FOMC Dec-9 Watch":
+    from modules import fomc_watch
+    fomc_watch.render()
 elif page == "🕯️ Buffett Memorial":
     from modules import buffett_memorial
     buffett_memorial.render()
