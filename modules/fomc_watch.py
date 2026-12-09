@@ -36,16 +36,16 @@ EVENTS = [
     ("2026-09-16", "First hike of the cycle, 12-0 vote (to 3.75-4.00%)"),
     ("2026-10-28", "Hawkish pause, 10-2 (Cook & Hammack dissent-to-hike)"),
     ("2026-11-06", "Strong Oct payrolls +165k vs +65k expected"),
-    ("2026-12-04", "Nov payrolls -9k (vs +90k exp); revisions -78k"),
-    ("2026-12-09", "Dec 9 decision (expected: +25bp, 95% priced)"),
+    ("2026-12-04", "Nov payrolls -6k (vs +85k exp); revisions -78k"),
+    ("2026-12-09", "Dec 9 decision (expected: +25bp, ~96% priced)"),
 ]
 TICKERS = ("SPY", "QQQ", "TLT")
 NAMES = {"SPY": "SPY (market)", "QQQ": "QQQ (growth/AI)", "TLT": "TLT (duration)"}
 
 MEETING_FACTS = [
-    ("CME FedWatch: +25bp", "94.6-95.9% (50bp: ~5%)"),
+    ("CME FedWatch: +25bp", "96.6% (50bp: 3.4%) -- 12/8 snapshot"),
     ("Reuters survey", "93/93 economists expect +25bp; 52/93 see terminal 4.25-4.50%"),
-    ("Nov payrolls", "-9k vs +90k expected; Sep/Oct revised down -78k"),
+    ("Nov payrolls", "-6k vs +85k expected; Sep/Oct revised down -78k; u-rate 4.0%"),
     ("10Y - EFFR spread", ">100bp and persistent — the debt-market pressure channel"),
     ("Chair", "Warsh: 'job data expected strong, need to hike now'"),
     ("Political overlay", "Trump publicly demands cuts — president vs chair, open collision"),
