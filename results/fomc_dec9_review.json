@@ -1,0 +1,81 @@
+{
+  "event": "FOMC December 8-9, 2026 decision",
+  "decision_datetime_utc": "2026-12-09T19:00:00Z",
+  "review_run": "2026-12-10T08:15+08:00 (early manual run; scheduled cron 6b17a980 09:37 same day)",
+  "decision": {
+    "action": "+25bp, target range 4.00-4.25%",
+    "vote": "12-0, unanimous (no dissent; Oct was 10-2 with hawkish dissents by Cook & Hammack)",
+    "effective": "new range effective 2026-12-10 per implementation note (DFEDTARU still 4.00 on 12/9)",
+    "source": "federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm (fetched primary)"
+  },
+  "statement_key_lines": [
+    "Economic activity is expanding at a strong pace.",
+    "Productivity growth is strong, and capital investment is robust.",
+    "Job gains have kept pace with the workforce, and the unemployment rate has changed little.",
+    "Inflation remains elevated.",
+    "The Committee will deliver price stability."
+  ],
+  "statement_reading": "Payroll framing is PARTICIPATION/SUPPLY-side ('kept pace with the workforce') -- the hawkish-read trigger. No demand-weakness language. Statement is unusually terse: no forward-guidance paragraph at all, consistent with Warsh's stated disdain for guidance.",
+  "sep_medians_official": {
+    "source": "federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm (fetched primary)",
+    "fed_funds": {"2026": 4.1, "2027": 4.6, "2028": 4.1, "2029": 3.6, "longer_run": 3.4,
+                  "sept":  {"2026": 4.1, "2027": 4.1, "2028": 3.9, "2029": 3.6, "longer_run": 3.2}},
+    "core_pce": {"2026": "3.4 (central tendency 3.3-3.4)", "2027": 3.3, "2028": 2.7,
+                  "sept":  {"2026": 3.4, "2027": 2.5, "2028": 2.2}},
+    "gdp_2026": {"dec": 2.9, "sept": 2.3},
+    "note": "2027 dots: two more hikes (half-point) retained -- the dovish trigger did NOT fire. Longer-run r* repriced UP 3.2->3.4. Core PCE path revised sharply up (2027: 2.5->3.3, 2028: 2.2->2.7) with GDP revised up strongly (2026: 2.3->2.9) -- demand-strong + inflation-persistent revision.",
+    "warsh_dot_absent": "not verifiable from the projections table; unresolved"
+  },
+  "scenario_verdict": {
+    "called": "Hawkish baseline (~95%)",
+    "result": "EXACTLY materialized on all three defining features: (1) MP as priced (+25bp, zero price surprise), (2) SEP retained the 2027 hikes (median 4.6), (3) payroll framing = participation-driven. Dovish trigger (SEP cut) did not fire; 50bp tail did not fire (market's 3.4% rejection of Waller was right).",
+    "accuracy_self_assessment": "baseline call 3/3; scenario weights 95/4/1 vs FedWatch 96.6/3.4 -- size-tail weight should have sat closer to the FedWatch number, purely cosmetic"
+  },
+  "warsh_presser": {
+    "source": "federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf (fetched primary)",
+    "financial_conditions": "Acknowledges 'financial conditions are tighter, partly in response to our conduct of monetary policy' BUT maintains 'hard-pressed to characterize overall financial conditions as tight' -- the Nomura watch-point: the 'not tight in an absolute sense' assessment was NOT revised, doubled down with nuance.",
+    "political_pressure": "Sidesteps the President/Treasury framing: 'stronger demand for dollar-denominated assets is an unmistakable vote of confidence' -- no confrontation, confident institutional tone. No independence crisis language.",
+    "diagnosis": "Aggregate demand must align with aggregate supply; economy 'quite strong overall' with 'some supply and demand' imbalances -- mixed diagnosis, supply-shack narrative not adopted outright."
+  },
+  "prices": {
+    "verified": {
+      "sp500_index": {"close_1209": 7257.45, "close_1208": 7257.08, "chg_pct": 0.005, "sources": ["AFP/virginia business 'flat at 7,257.45'", "tickmill Tue close 7257.08 +0.48%"]},
+      "nasdaq_composite": {"chg_pct": 0.2, "source": "AFP 'Nasdaq mustered a 0.2 percent increase'"},
+      "dow": {"chg_pct": "essentially flat", "source": "AFP"},
+      "intraday_pattern": "S&P extended losses after statement (Vantage CFD 7,229.35, -0.4% vs Tue) then reversed into the close -- 'rollercoaster'/'big turnaround' (AFP, MarketWatch). Net: zero-day.",
+      "nvda": {"close_1209": 132.82, "chg_pct": 2.3, "prior_close_1208": 129.86, "source": "marketchameleon; cross-checked massive.com intraday 132.45 +2.0% @10:09 ET and heygotrade/morningstar Dec 8 close 129.86", "context": "rallied through a hawkish Fed (AI-optimism wave, Broadcom on tap) despite DoJ charging three individuals Dec 8 for AI-tech diversion to China and the delayed 10-Q filed Dec 9"}
+    },
+    "rates": {
+      "dgs10_1208": 5.01,
+      "dgs10_1209": "official close pending tonight's FRED update; press: held above 5%, touched ~5.08% Wednesday morning (blacklotus), after jumping above 5% Tuesday on job openings 7.74M",
+      "effr_1208": 3.89,
+      "spread_10y_effr": {"pre_hike": "112bp (12/7-12/8)", "post_hike_estimate": "~87-94bp once EFFR prints ~4.14 on the new range (10Y 5.01-5.08) -- FIRST sub-100bp reading of the hiking cycle, partly mechanical (EFFR step-up). Debt-pressure channel: eased below threshold; watch whether 10Y re-widens it."}
+    },
+    "pending": {
+      "spy_qqq_tlt_etf_closes": "stooq JS-challenge blocked, yfinance blocked on VM, FRED lags -- ETF-level AR/CAR to be filled by the Cloud page's hourly LIVE fetch (fomc_watch.py beta 0.98). QQQ beta-adjusted AR provisional from index proxies: QQQ-proxy +0.2% vs SPY-proxy +0.005% -> AR ~ +0.195% on the day: directionally POSITIVE growth tilt on a hawkish-hike day, consistent with 'hawkishness fully priced' + AI-optimism offset.",
+      "discipline_note": "single-day bars are direction indicators, not identification (hf first-stage: t=3.81, R2=57%)"
+    }
+  },
+  "flows_prediction_status": {
+    "module_prediction": "gov-bond inflow on adverse CBI, verifiable in December monthly data (January release)",
+    "status": "UNRESOLVED, reading mixed: the statement's ECONOMIC framing leans positive ('strong pace', 'productivity strong', 'capital investment robust' -- favourable-CBI-leaning in the lab's convention, which maps to UP-ladder flows), while 'inflation remains elevated' is adverse. The day's flat price action suggests little NET CBI surprise. The module's hawkish->adverse mapping may have the sign wrong for THIS statement; January flows adjudicate. Do not force-fit.",
+    "note": "TFN s12 (v24): ladder operates at category layer, not holdings level -- category rotation is the testable object"
+  },
+  "seven_class_tilt_review": {
+    "gov_bonds": "tilt held (flow signal) -- price side: 10Y held >5%, no rally on the day (hawkish hike, not growth scare); flow verdict pending January",
+    "corp_bonds": "no adverse signal yet on the day; ICI test also pending January",
+    "real_assets": "neutral as called",
+    "large_cap_equity": "flat as called (SPX 7,257.45)",
+    "dm_equity": "flat",
+    "em_equity": "not directly verified tonight",
+    "small_cap_equity": "not directly verified tonight"
+  },
+  "next_events": [
+    "2026-12-10 20:30 Beijing: November CPI (core seen +0.2 m/m, YoY seen 2.9%; SEP just revised 2026 core PCE to ~3.4 and GDP to 2.9 -- a hot print validates the new dots)",
+    "2026-12-10 (today): Jensen Huang before House Intelligence Committee, closed-door (CNBC)",
+    "2026-12-17: Lutnick public hearing (NVDA event-window overlap continues)",
+    "2027-01-27/28: January FOMC -- Goolsbee & Daly join as voters; market ~70% another hike (first back-to-back since 2023)",
+    "January release: December monthly fund flows -- the lab's flows framework first hiking-regime out-of-sample test"
+  ],
+  "data_discipline": "All decision/statement/SEP/presser facts fetched from federalreserve.gov primary sources. Prices verified by multi-source cross-check; ETF closes marked pending rather than fabricated. FedWatch 96.6/3.4 and Nov payrolls -6k corrections were pushed to the live page pre-decision (36a78f7)."
+}
