@@ -1,0 +1,131 @@
+{
+  "event": "November 2026 CPI release (first inflation print after the Dec 9 FOMC hike)",
+  "release": {
+    "release_datetime_utc": "2026-12-10 13:30",
+    "release_no": "USDL-26-1764",
+    "embargo_note": "Transmission embargoed until 8:30 a.m. (ET) Thursday, December 10, 2026",
+    "source": "bls.gov/news.release/cpi.nr0.htm fetched primary via reader with cache-bust (www/api.bls.gov blocked by Akamai on this VM per FOMC-day precedent); numbers below are from the official release text and Table A, internally verified (see data_discipline)",
+    "yoy_note": "First release with 12-month comparisons since September: BLS resumed collection Nov 14, 2025, so the November 2025 base exists (October 2026 release had no YoY because the Oct 2025 base was lost to the shutdown lapse)"
+  },
+  "review_run": "2026-12-10 21:30-22:00 Beijing (13-40 min after the 8:30 ET print)",
+  "headline_numbers_official": {
+    "cpi_mom_sa": -0.1,
+    "cpi_mom_prev": 0.4,
+    "cpi_yoy_nsa": 3.7,
+    "core_mom_sa": 0.2,
+    "core_mom_prev": 0.3,
+    "core_yoy": 2.9,
+    "core_yoy_prev_september": 2.6,
+    "core_yoy_note": "highest since May 2026; accelerated from 2.6% in September (no October YoY published)",
+    "nsa_index_level_cpiu": 336.040,
+    "nsa_mom_cpiu": -0.4,
+    "cpi_w_yoy": 3.6,
+    "c_cpi_u_yoy": 3.5,
+    "first_negative_mom_since": "June 2026 (-0.4); i.e. first decline in five months"
+  },
+  "components_official": {
+    "energy_mom": -4.6,
+    "gasoline_mom_sa": -8.6,
+    "gasoline_mom_nsa": -11.3,
+    "gasoline_yoy": 22.2,
+    "fuel_oil_mom": -12.0,
+    "fuel_oil_yoy": 51.9,
+    "energy_yoy": 13.9,
+    "food_mom": 0.5,
+    "food_at_home_mom": 0.6,
+    "food_away_mom": 0.3,
+    "food_yoy": 3.4,
+    "shelter_mom": 0.4,
+    "shelter_yoy": 3.7,
+    "shelter_note": "ACCELERATED from +0.3 in Oct; OER +0.3, rent +0.2, lodging away from home +4.3 m/m (after +0.6) -- the single biggest core-side red flag in this print",
+    "oer_mom": 0.3,
+    "rent_mom": 0.2,
+    "services_less_energy_mom": 0.3,
+    "services_less_energy_yoy": 3.6,
+    "used_cars_mom": -1.6,
+    "used_cars_yoy": -4.9,
+    "apparel_mom": -0.1,
+    "new_vehicles_mom": 0.2,
+    "medical_care_mom": 0.0,
+    "transportation_services_mom": 0.3,
+    "airline_fares_mom": 0.0,
+    "airline_fares_yoy": 29.7,
+    "motor_vehicle_insurance_mom": 0.8,
+    "communication_mom": 0.5,
+    "commodities_ex_food_energy_mom": -0.1,
+    "commodities_ex_food_energy_yoy": 0.7
+  },
+  "layer1_vs_preview": {
+    "consensus_sources": "FactSet/Morningstar -0.1 headline; ATFX table -0.1/3.7/0.2/2.9; Kalshi medians -0.1/3.7/0.2/2.9; U.S. Bank (via Admiral) 0.0/3.7/0.2/2.9; financialjuice 0.16% core with downside risk to 0.1; Dow Jones poll leaned core +0.3 (FXEmpire pre-brief)",
+    "verdict": "ALL FOUR headline measures printed exactly on the modal consensus: -0.1 m/m, +3.7 y/y, core +0.2 m/m, core +2.9 y/y. Vs the Dow Jones poll's +0.3 core, the print is a touch SOFT (good-news side); vs FactSet/Kalshi it is dead in line. Zero surprise on the modal cut; mild relief on the DJ-poll cut.",
+    "gasoline_check": "NSA gasoline -11.3% matches the previewed ~11% slump (TE); gasoline was the largest contributor to the monthly decrease, per BLS"
+  },
+  "layer2_vs_sep": {
+    "sep_official_from_dec9_review": {
+      "core_pce_2026": "3.4 (central tendency 3.3-3.4)",
+      "core_pce_2027": 3.3,
+      "core_pce_2028": 2.7,
+      "gdp_2026": 2.9,
+      "fed_funds_2027": 4.6,
+      "note": "two more hikes retained for 2027; longer-run r* raised 3.2->3.4"
+    },
+    "trigger_rule_from_task": "core m/m >= 0.3 validates the hawkish dots; <= 0.1 puts the 2027 double-hike under loosening pressure",
+    "verdict": "+0.2% is the MIDDLE CASE: neither trigger fired. Monthly core momentum softened (three straight 0.3s -> 0.2, a 2.4% annualized run-rate), but the YoY core rate is still RISING (2.6 -> 2.9, highest since May) and shelter re-accelerated to +0.4 with lodging +4.3 m/m. The SEP's demand-strong + inflation-persistent revision (GDP 2.9, core PCE 3.4) is untouched by this print: one soft-core month after three hot ones is a pause in the trend, not a reversal. The two-hike 2027 path and the ~70% January pricing carry into the data with no forced repricing in either direction.",
+    "caveat": "CPI is not the Fed's target index; the next core PCE print (with October/November CPI+PPI inputs) is what the dots actually track. Energy-driven headline disinflation (-4.6 energy m/m) does nothing for core PCE except via the small pass-through channel."
+  },
+  "layer3_vs_statement": {
+    "statement_line": "Inflation remains elevated.",
+    "verdict": "SUPPORTED and arguably understated at the core margin: headline 3.7% y/y and core 2.9% y/y are both far above the 2% target, core YoY is accelerating, and supercore-style services (services less energy services +3.6% y/y, shelter +3.7% y/y, motor vehicle insurance +0.8 m/m, airline fares +29.7% y/y) remain sticky. The -0.1% headline m/m is an ENERGY story (gasoline -8.6% SA), not broad cooling: ex-energy categories were still rising (food +0.5, shelter +0.4). The 'cooling' in this print is real but narrow -- gasoline, used cars (-1.6%), apparel (-0.1%)."
+  },
+  "prices": {
+    "verified_fomc_day_closes_1209": {
+      "sp500": 7258.07,
+      "sp500_chg_pct": 0.01,
+      "nasdaq": 24063.38,
+      "nasdaq_chg_pct": 0.16,
+      "dow": 50735.17,
+      "dow_chg_pct": -0.01,
+      "vix": 20.73,
+      "vix_chg_pct": -5.04,
+      "nvda_close": 132.82,
+      "nvda_chg_pct": 2.3,
+      "dgs10_close_1209": 4.958,
+      "dgs10_1209_note": "Tullett Prebon via MarketWatch; intraday touched ~5.08% Wednesday morning before dropping notably during the Warsh presser -- 'The big news as Warsh speaks is the 10-year yield's notable drop' (MW). FRED DGS10 12/8 = 5.01; 12/9 official close pending tonight's FRED update.",
+      "dgs10_1208": 5.01,
+      "dgs2_1208": 4.79,
+      "source": "MarketWatch quote page (TMUBMUSD10Y) + FRED fredgraph.csv"
+    },
+    "session_dec10_overnight": {
+      "dgs10_range": "4.928-4.973 (overnight session, last 4.952 at 2:13 a.m. ET)",
+      "pre_cpi_futures": "lower -- NQ failed early breakout, downside bias per FXEmpire pre-brief; SP testing 7104-7168 support zone; 'Thursday's decline in futures puts the post-Fed recovery to the test'"
+    },
+    "post_cpi_reaction": {
+      "status": "PENDING -- only ~13 minutes elapsed at capture time; quote pages cached pre-release and search index not yet carrying post-print stories. NOT fabricated.",
+      "post_cpi_10y": "not yet verifiable; overnight low 4.928 is the pre-print reference. A 0.2 core (soft end of consensus) is the configuration under which yields would be expected to slip further and equities to hold the recovery, per the pre-brief's scenario mapping",
+      "post_cpi_equities": "not yet verifiable",
+      "nvda_premarket": "not yet verifiable; today is Huang's closed-door House Intelligence (HPSCI) testimony (IBD: 'scheduled to testify before the House Permanent Select Committee On Intelligence on Thursday'), stacked on the delayed 10-Q filed 12/9 and DOJ smuggling charges 12/8"
+    }
+  },
+  "rates_and_spread": {
+    "effr_through_1208": 3.89,
+    "effr_1209": "PENDING (FRED publishes prior business day ~9-10 a.m. ET; last day of the old 3.75-4.00 range)",
+    "effr_1210_new_range": "PENDING (first print under the new 4.00-4.25% range publishes tomorrow ~this time; decision review projected ~4.14)",
+    "spread_10y_effr_1208": "112bp (T10YFF=1.12, last verified)",
+    "spread_post_hike": "with 12/9 close 10Y 4.958 and EFFR expected ~4.14, the spread mechanically breaks below 100bp on the new range (~82bp) -- consistent with the decision review's 87-94bp call. Sub-100bp is thus far a MECHANICAL step-down (EFFR up 25bp) partially offset by the 10Y falling 5bp on FOMC day and more overnight; watch whether 10Y re-widens it or whether this prints a cycle-low real-policy spread against a 3.7% CPI."
+  },
+  "jan_fomc_implication": {
+    "meeting": "2027-01-27/28 (Goolsbee & Daly join as voters)",
+    "pre_cpi_pricing": "~70% another 25bp hike (first back-to-back since 2023, per next_events of the decision review)",
+    "post_cpi_read": "core +0.2 (in line to soft-end) does not add fuel to the 70%, but does not undercut it either: the y/y core is still rising and shelter re-accelerated. Expect the ~70% to drift modestly lower at the margin (relief that core did not print a 4th straight 0.3), with the real test being December CPI (Jan 13) and the January payrolls. The SEP's two-hike 2027 path remains the modal narrative.",
+    "kalshi_december_cpi_preview": "market median for December (due Jan 13): headline 0.0% m/m / 3.4% y/y, core 0.2% / 2.9% -- traders price the disinflation stalling, not continuing"
+  },
+  "next_events": [
+    "2026-12-10 (today, ongoing): Huang closed-door testimony before House Intelligence (HPSCI); NVDA event window continues",
+    "2026-12-17: Lutnick public hearing (NVDA event-window overlap)",
+    "2026-12-21 (approx): December FOMC blackout begins",
+    "2027-01-13: December CPI (first 2027 inflation print; Kalshi median 0.0 m/m / 3.4 y/y)",
+    "2027-01-27/28: January FOMC -- first 2027 hike decision; ~70% priced pre-CPI",
+    "January release: December monthly fund flows -- the lab's flows framework first hiking-regime out-of-sample test"
+  ],
+  "data_discipline": "All CPI figures extracted from the official BLS release text (USDL-26-1764) fetched via reader with cache-bust after the plain URL served the cached October (M10) edition; api.bls.gov and all www.bls.gov paths remain Akamai-blocked on this VM (curl 403), so the primary was the reader channel. Internal verification: NSA index math (336.040/337.511-1 = -0.436% ~ stated -0.4% NSA), implied Nov-2025 base (~324.05) consistent with the shutdown-gap index chain, and Table A overlapping months (May-Oct) identical to the October release -- continuity confirmed. Consensus figures from ATFX/Kalshi/TE/Morningstar/FactSet previews; all four modal forecasts matched the print. FOMC-day closes from MarketWatch quote page (Tullett Prebon) cross-anchored to FRED (12/8: DGS10 5.01, DGS2 4.79, EFFR 3.89, T10YFF 1.12). A search-snippet quote module showing '10Y 4.863% -0.068 / 2Y 4.652%' was DISCARDED: it contradicts every verified anchor (12/9 close 4.958, overnight range 4.928-4.973) and its crawl time is unknown. Post-CPI market reaction and 12/9-12/10 EFFR marked PENDING rather than estimated; only ~13 minutes had elapsed at capture."
+}
