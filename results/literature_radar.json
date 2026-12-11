@@ -2808,9 +2808,101 @@
       "already_cited": false,
       "discovered_date": "2026-12-08",
       "scan_id": "20261208_0852"
+    },
+    {
+      "title": "Predictive Power of Inferred Fed Surprises1",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7436080&mirid=1",
+      "snippet": "The event-study literature identifies monetary policy surprises using high-frequency market movements around FOMC announcements. Kuttner (2001) ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7436080",
+      "relevance_score": 0.425,
+      "matched_keywords": [
+        "FOMC",
+        "monetary policy surprise",
+        "Kuttner",
+        "monetary policy surprises"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-10",
+      "scan_id": "20261210_0903"
+    },
+    {
+      "title": "A Reassessment of Monetary Policy Surprises and High-Frequency",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4086229",
+      "snippet": "by M Bauer · 2022 · Cited by 1013 — For example, monetary policy surprises are correlated with macroeconomic and financial data that is publicly available prior to the FOMC ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_4086229",
+      "relevance_score": 0.388,
+      "matched_keywords": [
+        "FOMC",
+        "monetary policy surprise",
+        "monetary policy surprises"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": true,
+      "discovered_date": "2026-12-10",
+      "scan_id": "20261210_0903"
+    },
+    {
+      "title": "Text Sentiment about Monetary Policy",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5812002",
+      "snippet": "by HJ Ahn · 2025 · Cited by 2 — This paper uses text data from FOMC meeting transcripts to estimate the reference levels of full employment, inflation, and financial conditions ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_5812002",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "FOMC"
+      ],
+      "impact_type": "methodology_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-10",
+      "scan_id": "20261210_0903"
+    },
+    {
+      "title": "Policy and Language in the FOMC's Hidden Statement Menu",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7485999.pdf?abstractid=7485999&mirid=1",
+      "snippet": "These hidden menus reveal how monetary policy and its communication are designed together. changes to monetary surprises. Raw statement and ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7485999",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "FOMC"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-10",
+      "scan_id": "20261210_0903"
+    },
+    {
+      "title": "Monetary policy surprises with imperfect information",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7551819",
+      "snippet": "by M Jarocinski · 2026 · Cited by 3 — High-frequency interest rate surprises around Fed announcements do not identify monetary policy (MP) shocks if markets are imperfectly informed. Instead,.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7551819",
+      "relevance_score": 0.3,
+      "matched_keywords": [
+        "monetary policy surprise",
+        "monetary policy surprises"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": true,
+      "discovered_date": "2026-12-11",
+      "scan_id": "20261211_0909",
+      "note": "2026-12-11: was our own cited ref (JAROCINSKI_KARADI_2025, CEPR DP19923) misreported as new — sixth already_cited miss, fixed in literature_radar.py"
     }
   ],
-  "last_scan": "2026-12-08 08:52",
+  "last_scan": "2026-12-11 09:09",
   "scan_history": [
     {
       "date": "2026-05-29 18:55",
@@ -3182,6 +3274,27 @@
       "high_relevance": 0,
       "medium_relevance": 0,
       "low_relevance": 2
+    },
+    {
+      "date": "2026-12-09 08:43",
+      "new_papers": 0,
+      "high_relevance": 0,
+      "medium_relevance": 0,
+      "low_relevance": 0
+    },
+    {
+      "date": "2026-12-10 09:03",
+      "new_papers": 4,
+      "high_relevance": 0,
+      "medium_relevance": 2,
+      "low_relevance": 2
+    },
+    {
+      "date": "2026-12-11 09:09",
+      "new_papers": 1,
+      "high_relevance": 0,
+      "medium_relevance": 1,
+      "low_relevance": 0
     }
   ]
 }

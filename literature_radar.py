@@ -13,6 +13,7 @@ import os
 import re
 import time
 import hashlib
+import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -59,7 +60,20 @@ OUR_FINDINGS = {
 }
 
 # Already-cited papers (to avoid duplicates)
-OUR_REFERENCES = [
+# 2026-12-11 fix (SIXTH already_cited miss): radar reported Jarociński & Karadi
+# (2025) "Monetary policy surprises with imperfect information" (CEPR DP19923
+# = SSRN 7551819) as a NEW paper although it has been cited in our paper's
+# bibliography since 12-04. Two root causes, both different from the 12-10
+# fifth miss (which was a matching-scope bug inside a correct list):
+#   (1) this hardcoded list had drifted from the actual bibliography
+#       (27 strings vs 49 \bibitem entries — JK 2025 was never added here);
+#   (2) accent mismatch: ref 'Jarociński' (LaTeX \'n) vs SSRN byline
+#       'Jarocinski' (ASCII) — even present entries could not match.
+# Fix: CITED_REFS is now parsed at import time from
+# paper/jf_draft/main.tex (\bibitem[Label(Year)]{Key} + body title), accents
+# folded on both sides; is_already_cited matches on structured refs. The
+# list below is kept ONLY as a fallback when main.tex is missing/unparseable.
+LEGACY_REFERENCES = [
     "Acosta 2022", "Apel Blix 2014", "Bauer Swanson 2023",
     "Blinder et al 2008", "Campbell et al 2012", "Chen Granville Matousek 2025",
     "Christiano et al 1999", "Cieslak et al 2019", "Devlin et al 2019",
@@ -67,11 +81,85 @@ OUR_REFERENCES = [
     "Gambacorta et al 2024", "Gambacorta et al 2025",
     "Gertler Gilchrist 1994", "Gürkaynak et al 2005",
     "Hansen et al 2018", "Jarociński Karadi 2020",
+    "Jarociński Karadi 2025",
     "Kuttner 2001", "Loughran McDonald 2011",
     "Nakamura Steinsson 2018", "Newey West 1987",
     "Romer Romer 2004", "Swanson 2021", "Tadle 2022",
     "Weinig 2025", "Yang et al 2020", "Yao Chai 2025",
 ]
+
+# Surnames never worth author-line matching (org names / stat-method names)
+_GENERIC_SURNAMES = {"and", "et", "al", "federal", "reserve", "board",
+                     "united", "states", "central", "bank"}
+# Words too common in this literature to discriminate titles
+_TITLE_STOPWORDS = {"and", "the", "with", "from", "for", "that", "this",
+                    "role", "evidence", "novel", "empirical", "response"}
+_TITLE_GENERIC = {"monetary", "policy", "economic", "economics", "journal",
+                  "working", "paper", "federal", "reserve", "bank",
+                  "central", "market", "markets", "financial", "finance",
+                  "money", "interest", "rate", "rates", "asset", "assets",
+                  "prices", "price", "model", "models", "funds", "study",
+                  "analysis", "communication", "announcements"}
+
+
+def _fold_accents(s):
+    """Fold LaTeX accent macros and Unicode diacritics to ASCII letters.
+
+    Both directions of the sixth-miss root cause live here: our refs carry
+    LaTeX accents ('Jaroci\\'{n}ski') while search-result bylines carry
+    ASCII ('Jarocinski') or Unicode accents ('Jarociński') — fold all forms
+    to the same ASCII baseline before comparing.
+    """
+    # LaTeX accent macros with braces: \'{n} \~{n} \"{u} \c{c} \v{s} ...
+    s = re.sub(r"\\['`^\"~=.]\{\\?([a-zA-Z])\}", r"\1", s)
+    s = re.sub(r"\\[cvuHbr]\{\\?([a-zA-Z])\}", r"\1", s)
+    # Bare accents without braces: \'e, \"u
+    s = re.sub(r"\\['`^\"~=.]([a-zA-Z])", r"\1", s)
+    # Special letters
+    s = re.sub(r"\\ss\b", "ss", s)
+    s = re.sub(r"\\[oO]\b", lambda m: "o" if m.group(0)[1] == "o" else "O", s)
+    s = re.sub(r"\\[aA]\b", lambda m: "a" if m.group(0)[1] == "a" else "A", s)
+    # Unicode: decompose and drop combining marks (ń -> n, ü -> u)
+    s = unicodedata.normalize("NFD", s)
+    return "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+
+
+def _parse_cited_refs(tex_path):
+    """Parse \bibitem[label(Year)]{Key} entries from the paper bibliography.
+
+    Returns structured refs: {'surnames': [...lowercase...],
+    'year': int|None, 'distinctive_tokens': [...]}. Titles are taken from
+    the body text after the '(Year).' marker (first sentence), distinctive
+    tokens filtered against stopwords/generic words.
+    """
+    refs = []
+    try:
+        text = Path(tex_path).read_text(encoding="utf-8")
+    except Exception:
+        return refs
+    for chunk in text.split("\\bibitem")[1:]:
+        m = re.match(r"\s*\[([^\]]*)\]\s*\{([^{}]*)\}", chunk)
+        if not m:
+            continue
+        label = _fold_accents(m.group(1))
+        ym = re.search(r"\((\d{4})\)", label)
+        year = int(ym.group(1)) if ym else None
+        surnames = [t for t in re.split(r"[^A-Za-z]+", label)
+                    if t and t[0].isupper() and t.lower() not in _GENERIC_SURNAMES]
+        surnames = [s.lower() for s in surnames]
+        body = _fold_accents(chunk[m.end():]).lower()
+        tm = re.search(r"\(\d{4}\)\.\s*(.+?)\.", body, re.S)
+        title = tm.group(1) if tm else ""
+        toks = [t for t in re.split(r"[^a-z]+", title)
+                if len(t) > 3 and not t.isdigit()
+                and t not in _TITLE_STOPWORDS and t not in _TITLE_GENERIC]
+        refs.append({"surnames": surnames, "year": year,
+                     "distinctive_tokens": toks})
+    return refs
+
+
+CITED_REFS = _parse_cited_refs(LAB_DIR / "paper" / "jf_draft" / "main.tex")
+_LEGACY_FOLDED = [_fold_accents(r).lower() for r in LEGACY_REFERENCES]
 
 
 def load_db():
@@ -460,13 +548,68 @@ def migrate_db_ids(db):
     db["papers"] = deduped
 
 
-def is_already_cited(title):
-    """Check if paper is already in our references."""
-    title_lower = title.lower()
-    for ref in OUR_REFERENCES:
-        ref_parts = ref.lower().split()
-        # Check if author name appears in title
-        if any(part in title_lower for part in ref_parts if len(part) > 3):
+def is_already_cited(title, snippet=""):
+    """Check if paper is already in our references.
+
+    2026-12-10 fix: match title + snippet (was title-only, missed SSRN entries
+    whose author names only appear in the 'by M Bauer · 2022' snippet line —
+    led to Bauer-Swanson 2023 being reported as a new paper).
+
+    2026-12-11 fix (sixth miss): refs now parsed structurally from the paper's
+    actual bibliography (CITED_REFS) instead of the drifted hardcoded list,
+    with accent folding on both sides. Matching rules, each with a ±2-year
+    proximity guard when both years are known (suppresses same-team new-paper
+    false negatives only inside a bounded window):
+    (a) ALL (>=2) ref surnames present as whole words + year close;
+    (b) author-line: first surname preceded by 'by' with 0-2 given-name/
+        initial tokens in between + year close (catches 'by M Jarocinski ·
+        2026' against Jarociński-Karadi 2025 despite ASCII/accent mismatch);
+    (c) >=3 distinctive title tokens of the ref all present in the entry
+        (catches exact-title matches even when no byline survives).
+    Known limitation: a genuinely new paper by the same author within ±2
+    years of a cited one is suppressed by rule (b); title overlap (rule c)
+    or later re-appearance outside the window recovers it. Falls back to
+    the folded LEGACY_REFERENCES list only when the tex parse failed.
+    """
+    text = _fold_accents(f"{title} {snippet}").lower()
+    years_in_text = [int(y) for y in re.findall(r"\b((?:19|20)\d{2})\b", text)]
+
+    def year_close(ref_year):
+        if ref_year is None or not years_in_text:
+            return True  # no metadata to discriminate — don't over-block
+        return any(abs(y - ref_year) <= 2 for y in years_in_text)
+
+    if CITED_REFS:
+        for ref in CITED_REFS:
+            surnames = ref["surnames"]
+            # (a) all surnames as whole words
+            if len(surnames) >= 2 and year_close(ref["year"]) and all(
+                    re.search(rf"\b{re.escape(s)}\b", text)
+                    for s in surnames):
+                return True
+            # (b) author-line on first surname
+            if surnames and year_close(ref["year"]) and re.search(
+                    rf"by\s+(?:[a-z.]+\s+){{0,2}}{re.escape(surnames[0])}\b",
+                    text):
+                return True
+            # (c) distinctive title tokens
+            dt = ref["distinctive_tokens"]
+            if len(dt) >= 3 and all(t in text for t in dt):
+                return True
+        return False
+
+    # Fallback: legacy string refs (tex unavailable) — folded, with the
+    # all-generic guard so 'Federal Reserve Board' style refs never FP.
+    for ref in _LEGACY_FOLDED:
+        parts = [p for p in ref.split()
+                 if len(p) > 3 and not p.isdigit()
+                 and p not in _GENERIC_SURNAMES]
+        if not parts or all(p in _GENERIC_SURNAMES for p in parts):
+            continue
+        if len(parts) > 1 and all(p in text for p in parts):
+            return True
+        if re.search(rf"by\s+(?:[a-z.]+\s+){{0,2}}{re.escape(parts[0])}\b",
+                     text):
             return True
     return False
 
@@ -523,7 +666,7 @@ def run_scan():
         p["impact_description"] = impact_desc
         
         # Check if already cited
-        p["already_cited"] = is_already_cited(p.get("title", ""))
+        p["already_cited"] = is_already_cited(p.get("title", ""), p.get("snippet", ""))
         
         # Add metadata
         p["discovered_date"] = datetime.now().strftime("%Y-%m-%d")
