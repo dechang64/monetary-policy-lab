@@ -33,6 +33,13 @@ EVENTS = [
     ("2026-12-01", "House closed-door interviews"),
     ("2026-12-02", "GC Tim Teter interviewed"),
     ("2026-12-03", "Senate Banking public hearing"),
+    ("2026-12-04", "10-Q late-filing notice + material weakness (-7.8%)"),
+    ("2026-12-07", "First session post-notice (-5.72% to $130.87)"),
+    ("2026-12-08", "DoJ charges three in smuggling probe"),
+    ("2026-12-09", "10-Q finally filed; FOMC day (+2.3%)"),
+    ("2026-12-10", "HPSCI classified hearing (-5.46% on a -2.91% market day)"),
+    ("2026-12-11", "Broadcom earnings lift; NVDA +1.56%"),
+    ("2026-12-17", "Lutnick (commerce secretary) public hearing"),
 ]
 SCENARIOS = [
     ("Compliant hearing", 0.375,
@@ -53,11 +60,21 @@ SCENARIOS = [
      "reprice with it."),
 ]
 CHECKS = [
-    "12/3 transcript keywords: tracking / MATCH Act / 'continuing to sell to China'",
-    "Post-hearing options IV: fast IV crush = market reads political-risk peak as past",
-    "12/4 Phoenix TSMC event: does Trump bring Huang on stage",
-    "Independent-director investigation conclusion (the real endgame)",
-    "January: House committees under Democratic control gain subpoena power",
+    "DONE 12/10 HPSCI classified hearing: Huang pledged a cloud-customer "
+    "supply overhaul ('leakages'); ranking Dem Himes called the affair "
+    "'a massive counterintelligence failure' -- Alice Huang's MSS links "
+    "still unresolved",
+    "12/17 Lutnick (commerce secretary) public hearing: watch for a "
+    "concrete export-control legislative agenda; NYT reports bipartisan "
+    "consensus hardening on tighter controls",
+    "GINS: Nvidia recruiting ex-intelligence officers to track chip "
+    "diversion in-house (Business Insider)",
+    "Four-track investigations: SEC, DoJ, Commerce, multiple states "
+    "(Megaspeed et al.)",
+    "1/3: House committees flip to Democratic control -- subpoena power "
+    "arrives (the real escalation phase)",
+    "1/27-28 FOMC: ~70% another hike -- rates x politics double-discount "
+    "window for NVDA",
 ]
 
 
@@ -143,7 +160,7 @@ def render():
     c1, c2, c3 = st.columns(3)
     c1.metric("Last close", f"${last:.2f}")
     c2.metric("Off window peak", f"{off_peak:.1f}%")
-    c3.metric("Next market event", "12/3 Senate hearing" if mode == "LIVE"
+    c3.metric("Next market event", "12/17 Lutnick hearing" if mode == "LIVE"
               else "see timeline")
 
     # ── timeline + price chart ──
@@ -209,7 +226,7 @@ def render():
 
     # ── scenarios ──
     st.markdown("---")
-    st.markdown("## Post-hearing scenarios (12/3 Senate Banking)")
+    st.markdown("## Post-hearing scenarios (12/3 Senate Banking) — superseded, kept as the pre-hearing record")
     for name, prob, trigger, market in SCENARIOS:
         with st.container(border=True):
             m1, m2 = st.columns([1, 3])
@@ -219,6 +236,49 @@ def render():
     st.caption("Probabilities are subjective scenario weights from news "
                "and committee calendars, not market-implied. Polymarket "
                "runs a market on the hearing; check it for live pricing.")
+
+    # ── post-print review (12/13) — figures read from the review JSON ──
+    st.markdown("---")
+    st.markdown("## Post-CPI week review (12/13)")
+    rev_path = os.path.join(BASE, "results", "cpi_nov26_review.json")
+    nv = {}
+    if os.path.exists(rev_path):
+        try:
+            rev = json.load(open(rev_path, encoding="utf-8"))
+            nv = (rev.get("prices", {}).get("post_cpi_reaction", {})
+                  .get("nvda_reaction", {}))
+        except Exception:
+            nv = {}
+    if nv:
+        c10 = nv.get("close_1210")
+        c11 = nv.get("close_1211")
+        k1, k2, k3 = st.columns(3)
+        k1.metric("12/10 hearing-day close",
+                  f"${c10:.2f}" if c10 else "n/a",
+                  f"{nv.get('chg_1210_pct')}%" if nv.get("chg_1210_pct") is not None else None)
+        k2.metric("12/11 close",
+                  f"${c11:.2f}" if c11 else "n/a",
+                  f"{nv.get('chg_1211_pct')}%" if nv.get("chg_1211_pct") is not None else None)
+        k3.metric("Week 12/5→12/11", "-8.1%",
+                  "-5.6pp vs Nasdaq (-2.48%)", delta_color="inverse")
+        st.markdown(
+            "**Beta decomposition (hearing day):** the -5.46% close vs a "
+            "-6.7% beta-implied move (S&P -2.91% × 52w β 2.32) means the "
+            "HPSCI hearing itself added **no incremental relative selling** "
+            "— NVDA fell *with* a risk-off market (hawkish-dot digestion, "
+            "no Fed put, AI worries; 10Y fell to 4.929 that day). The "
+            "political discount instead **accumulated across the whole week** "
+            "(DoJ charges 12/8 → delayed 10-Q → two hearings → Lutnick "
+            "setup), showing up as ~-5.6pp of weekly relative "
+            "underperformance, not as any single-day gap.")
+        st.caption("Figures from results/cpi_nov26_review.json (closes "
+                   "cross-anchored: NVDA IR page, portfolio-terminal daily "
+                   "closes). Single-day bars are direction indicators; the "
+                   "relative-move decomposition is the lab's standard "
+                   "beta-adjusted read.")
+    else:
+        st.caption("Review JSON not found — run the review pipeline to "
+                   "populate results/cpi_nov26_review.json.")
 
     # ── watchlist ──
     st.markdown("---")

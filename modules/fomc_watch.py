@@ -21,6 +21,7 @@ CBI shock: t=3.81, R^2=57%); monthly flows cannot separate announcement-day
 effects (FOMC months are 68% of recent samples — v23 of the paper). Daily
 bars here are therefore a direction indicator, not an identification claim.
 """
+import json
 import os
 
 import numpy as np
@@ -37,7 +38,7 @@ EVENTS = [
     ("2026-10-28", "Hawkish pause, 10-2 (Cook & Hammack dissent-to-hike)"),
     ("2026-11-06", "Strong Oct payrolls +165k vs +65k expected"),
     ("2026-12-04", "Nov payrolls -6k (vs +85k exp); revisions -78k"),
-    ("2026-12-09", "Dec 9 decision (expected: +25bp, ~96% priced)"),
+    ("2026-12-09", "Dec 9 decision delivered: +25bp to 4.00-4.25%, 12-0"),
 ]
 TICKERS = ("SPY", "QQQ", "TLT")
 NAMES = {"SPY": "SPY (market)", "QQQ": "QQQ (growth/AI)", "TLT": "TLT (duration)"}
@@ -154,14 +155,90 @@ def render():
                    "LIVE fetch succeeds (works on Streamlit Cloud).",
                    icon="🟡")
 
-    # ── meeting facts ──
-    st.markdown("## Where pricing stands (pre-decision)")
-    fc = pd.DataFrame(MEETING_FACTS, columns=["item", "reading"])
-    st.dataframe(fc, use_container_width=True, hide_index=True)
-    st.caption("Sources: CME FedWatch, Reuters economist survey, BLS release, "
-               "press reports compiled 12/8. This lab reads the 93/93 "
-               "consensus as: the MP component is fully priced, the tail is "
-               "entirely in the CBI component — statement, SEP, presser.")
+    # ── RESOLVED review banner (figures read from the review JSONs) ──
+    dec_path = os.path.join(BASE, "results", "fomc_dec9_review.json")
+    cpi_path = os.path.join(BASE, "results", "cpi_nov26_review.json")
+    dec, cpi = {}, {}
+    for path, store in ((dec_path, "dec"), (cpi_path, "cpi")):
+        if os.path.exists(path):
+            try:
+                loaded = json.load(open(path, encoding="utf-8"))
+                if store == "dec":
+                    dec = loaded
+                else:
+                    cpi = loaded
+            except Exception:
+                pass
+    if dec:
+        d = dec.get("decision", {})
+        sep = dec.get("sep_medians_official", {})
+        ff, cp = sep.get("fed_funds", {}), sep.get("core_pce", {})
+        verdict = dec.get("scenario_verdict", {})
+        st.success(
+            "**RESOLVED — " + str(d.get("action", "decision delivered"))
+            + ", " + str(d.get("vote", "vote n/a")) + ".** "
+            "Scenario verdict: " + str(verdict.get("result", "n/a")) + " "
+            "SEP medians (Dec vs Sep): fed funds 2027 "
+            f"{ff.get('sept', {}).get('2027')}→{ff.get('2027')} (two hikes "
+            f"retained), core PCE 2027 {cp.get('sept', {}).get('2027')}→"
+            f"{cp.get('2027')}, 2028 {cp.get('sept', {}).get('2028')}→"
+            f"{cp.get('2028')}, longer-run r* "
+            f"{ff.get('sept', {}).get('longer_run')}→{ff.get('longer_run')}. "
+            "Full audit trail: results/fomc_dec9_review.json.",
+            icon="✅")
+        st.markdown("## Where pricing stood (pre-decision) — all resolved")
+        fc = pd.DataFrame(MEETING_FACTS, columns=["item", "reading"])
+        st.dataframe(fc, use_container_width=True, hide_index=True)
+    else:
+        st.markdown("## Where pricing stands (pre-decision)")
+        fc = pd.DataFrame(MEETING_FACTS, columns=["item", "reading"])
+        st.dataframe(fc, use_container_width=True, hide_index=True)
+        st.caption("Sources: CME FedWatch, Reuters economist survey, BLS release, "
+                   "press reports compiled 12/8. This lab reads the 93/93 "
+                   "consensus as: the MP component is fully priced, the tail is "
+                   "entirely in the CBI component — statement, SEP, presser.")
+
+    # ── first post-decision CPI + market week (12/13 review) ──
+    if cpi:
+        h = cpi.get("headline_numbers_official", {})
+        l1 = cpi.get("layer1_vs_preview", {})
+        l2 = cpi.get("layer2_vs_sep", {})
+        l3 = cpi.get("layer3_vs_statement", {})
+        sp = cpi.get("rates_and_spread", {}).get("spread_10y_effr", {})
+        st.markdown("---")
+        st.markdown("## First post-decision print: November CPI (12/10)")
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Headline m/m", f"{h.get('cpi_mom_sa')}%",
+                  f"consensus {h.get('cpi_mom_prev'):+.1f}%" if isinstance(h.get('cpi_mom_prev'), (int, float)) else None)
+        m2.metric("Headline y/y", f"{h.get('cpi_yoy_nsa')}%")
+        m3.metric("Core m/m", f"+{h.get('core_mom_sa')}%")
+        m4.metric("Core y/y", f"{h.get('core_yoy')}%",
+                  "highest since May")
+        st.markdown(
+            "**Three-layer check.** ① vs preview: " + str(l1.get("verdict", "n/a"))
+            + " ② vs SEP: " + str(l2.get("verdict", "n/a"))
+            + " ③ vs the statement ('inflation remains elevated'): "
+            + str(l3.get("verdict", "n/a")))
+        r = cpi.get("prices", {}).get("post_cpi_reaction", {})
+        st.markdown("**Market week.** " + str(r.get("narrative_1210", "")))
+        st.dataframe(
+            pd.DataFrame([
+                {"session": "12/9 (FOMC day)", "close": "S&P 7,258.07 (+0.01%), "
+                 "Nasdaq 24,063.38 (+0.16%), VIX 20.73, 10Y 4.958%"},
+                {"session": "12/10 (CPI day)", "close": str(r.get("sp500_1210", ""))
+                 + "; " + str(r.get("nasdaq_1210", "")) + "; "
+                 + str(r.get("vix_1210", "")) + "; " + str(r.get("dgs10_1210", ""))},
+                {"session": "12/11", "close": str(r.get("sp500_1211", ""))},
+            ], columns=["session", "close"]),
+            use_container_width=True, hide_index=True)
+        if sp:
+            st.metric(
+                "10Y − EFFR spread (12/11)",
+                f"{sp.get('1211')}bp",
+                f"from {sp.get('1208_pre_hike')}bp pre-hike — sub-100bp break confirmed")
+        st.caption("EFFR first print under the new range: "
+                   + str(cpi.get("rates_and_spread", {}).get("effr_1210_new_range_first_print"))
+                   + "% (12/10). Full audit trail: results/cpi_nov26_review.json.")
 
     # ── price chart + events ──
     if mode == "LIVE":
