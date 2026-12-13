@@ -100,18 +100,38 @@
       "pre_cpi_futures": "lower -- NQ failed early breakout, downside bias per FXEmpire pre-brief; SP testing 7104-7168 support zone; 'Thursday's decline in futures puts the post-Fed recovery to the test'"
     },
     "post_cpi_reaction": {
-      "status": "PENDING -- only ~13 minutes elapsed at capture time; quote pages cached pre-release and search index not yet carrying post-print stories. NOT fabricated.",
-      "post_cpi_10y": "not yet verifiable; overnight low 4.928 is the pre-print reference. A 0.2 core (soft end of consensus) is the configuration under which yields would be expected to slip further and equities to hold the recovery, per the pre-brief's scenario mapping",
-      "post_cpi_equities": "not yet verifiable",
-      "nvda_premarket": "not yet verifiable; today is Huang's closed-door House Intelligence (HPSCI) testimony (IBD: 'scheduled to testify before the House Permanent Select Committee On Intelligence on Thursday'), stacked on the delayed 10-Q filed 12/9 and DOJ smuggling charges 12/8"
+      "status": "CONFIRMED (updated 12/13 with post-print closes; sources: portfolio-terminal daily closes via Yahoo Finance, NVDA IR page, macrotrends EFFR)",
+      "sp500_1210": "7,046.57 (-2.91%) -- big risk-off day ON an in-line CPI",
+      "nasdaq_1210": "23,334.34 (-3.03%)",
+      "dow_1210": "49,148.59 (-3.13%, -1,586.58 pts)",
+      "vix_1210": "26.23 (+5.50, +26.5%)",
+      "dgs10_1210": "4.929 (-0.8bp vs 12/9 close 4.958) -- yields DOWN on a big equity down day: the selloff was growth/fed-path fears, not inflation fears",
+      "narrative_1210": "Three-way squeeze, per day-of coverage: (1) hawkish-dot digestion -- 'rocked by fears the Fed may aggressively hike' (MW), no Fed put under Warsh (theStreet Pro: 'No Fed Put and No Relief From CPI Sink Stocks as AI Worries Mount'); (2) in-line CPI = no relief valve -- Barron's: 'this kind of inflation isn't going to change much about expectations for a January rate increase. Stocks are reacting accordingly'; (3) AI worries + Adobe weak guide (NVDA -20.4 index pts, AAPL -18.4, MSFT -14.0; AVGO +1.99% pre-earnings). S&P finished 9.88% below the Oct 6 record.",
+      "sp500_1211": "7,066.17 (+0.28%) -- Broadcom +8.72% (revenue-to-double guide) rescued tech; Nasdaq +1.09%; Dow -0.31%; VIX 23.25 (-2.98); 10Y 4.883 (-4.6bp)",
+      "week_summary": "Dec 8-11 week: S&P -3.16%, Nasdaq -2.48%, Dow -3.48% -- another weekly loss; Nasdaq YTD +1.49% (nearly round trip)",
+      "nvda_premarket_1210": "not verifiable ex post (stale quote modules discarded); close-day evidence below supersedes",
+      "nvda_reaction": {
+        "close_1210": 125.57,
+        "chg_1210_pct": -5.46,
+        "context_1210": "HPSCI closed-door hearing day. Beta decomposition: S&P -2.91% x 52w beta 2.32 ~ -6.7% expected, actual -5.46% => RELATIVE outperformance ~+1.3pp -- the hearing day itself added NO incremental relative selling; NVDA fell with the market, not ahead of it",
+        "close_1211": 127.53,
+        "chg_1211_pct": 1.56,
+        "week_vs_market": "12/5 close 138.81 -> 12/11 127.53 = -8.1% on the week vs Nasdaq -2.48% => ~-5.6pp weekly relative underperformance -- the political discount accumulated across the WHOLE week (DoJ charges 12/8, delayed 10-Q, two hearings), not on any single hearing day",
+        "source": "investor.nvidia.com stock quote page (official IR daily closes)"
+      }
     }
   },
   "rates_and_spread": {
     "effr_through_1208": 3.89,
-    "effr_1209": "PENDING (FRED publishes prior business day ~9-10 a.m. ET; last day of the old 3.75-4.00 range)",
-    "effr_1210_new_range": "PENDING (first print under the new 4.00-4.25% range publishes tomorrow ~this time; decision review projected ~4.14)",
-    "spread_10y_effr_1208": "112bp (T10YFF=1.12, last verified)",
-    "spread_post_hike": "with 12/9 close 10Y 4.958 and EFFR expected ~4.14, the spread mechanically breaks below 100bp on the new range (~82bp) -- consistent with the decision review's 87-94bp call. Sub-100bp is thus far a MECHANICAL step-down (EFFR up 25bp) partially offset by the 10Y falling 5bp on FOMC day and more overnight; watch whether 10Y re-widens it or whether this prints a cycle-low real-policy spread against a 3.7% CPI."
+    "effr_1210_new_range_first_print": 4.14,
+    "effr_1210_source": "macrotrends: 'effective federal funds rate was 4.14% on December 10, 2026, up 0.25 points from 3.89%' -- decision-review projection (~4.14) hit exactly; FRED fredgraph.csv was rate-limited/blocked on this VM at capture (empty responses 12/13), NY Fed publishes EFFR ~9:00 a.m. ET for prior business day",
+    "dgs10_closes_week": {"1208": 5.01, "1209": 4.958, "1210": 4.929, "1211": 4.883},
+    "spread_10y_effr": {
+      "1208_pre_hike": 112,
+      "1210_first_new_range_day": 79,
+      "1211": 74,
+      "verdict": "sub-100bp BREAK CONFIRMED, and further than the 87-94bp decision-review estimate: the 10Y fell 13bp across the week (5.01->4.883) while EFFR stepped up 25bp. Compression is ~60% mechanical (EFFR) + ~40% market (10Y rallying on growth fears / hawkish-dot digestion). First cycle-low real-policy spread against a 3.7% CPI; watch whether the January hike repricing or the growth scare re-widens it."
+    }
   },
   "jan_fomc_implication": {
     "meeting": "2027-01-27/28 (Goolsbee & Daly join as voters)",
