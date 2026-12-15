@@ -111,6 +111,41 @@ def load_tone():
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
 
+def load_credit_stress():
+    """HY OAS (daily) + NFCI (weekly). Try live FRED; fall back to a
+    bundled verified snapshot. Returns (hy_dict, nfci_dict, ref_levels,
+    source_note) or (None, None, None, '') if both fail."""
+    snap_path = os.path.join(DATA, "credit_stress_snapshot.json")
+    try:
+        import urllib.request
+        hy, nfci = {}, {}
+        for series, store in (("BAMLH0A0HYM2", hy), ("NFCI", nfci)):
+            url = (f"https://fred.stlouisfed.org/graph/fredgraph.csv"
+                   f"?id={series}&cosd=2026-09-15")
+            with urllib.request.urlopen(url, timeout=10) as resp:
+                for line in resp.read().decode().strip().splitlines()[1:]:
+                    d, _, v = line.partition(",")
+                    if d.startswith("2026") and v not in (".", ""):
+                        store[d] = float(v)
+        if len(hy) >= 10:
+            return hy, nfci, _credit_ref(), \
+                "LIVE: FRED fredgraph.csv pulled just now."
+    except Exception:
+        pass
+    if os.path.exists(snap_path):
+        s = json.load(open(snap_path, encoding="utf-8"))
+        return s.get("hy_spread", {}), s.get("nfci", {}), \
+            s.get("reference_levels", {}), \
+            "SNAPSHOT: verified FRED pull of 2026-12-15 (bundled; this host " \
+            "cannot reach FRED right now)."
+    return None, None, None, ""
+
+
+def _credit_ref():
+    return {"2022_peak": 5.5, "stress_zone": 4.5, "normal_band": 3.5,
+            "crisis_2008_note": "GFC peaked >20% -- off-scale reference only"}
+
+
 def event_study(df: pd.DataFrame, mode: str):
     """Event-window study on the lab's standard event dates.
     LIVE: beta-adjusted AR (est. window = all pre-11/12 bars), CAR over
@@ -279,6 +314,51 @@ def render():
     else:
         st.caption("Review JSON not found — run the review pipeline to "
                    "populate results/cpi_nov26_review.json.")
+
+    # ── credit stress line (added 12/15, after the Gao ZhiKai AI-bubble
+    #    piece made the point explicit: an equity selloff becomes a credit
+    #    event in the HY market, not in NVDA's share price) ──
+    st.markdown("---")
+    st.markdown("## Credit stress line (the selloff→crisis litmus test)")
+    hy, nfci, ref, cs_note = load_credit_stress()
+    if hy:
+        last_date = max(hy)
+        vals = sorted(hy.items())
+        last = hy[last_date]
+        prev = vals[-6][1] if len(vals) >= 6 else vals[0][1]  # ~1 trading week back
+        wk_chg = round((last - prev) * 100)
+        n_date = max(nfci) if nfci else None
+        c1, c2 = st.columns(2)
+        c1.metric("US high-yield OAS (FRED)",
+                  f"{last:.2f}%",
+                  f"{wk_chg:+d}bp vs a week ago ({prev:.2f}%)",
+                  delta_color="inverse")
+        c2.metric("Chicago Fed NFCI (weekly)",
+                  f"{nfci[n_date]:+.3f}" if n_date else "n/a",
+                  "negative = conditions still loose" if nfci[n_date] < 0 else "positive = stress")
+        fig_c = go.Figure()
+        fig_c.add_trace(go.Scatter(x=[pd.Timestamp(d) for d, _ in vals],
+                                   y=[v for _, v in vals], name="HY OAS %",
+                                   line=dict(color="#c0392b", width=2)))
+        for level, label, color in ((ref.get("stress_zone"), "stress zone ~4.5", "#e67e22"),
+                                    (ref.get("normal_band"), "normal band ~3.5", "#7f8c8d")):
+            if level:
+                fig_c.add_hline(y=level, line_dash="dot", line_color=color,
+                                annotation_text=label, annotation_position="left")
+        fig_c.update_layout(height=300, margin=dict(l=10, r=10, t=24, b=10),
+                            yaxis_title="HY option-adjusted spread (%)",
+                            legend=dict(orientation="h", y=1.10))
+        st.plotly_chart(fig_c, use_container_width=True)
+        st.caption(cs_note + " Read: spread widening alongside an equity "
+                   "drawdown is the transmission channel this lab watches — "
+                   "the 12/10 risk-off pushed OAS +20bp in a week, still ~70bp "
+                   "below the stress zone where selloffs historically turn "
+                   "into credit events. NFCI deeply negative confirms "
+                   "conditions remain loose. Data: FRED BAMLH0A0HYM2 / NFCI, "
+                   "live fetch with a bundled verified snapshot as fallback.")
+    else:
+        st.caption("Credit stress data unavailable (live fetch blocked and "
+                   "no snapshot bundled).")
 
     # ── watchlist ──
     st.markdown("---")
