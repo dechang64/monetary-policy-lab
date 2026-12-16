@@ -207,6 +207,66 @@ def paper_id(title, url="", authors="", year=""):
     return hashlib.md5(raw.encode()).hexdigest()[:12]
 
 
+def normalize_title(title):
+    """Normalize a title for same-paper comparison (2026-12-16).
+
+    Strips [PDF] prefixes, trailing footnote digits (search results carry
+    artifacts like 'Predictive Power of Inferred Fed Surprises1'), and
+    collapses whitespace/case.
+    """
+    t = (title or "").strip()
+    t = re.sub(r'^\s*\[PDF\]\s*', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'\s*[-\u2013\u2014]\s*(SSRN(?:\s+eLibrary)?|arXiv(?:\s+eLibrary)?)\s*$', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'[\d]+$', '', t)  # trailing footnote digits ('...Surprises1')
+    t = re.sub(r'[^\w\u00C0-\u024F]+$', '', t)  # trailing punctuation left behind
+    return re.sub(r'\s+', ' ', t).lower().strip()
+
+
+def _byline_key(snippet):
+    """Extract surname+year byline ('by E Nelson · 2021') from a search
+    snippet, if present. Returns (surname, year) or None."""
+    s = snippet or ""
+    m = re.search(r'by\s+([A-Z])\s+([A-Za-z\u00C0-\u024F-]+)\s*[\u00b7\u2022\u2013-]\s*((?:19|20)\d{2})', s)
+    if m:
+        return (m.group(2).lower(), m.group(3))
+    return None
+
+
+def same_paper(p_a, p_b):
+    """Evidence-based same-paper test for entries whose IDs differ
+    (2026-12-16, dedup miss #7: SSRN hosts the same paper under multiple
+    abstract IDs -- Aksit & Zhang 7436040/7436080, Nelson 3784642/3865422
+    -- so URL keys alone cannot dedup).
+
+    Title match is necessary but NOT sufficient: genuinely different
+    papers can share a title (verified: 'Central Bank Communication
+    Channel' = two different papers, FinBERT-CBS vs FSRs, in the DB).
+    Suppress as duplicate only when title matches AND one of:
+      (a) normalized snippet prefixes (first 100 chars) match;
+      (b) both snippets carry the same byline surname+year;
+      (c) either snippet is empty (insufficient evidence to distinguish,
+          title identity of a substantive title is strong enough).
+    Titles shorter than 20 chars are too collision-prone to trust.
+    """
+    ta, tb = normalize_title(p_a.get("title", "")), normalize_title(p_b.get("title", ""))
+    if not ta or len(ta) < 20 or ta != tb:
+        return False
+    sa = (p_a.get("snippet") or "").strip()
+    sb = (p_b.get("snippet") or "").strip()
+    if not sa or not sb:
+        return True  # (c)
+    # (a) snippet prefix comparison, ignoring whitespace/case
+    na = re.sub(r'\s+', ' ', sa).lower()[:100]
+    nb = re.sub(r'\s+', ' ', sb).lower()[:100]
+    if na and na == nb:
+        return True
+    # (b) shared byline
+    ba, bb = _byline_key(sa), _byline_key(sb)
+    if ba and ba == bb:
+        return True
+    return False
+
+
 def score_relevance(title, abstract, source_type="working_paper"):
     """
     Score paper relevance to our research (0-1).
@@ -521,6 +581,13 @@ def deduplicate(papers):
         if existing:
             continue
         
+        # Same-paper evidence dedup (2026-12-16): same paper can arrive in
+        # one scan under different URL keys (SSRN duplicate abstract IDs,
+        # cross-source mirrors). see same_paper() docstring.
+        dup = [u for u in unique if same_paper(p, u)]
+        if dup:
+            continue
+        
         unique.append(p)
     
     return unique
@@ -545,6 +612,55 @@ def migrate_db_ids(db):
         merged += len(group) - 1
     if merged:
         print(f"   [id-migrate] merged {merged} duplicate historical entr{'y' if merged == 1 else 'ies'}")
+    db["papers"] = deduped
+
+
+def merge_title_duplicates(db):
+    """2026-12-16 migration: merge DB entries that are the same paper under
+    different URL keys (SSRN duplicate abstract IDs). Uses same_paper()
+    evidence rule -- title match + snippet/byline evidence, so genuinely
+    different papers sharing a title are NOT merged.
+
+    Merge policy (same as 2026-11-24 id-migration): keep earliest
+    discovered_date (preserves the original discovery/adjudication record),
+    take max relevance_score, sticky already_cited, accumulate url_variants.
+    """
+    title_groups = {}
+    for p in db["papers"]:
+        title_groups.setdefault(normalize_title(p.get("title", "")), []).append(p)
+    deduped, merged = [], 0
+    for group in title_groups.values():
+        if len(group) == 1:
+            deduped.append(group[0])
+            continue
+        # earliest discovered_date first so 'keep' preserves the original
+        # discovery/adjudication record
+        group.sort(key=lambda x: x.get("discovered_date", ""))
+        keep, drop = [], []
+        # pair-wise evidence test within the title group
+        for p in group:
+            if any(same_paper(p, k) for k in keep):
+                drop.append(p)
+            else:
+                keep.append(p)
+        merged += len(drop)
+        for k in keep:
+            related = [d for d in drop if same_paper(k, d)]
+            k_urls = set(k.get("url_variants", []))
+            for d in related:
+                if d.get("url") and d["url"] != k.get("url"):
+                    k_urls.add(d["url"])
+                if d.get("url_variants"):
+                    k_urls.update(d["url_variants"])
+            if k_urls:
+                k["url_variants"] = sorted(k_urls)
+            k["relevance_score"] = max([k.get("relevance_score", 0)]
+                                       + [d.get("relevance_score", 0) for d in related])
+            if any(d.get("already_cited") for d in related):
+                k["already_cited"] = True
+        deduped.extend(keep)
+    if merged:
+        print(f"   [title-migrate] merged {merged} same-paper entr{'y' if merged == 1 else 'ies'} under different URL keys")
     db["papers"] = deduped
 
 
@@ -623,7 +739,13 @@ def run_scan():
     
     db = load_db()
     migrate_db_ids(db)  # 2026-11-13: unify historical IDs to URL-key scheme
+    merge_title_duplicates(db)  # 2026-12-16: merge same-paper entries under different URL keys
     existing_ids = {p["id"] for p in db["papers"]}
+    # 2026-12-16: title index for same-paper detection against the DB
+    # (SSRN duplicate abstract IDs & cross-source mirrors bypass URL keys)
+    db_by_title = {}
+    for p in db["papers"]:
+        db_by_title.setdefault(normalize_title(p.get("title", "")), []).append(p)
     
     # Search all sources
     print("\n📡 Searching SSRN...")
@@ -651,6 +773,20 @@ def run_scan():
     new_papers = []
     for p in all_papers:
         if p["id"] in existing_ids:
+            continue
+        
+        # Same-paper check against DB (2026-12-16): URL keys missed SSRN
+        # duplicate abstract IDs; same_paper() requires title + snippet/
+        # byline evidence so different papers sharing a title still pass.
+        db_matches = [d for d in db_by_title.get(normalize_title(p.get("title", "")), [])
+                      if same_paper(p, d)]
+        if db_matches:
+            existing = db_matches[0]
+            variant = p.get("url", "")
+            if variant and variant != existing.get("url", ""):
+                variants = set(existing.get("url_variants", []))
+                variants.add(variant)
+                existing["url_variants"] = sorted(variants)
             continue
         
         # Score relevance

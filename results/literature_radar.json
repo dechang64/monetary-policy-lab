@@ -847,6 +847,23 @@
       "scan_id": "20260531_0913"
     },
     {
+      "title": "Central Bank Communication Channel",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/54f3c41b-5141-4c3e-94c7-26faf4a0645e-MECA.pdf?abstractid=5252273&mirid=1&type=2",
+      "snippet": "Formal tools, such as monetary policy statements and Financial Stability. Reports (FSRs), are generally perceived as predictable and effective in reducing ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_5252273",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "central bank communication"
+      ],
+      "impact_type": "directly_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-10",
+      "scan_id": "20261110_0922"
+    },
+    {
       "title": "[PDF] Generative AI for Central Bank Statements: Large Language Models",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6795338.pdf?abstractid=6795338&mirid=1",
       "snippet": "The hawkish–dovish analysis is economically important because markets price not only the current policy step, but also the communicated path of policy, the ...",
@@ -1433,23 +1450,6 @@
       "scan_id": "20261110_0922"
     },
     {
-      "title": "Central Bank Communication Channel",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/54f3c41b-5141-4c3e-94c7-26faf4a0645e-MECA.pdf?abstractid=5252273&mirid=1&type=2",
-      "snippet": "Formal tools, such as monetary policy statements and Financial Stability. Reports (FSRs), are generally perceived as predictable and effective in reducing ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_5252273",
-      "relevance_score": 0.245,
-      "matched_keywords": [
-        "central bank communication"
-      ],
-      "impact_type": "directly_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-10",
-      "scan_id": "20261110_0922"
-    },
-    {
       "title": "Central Bank Mandates and Monetary Policy Stances",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4255978_code173476.pdf?abstractid=4255978&mirid=1&type=2",
       "snippet": "The Federal Reserve System has an institutional mandate to pursue price stability and maximum sus- tainable employment; however, it remains unclear whether ...",
@@ -1500,6 +1500,23 @@
       "already_cited": false,
       "discovered_date": "2026-11-11",
       "scan_id": "20261111_0919"
+    },
+    {
+      "title": "[PDF] Central Bank Communication in a Small Open (Unorthodox",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7312020",
+      "snippet": "Abstract. This paper studies what central bank communication reveals and how it transmits in a small open economy. Using Hungarian central ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7312020",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "central bank communication"
+      ],
+      "impact_type": "directly_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-22",
+      "scan_id": "20261122_0833"
     },
     {
       "title": "Central Bank Communication and Corporate Investment",
@@ -2170,23 +2187,6 @@
       "scan_id": "20261122_0833"
     },
     {
-      "title": "[PDF] Central Bank Communication in a Small Open (Unorthodox",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7312020",
-      "snippet": "Abstract. This paper studies what central bank communication reveals and how it transmits in a small open economy. Using Hungarian central ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_7312020",
-      "relevance_score": 0.245,
-      "matched_keywords": [
-        "central bank communication"
-      ],
-      "impact_type": "directly_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-22",
-      "scan_id": "20261122_0833"
-    },
-    {
       "title": "[PDF] Quantifying Semantic Shift in Financial NLP: Robust Metrics for",
       "url": "https://arxiv.org/pdf/2510.00205",
       "snippet": "Finbert-fomc: fine-tuned finbert model with sentiment focus method for enhancing sentiment analysis of fomc minutes.",
@@ -2594,7 +2594,10 @@
       "impact_description": "Provides context for our null forward guidance interaction result",
       "already_cited": false,
       "discovered_date": "2026-12-05",
-      "scan_id": "20261205_0913"
+      "scan_id": "20261205_0913",
+      "url_variants": [
+        "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3865422"
+      ]
     },
     {
       "title": "Attenuating the Forward Guidance Puzzle: Implications for Optimal",
@@ -2827,7 +2830,10 @@
       "impact_description": "Tangentially related — may be useful for literature review",
       "already_cited": false,
       "discovered_date": "2026-12-10",
-      "scan_id": "20261210_0903"
+      "scan_id": "20261210_0903",
+      "url_variants": [
+        "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7436040"
+      ]
     },
     {
       "title": "A Reassessment of Monetary Policy Surprises and High-Frequency",
@@ -2900,9 +2906,73 @@
       "discovered_date": "2026-12-11",
       "scan_id": "20261211_0909",
       "note": "2026-12-11: was our own cited ref (JAROCINSKI_KARADI_2025, CEPR DP19923) misreported as new — sixth already_cited miss, fixed in literature_radar.py"
+    },
+    {
+      "title": "Dovish Coos or Hawkish Screech? Identifying ECB Communication",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6550926",
+      "snippet": "This paper identifies communication shocks for the European Central Bank (ECB) and quantifies their macroeconomic effects.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_6550926",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-12",
+      "scan_id": "20261212_0907"
+    },
+    {
+      "title": "Communicating Credit Risk with Large Language Models",
+      "url": "https://arxiv.org/html/2608.17715v1",
+      "snippet": "Using Freddie Mac single-family loan-level data, we develop three pipelines: standard tabular (XGBoost + SHAP), and two models with alternative ...",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_2608.17715",
+      "relevance_score": 0.2,
+      "matched_keywords": [
+        "large language model"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-15",
+      "scan_id": "20261215_0901"
+    },
+    {
+      "title": "How Effective is Central Bank Forward Guidance?",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2754968",
+      "snippet": "by CJM Kool · 2015 · Cited by 134 — This paper investigates the effectiveness of forward guidance for the central banks of New Zealand, Norway, Sweden, and the United States.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_2754968",
+      "relevance_score": 0.142,
+      "matched_keywords": [
+        "forward guidance"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Provides context for our null forward guidance interaction result",
+      "already_cited": false,
+      "discovered_date": "2026-12-15",
+      "scan_id": "20261215_0901"
+    },
+    {
+      "title": "Do Central Bank Statements Forecast Policy? A Calibration-Centred",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7380179",
+      "snippet": "Tone is a directional hawkish–dovish score obtained by scoring each statement sen- tence with a classifier and averaging within statement. Explicit lexicon- ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7380179",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "tangential",
+      "impact_description": "Uncertainty quantification could improve signal-to-noise ratio",
+      "already_cited": false,
+      "discovered_date": "2026-12-16",
+      "scan_id": "20261216_0851"
     }
   ],
-  "last_scan": "2026-12-11 09:09",
+  "last_scan": "2026-12-16 08:51",
   "scan_history": [
     {
       "date": "2026-05-29 18:55",
@@ -3295,6 +3365,48 @@
       "high_relevance": 0,
       "medium_relevance": 1,
       "low_relevance": 0
+    },
+    {
+      "date": "2026-12-12 09:07",
+      "new_papers": 1,
+      "high_relevance": 0,
+      "medium_relevance": 0,
+      "low_relevance": 1
+    },
+    {
+      "date": "2026-12-13 09:14",
+      "new_papers": 1,
+      "high_relevance": 0,
+      "medium_relevance": 0,
+      "low_relevance": 1
+    },
+    {
+      "date": "2026-12-14 08:57",
+      "new_papers": 0,
+      "high_relevance": 0,
+      "medium_relevance": 0,
+      "low_relevance": 0
+    },
+    {
+      "date": "2026-12-15 09:01",
+      "new_papers": 2,
+      "high_relevance": 0,
+      "medium_relevance": 0,
+      "low_relevance": 2
+    },
+    {
+      "date": "2026-12-16 08:45",
+      "new_papers": 0,
+      "high_relevance": 0,
+      "medium_relevance": 0,
+      "low_relevance": 0
+    },
+    {
+      "date": "2026-12-16 08:51",
+      "new_papers": 1,
+      "high_relevance": 0,
+      "medium_relevance": 0,
+      "low_relevance": 1
     }
   ]
 }
