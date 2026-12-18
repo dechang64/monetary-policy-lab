@@ -27,7 +27,7 @@
       "source": "SSRN",
       "source_type": "working_paper",
       "id": "ssrn_5669212",
-      "relevance_score": 0.4,
+      "relevance_score": 0.5,
       "matched_keywords": [
         "central bank communication",
         "monetary policy shock",
@@ -35,28 +35,12 @@
       ],
       "impact_type": "methodology_upgrade",
       "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
+      "already_cited": true,
       "discovered_date": "2026-05-29",
-      "scan_id": "20260529_1855"
-    },
-    {
-      "title": "[PDF] Measuring Monetary Policy Surprises Using Text Mining: The Case",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID3368787_code1228461.pdf?abstractid=3347429&mirid=1",
-      "snippet": "Abstract. We propose a novel approach to measure monetary policy shocks using sentiment anal- ysis, which is free from specification errors compared to ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_3347429",
-      "relevance_score": 0.388,
-      "matched_keywords": [
-        "monetary policy surprise",
-        "monetary policy shock",
-        "monetary policy surprises"
-      ],
-      "impact_type": "methodology_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-11",
-      "scan_id": "20261111_0919"
+      "scan_id": "20260529_1855",
+      "url_variants": [
+        "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5681210"
+      ]
     },
     {
       "title": "[PDF] 98 Percent Talk: Accuracy, Explainability, and Inference for Text",
@@ -97,25 +81,6 @@
       "scan_id": "20260529_1855"
     },
     {
-      "title": "Monetary Policy Nexus: Evidence from the FOMC Minutes",
-      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5275876",
-      "snippet": "by D Kanelis · 2025 · Cited by 7 — Utilizing large language models (LLMs ) to analyze FOMC minutes from 1993 to 2022, we measure both mandate-related and financial stability- ... Read more",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_5275876",
-      "relevance_score": 0.375,
-      "matched_keywords": [
-        "FOMC",
-        "large language model",
-        "LLM"
-      ],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-11",
-      "scan_id": "20261111_0919"
-    },
-    {
       "title": "[PDF] Extracting Policy Surprises from FOMC Press Conferences",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6402338.pdf?abstractid=6402338&mirid=1",
       "snippet": "My paper analyzes the sentiment and topical focus of the central bank communi- cations, as well as uses LLM-produced textual data for ...",
@@ -132,24 +97,6 @@
       "already_cited": false,
       "discovered_date": "2026-05-29",
       "scan_id": "20260529_1855"
-    },
-    {
-      "title": "How can a Fed Chair not be an actor? Milán Csaba Badics",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5282709.pdf?abstractid=5282709&mirid=1",
-      "snippet": "We develop a novel framework based on large language models to construct four textual tone indices from FOMC statements and press conference transcripts,.",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_5282709",
-      "relevance_score": 0.317,
-      "matched_keywords": [
-        "FOMC",
-        "large language model"
-      ],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": true,
-      "discovered_date": "2026-11-10",
-      "scan_id": "20261110_0922"
     },
     {
       "title": "Can We Model post-ECB Conferences Volatility with LLM Agents",
@@ -206,24 +153,6 @@
       "scan_id": "20260529_1855"
     },
     {
-      "title": "Can We Reliably Predict the Fed's Next Move? A Multi-Modal  - arXiv",
-      "url": "https://arxiv.org/abs/2506.22763",
-      "snippet": "Forecasting central bank policy decisions remains a persistent challenge for investors, financial institutions, and policymakers due to the wide-reaching impact of monetary actions. In particular, anticipating shifts in the U.S. federal funds rate is vital for risk management and trading strategies.",
-      "source": "arXiv",
-      "source_type": "working_paper",
-      "id": "arxiv_2506.22763",
-      "relevance_score": 0.283,
-      "matched_keywords": [
-        "FinBERT",
-        "transformer"
-      ],
-      "impact_type": "methodology_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-06-19",
-      "scan_id": "20260619_0954"
-    },
-    {
       "title": "Interpreting Fedspeak with Confidence: A LLM-Based Uncertainty",
       "url": "https://arxiv.org/html/2508.08001v2",
       "snippet": "LLMs offer an accessible and effective solution for financial sentiment analysis, particularly for deciphering central bank policy stances.",
@@ -278,23 +207,6 @@
       "scan_id": "20260529_1855"
     },
     {
-      "title": "Central Bank Communications and Sovereign Risk Premia",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6727318.pdf?abstractid=6727318&mirid=1",
-      "snippet": "May 6, 2026 — This paper investigates the relationship between forward-looking communication by major and domestic central banks and sovereign risk premia.",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_6727318",
-      "relevance_score": 0.245,
-      "matched_keywords": [
-        "central bank communication"
-      ],
-      "impact_type": "directly_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-10",
-      "scan_id": "20261110_0922"
-    },
-    {
       "title": "[PDF] A KISS for central bank communication in times of high inflation",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5275846.pdf?abstractid=5275846&mirid=1&type=2",
       "snippet": "The ECB's current projections from March 2022 now forecast inflation rates of 5.1% for 2022, 2.1% for 2023, and 1.9% for 2024. Treatment 'Lane'.",
@@ -327,23 +239,6 @@
       "already_cited": true,
       "discovered_date": "2026-05-29",
       "scan_id": "20260529_1855"
-    },
-    {
-      "title": "Measuring Policy Tone in FOMC Statements with GraphRAG",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6163827.pdf?abstractid=6163827&mirid=1",
-      "snippet": "The Federal Open Market Committee ( FOMC ) post-meeting statement conveys assessments of policy and macro- financial conditions, and its tone can shape market ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_6163827",
-      "relevance_score": 0.245,
-      "matched_keywords": [
-        "FOMC"
-      ],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-11",
-      "scan_id": "20261111_0919"
     },
     {
       "title": "Agree to Disagree: Measuring Hidden Dissent in FOMC Meetings",
@@ -465,23 +360,6 @@
       "scan_id": "20260529_1855"
     },
     {
-      "title": "Market Expectations and the Impact of Unconventional Monetary",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6783038.pdf?abstractid=6783038&mirid=1",
-      "snippet": "implementation of QE and forward guidance reflects an adjustment of market expectations of monetary policy following disappointing announcements. The key ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_6783038",
-      "relevance_score": 0.142,
-      "matched_keywords": [
-        "forward guidance"
-      ],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-10",
-      "scan_id": "20261110_0922"
-    },
-    {
       "title": "[PDF] The Emotions of Monetary Policy",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5099686.pdf?abstractid=5099686&mirid=1",
       "snippet": "forward guidance as an unconventional policy tool to implement further eas- ing of monetary conditions. To be effective, guidance on future ...",
@@ -514,23 +392,6 @@
       "already_cited": false,
       "discovered_date": "2026-05-29",
       "scan_id": "20260529_1855"
-    },
-    {
-      "title": "An Assessment of CBRT Monetary Policy Stance in Turkey",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6426138.pdf?abstractid=6426138&mirid=1",
-      "snippet": "A well-established body of work documents that policy statements, forward guidance , and rhetorical tone generate measurable market reactions that are ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_6426138",
-      "relevance_score": 0.142,
-      "matched_keywords": [
-        "forward guidance"
-      ],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-13",
-      "scan_id": "20261113_0959"
     },
     {
       "title": "[PDF] A primer to novel techniques for monetary policy analysis and",
@@ -593,36 +454,6 @@
       "scan_id": "20260529_1855"
     },
     {
-      "title": "Informational Feedback Loop, Monetary Policy Decisions and",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6783058.pdf?abstractid=6783058&mirid=1",
-      "snippet": "This paper investigates, how the Fed and financial markets interact together . More specifically, it looks at the effect on monetary policy and asset prices ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_6783058",
-      "relevance_score": 0.0,
-      "matched_keywords": [],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-10",
-      "scan_id": "20261110_0922"
-    },
-    {
-      "title": "Dynamic Landscape of Monetary Policy Communication in India",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6436198.pdf?abstractid=6436198&mirid=1",
-      "snippet": "Communication has evolved as an effective monetary policy tool for reducing surprise elements and anchoring expectations of economic agents.",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_6436198",
-      "relevance_score": 0.0,
-      "matched_keywords": [],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-10",
-      "scan_id": "20261110_0922"
-    },
-    {
       "title": "[PDF] Deciphering Monetary Policy Board Minutes with Text Mining: The",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID3325583_code1228461.pdf?abstractid=3237909",
       "snippet": "... lexicon as hawkish (dovish) ... which the central bank becomes dovish, we expect the negative correlation between tonemkt ... In addition, we expect a positive ...",
@@ -668,24 +499,6 @@
       "already_cited": false,
       "discovered_date": "2026-05-29",
       "scan_id": "20260529_1855"
-    },
-    {
-      "title": "Monetary Uncertainty as a Determinant of the Response",
-      "url": "https://arxiv.org/pdf/2212.04525",
-      "snippet": "2022 · Cited by 2 — Stocks exhibit a strong positive response to major MNA: 1 standard deviation of good surprise causes 11-25 bps higher returns. Unsurprisingly, ...",
-      "source": "arXiv",
-      "source_type": "working_paper",
-      "id": "arxiv_2212.04525",
-      "relevance_score": 0.245,
-      "matched_keywords": [
-        "high-frequency identification",
-        "Kuttner"
-      ],
-      "impact_type": "tangential",
-      "impact_description": "Uncertainty quantification could improve signal-to-noise ratio",
-      "already_cited": false,
-      "discovered_date": "2026-06-04",
-      "scan_id": "20260604_0915"
     },
     {
       "title": "[PDF] How Effectively Can Current LLMs Analyze Macrofinancial Issues",
@@ -750,23 +563,6 @@
       "already_cited": false,
       "discovered_date": "2026-05-30",
       "scan_id": "20260530_0913"
-    },
-    {
-      "title": "[PDF] The Vocal Dimensions of Monetary Policy - SSRN",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/4946523.pdf?abstractid=4946523&mirid=1",
-      "snippet": "textual analysis on central bank communication requires mapping onto the dovish-hawkish scale. TextSentiment = Dovish text − Hawkish text",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_4946523",
-      "relevance_score": 0.245,
-      "matched_keywords": [
-        "central bank communication"
-      ],
-      "impact_type": "methodology_upgrade",
-      "impact_description": "Topic-decomposed sentiment could improve our R² by reducing signal dilution",
-      "already_cited": false,
-      "discovered_date": "2026-11-10",
-      "scan_id": "20261110_0922"
     },
     {
       "title": "[PDF] Ornithologist: Towards Trustworthy \"Reasoning\" about Central Bank",
@@ -845,23 +641,6 @@
       "already_cited": false,
       "discovered_date": "2026-05-31",
       "scan_id": "20260531_0913"
-    },
-    {
-      "title": "Central Bank Communication Channel",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/54f3c41b-5141-4c3e-94c7-26faf4a0645e-MECA.pdf?abstractid=5252273&mirid=1&type=2",
-      "snippet": "Formal tools, such as monetary policy statements and Financial Stability. Reports (FSRs), are generally perceived as predictable and effective in reducing ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_5252273",
-      "relevance_score": 0.245,
-      "matched_keywords": [
-        "central bank communication"
-      ],
-      "impact_type": "directly_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-10",
-      "scan_id": "20261110_0922"
     },
     {
       "title": "[PDF] Generative AI for Central Bank Statements: Large Language Models",
@@ -977,21 +756,6 @@
       "scan_id": "20260602_0924"
     },
     {
-      "title": "Unraveling the Dynamics of Mutual Fund Behavior",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/f261a80a-7d5f-40b0-b1c9-c4a229c02b5e-MECA.pdf?abstractid=6038625&mirid=1&type=2",
-      "snippet": "This paper examines whether and how European Central Bank (ECB) communication affects the portfolio decisions of European equity mutual fund managers.",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_6038625",
-      "relevance_score": 0.0,
-      "matched_keywords": [],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-12",
-      "scan_id": "20261112_0856"
-    },
-    {
       "title": "[PDF] Market disappointment with central bank announcements",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6805378.pdf?abstractid=6805378&mirid=1&type=2",
       "snippet": "We introduce an index of market disappointment caused by the content of each central bank announcement for both the Fed and the ECB.",
@@ -1022,21 +786,22 @@
       "scan_id": "20260603_0914"
     },
     {
-      "title": "[PDF] Assessing the Effects of Monetary Shocks on Macroeconomic Stars",
-      "url": "https://arxiv.org/pdf/2510.05802",
-      "snippet": "For the identification of the monetary policy shock, we employ the orthogonal high-frequency surprise series of. Bauer and Swanson (2023) as our ...",
+      "title": "Monetary Uncertainty as a Determinant of the Response",
+      "url": "https://arxiv.org/pdf/2212.04525",
+      "snippet": "2022 · Cited by 2 — Stocks exhibit a strong positive response to major MNA: 1 standard deviation of good surprise causes 11-25 bps higher returns. Unsurprisingly, ...",
       "source": "arXiv",
       "source_type": "working_paper",
-      "id": "arxiv_2510.05802",
+      "id": "arxiv_2212.04525",
       "relevance_score": 0.245,
       "matched_keywords": [
-        "monetary policy shock"
+        "high-frequency identification",
+        "Kuttner"
       ],
       "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
+      "impact_description": "Uncertainty quantification could improve signal-to-noise ratio",
       "already_cited": false,
-      "discovered_date": "2026-06-17",
-      "scan_id": "20260617_0939"
+      "discovered_date": "2026-06-04",
+      "scan_id": "20260604_0915"
     },
     {
       "title": "[PDF] DISCUSSION PAPER SERIES",
@@ -1052,24 +817,6 @@
       "already_cited": false,
       "discovered_date": "2026-06-04",
       "scan_id": "20260604_0915"
-    },
-    {
-      "title": "[PDF] A Large-Scale LLM Analysis of Central Bank  - SSRN eLibrary",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/wpi2025109.pdf?abstractid=5289150&mirid=1",
-      "snippet": "ABSTRACT: This paper introduces a classification framework to analyze central bank communications across four dimensions: topic, communication stance, ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_5289150",
-      "relevance_score": 0.317,
-      "matched_keywords": [
-        "central bank communication",
-        "LLM"
-      ],
-      "impact_type": "directly_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-13",
-      "scan_id": "20261113_0959"
     },
     {
       "title": "[PDF] Fed Implied Market Prices and Risk Premia Charles W. Calomiris",
@@ -1239,6 +986,23 @@
       "scan_id": "20260614_0918"
     },
     {
+      "title": "[PDF] Assessing the Effects of Monetary Shocks on Macroeconomic Stars",
+      "url": "https://arxiv.org/pdf/2510.05802",
+      "snippet": "For the identification of the monetary policy shock, we employ the orthogonal high-frequency surprise series of. Bauer and Swanson (2023) as our ...",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_2510.05802",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "monetary policy shock"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-06-17",
+      "scan_id": "20260617_0939"
+    },
+    {
       "title": "MiniFed : Integrating LLM-based Agentic-Workflow for Simulating",
       "url": "https://arxiv.org/html/2410.18012v1",
       "snippet": "In this paper, we propose a five-stage FOMC meeting simulation framework, MiniFed, which employs LLM agents to simulate real-world FOMC meeting members and ...",
@@ -1255,6 +1019,24 @@
       "already_cited": false,
       "discovered_date": "2026-06-18",
       "scan_id": "20260618_0957"
+    },
+    {
+      "title": "Can We Reliably Predict the Fed's Next Move? A Multi-Modal  - arXiv",
+      "url": "https://arxiv.org/abs/2506.22763",
+      "snippet": "Forecasting central bank policy decisions remains a persistent challenge for investors, financial institutions, and policymakers due to the wide-reaching impact of monetary actions. In particular, anticipating shifts in the U.S. federal funds rate is vital for risk management and trading strategies.",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_2506.22763",
+      "relevance_score": 0.283,
+      "matched_keywords": [
+        "FinBERT",
+        "transformer"
+      ],
+      "impact_type": "methodology_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-06-19",
+      "scan_id": "20260619_0954"
     },
     {
       "title": "[PDF] From Words to Markets and Macroeconomic Outcomes",
@@ -1323,6 +1105,122 @@
       "scan_id": "20260621_0947"
     },
     {
+      "title": "How can a Fed Chair not be an actor? Milán Csaba Badics",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5282709.pdf?abstractid=5282709&mirid=1",
+      "snippet": "We develop a novel framework based on large language models to construct four textual tone indices from FOMC statements and press conference transcripts,.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_5282709",
+      "relevance_score": 0.317,
+      "matched_keywords": [
+        "FOMC",
+        "large language model"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": true,
+      "discovered_date": "2026-11-10",
+      "scan_id": "20261110_0922"
+    },
+    {
+      "title": "Central Bank Communications and Sovereign Risk Premia",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6727318.pdf?abstractid=6727318&mirid=1",
+      "snippet": "May 6, 2026 — This paper investigates the relationship between forward-looking communication by major and domestic central banks and sovereign risk premia.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_6727318",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "central bank communication"
+      ],
+      "impact_type": "directly_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-10",
+      "scan_id": "20261110_0922"
+    },
+    {
+      "title": "Market Expectations and the Impact of Unconventional Monetary",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6783038.pdf?abstractid=6783038&mirid=1",
+      "snippet": "implementation of QE and forward guidance reflects an adjustment of market expectations of monetary policy following disappointing announcements. The key ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_6783038",
+      "relevance_score": 0.142,
+      "matched_keywords": [
+        "forward guidance"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-10",
+      "scan_id": "20261110_0922"
+    },
+    {
+      "title": "Informational Feedback Loop, Monetary Policy Decisions and",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6783058.pdf?abstractid=6783058&mirid=1",
+      "snippet": "This paper investigates, how the Fed and financial markets interact together . More specifically, it looks at the effect on monetary policy and asset prices ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_6783058",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-10",
+      "scan_id": "20261110_0922"
+    },
+    {
+      "title": "Dynamic Landscape of Monetary Policy Communication in India",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6436198.pdf?abstractid=6436198&mirid=1",
+      "snippet": "Communication has evolved as an effective monetary policy tool for reducing surprise elements and anchoring expectations of economic agents.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_6436198",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-10",
+      "scan_id": "20261110_0922"
+    },
+    {
+      "title": "[PDF] The Vocal Dimensions of Monetary Policy - SSRN",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/4946523.pdf?abstractid=4946523&mirid=1",
+      "snippet": "textual analysis on central bank communication requires mapping onto the dovish-hawkish scale. TextSentiment = Dovish text − Hawkish text",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_4946523",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "central bank communication"
+      ],
+      "impact_type": "methodology_upgrade",
+      "impact_description": "Topic-decomposed sentiment could improve our R² by reducing signal dilution",
+      "already_cited": false,
+      "discovered_date": "2026-11-10",
+      "scan_id": "20261110_0922"
+    },
+    {
+      "title": "Central Bank Communication Channel",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/54f3c41b-5141-4c3e-94c7-26faf4a0645e-MECA.pdf?abstractid=5252273&mirid=1&type=2",
+      "snippet": "Formal tools, such as monetary policy statements and Financial Stability. Reports (FSRs), are generally perceived as predictable and effective in reducing ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_5252273",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "central bank communication"
+      ],
+      "impact_type": "directly_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-10",
+      "scan_id": "20261110_0922"
+    },
+    {
       "title": "LLMs and Federal Reserve Communications",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7513339.pdf?abstractid=7513339&mirid=1",
       "snippet": "Sep 23, 2026 — 2.1 Central Bank Communication and Text Analysis . A large literature has studied central bank communications and we outline only some no-. Read more",
@@ -1359,42 +1257,6 @@
       "already_cited": false,
       "discovered_date": "2026-11-10",
       "scan_id": "20261110_0922"
-    },
-    {
-      "title": "[PDF] The Central Bank Theater: Measuring the Narrative Dependency of",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7080398.pdf?abstractid=7080398&mirid=1",
-      "snippet": "monetary policy stance from FOMC statements with LLMs (arXiv 2603.14313); Assessing and mitigating miscalibration in LLM-based social science measurement (arXiv.",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_7080398",
-      "relevance_score": 0.317,
-      "matched_keywords": [
-        "FOMC",
-        "LLM"
-      ],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-13",
-      "scan_id": "20261113_0959"
-    },
-    {
-      "title": "[PDF] Trillion Dollar Words: A New Financial Dataset, Task & Market",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4447632_code5348460.pdf?abstractid=4447632&mirid=1",
-      "snippet": "Monetary policy pronouncements by Federal Open Market Committee (FOMC) are a major driver of financial market returns. Work NLP in Finance the evolution of NLP,",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_4447632",
-      "relevance_score": 0.317,
-      "matched_keywords": [
-        "FOMC",
-        "NLP"
-      ],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-13",
-      "scan_id": "20261113_0959"
     },
     {
       "title": "Embedding central bank communications for inflation prediction",
@@ -1484,41 +1346,6 @@
       "scan_id": "20261110_0922"
     },
     {
-      "title": "[PDF] Central Bank Communication in a Small Open (Unorthodox",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7344804.pdf?abstractid=7344804&mirid=1",
-      "snippet": "We decompose i) the yield curve shocks into near-term policy stance, forward guidance and timing; and ii) the type of monetary shock into pure.",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_7344804",
-      "relevance_score": 0.283,
-      "matched_keywords": [
-        "central bank communication",
-        "forward guidance"
-      ],
-      "impact_type": "identification_strategy",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-11",
-      "scan_id": "20261111_0919"
-    },
-    {
-      "title": "[PDF] Central Bank Communication in a Small Open (Unorthodox",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7312020",
-      "snippet": "Abstract. This paper studies what central bank communication reveals and how it transmits in a small open economy. Using Hungarian central ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_7312020",
-      "relevance_score": 0.245,
-      "matched_keywords": [
-        "central bank communication"
-      ],
-      "impact_type": "directly_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-22",
-      "scan_id": "20261122_0833"
-    },
-    {
       "title": "Central Bank Communication and Corporate Investment",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7348218.pdf?abstractid=7348218&mirid=1",
       "snippet": "by S Asimakopoulos · 2026 · Cited by 1 — We examine whether the risk content of European Central Bank communica- tion affects firm level investment in the euro area. Using a novel Risk Sentiment. Read more",
@@ -1534,42 +1361,6 @@
       "already_cited": false,
       "discovered_date": "2026-11-10",
       "scan_id": "20261110_0922"
-    },
-    {
-      "title": "[PDF] Deciphering Federal Reserve Communication via Text Analysis",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4135736_code694895.pdf?abstractid=4135736&mirid=1",
-      "snippet": "We construct a text-based measure of monetary policy stance and decompose it into expected and surprise components using intraday financial data ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_4135736",
-      "relevance_score": 0.317,
-      "matched_keywords": [
-        "federal reserve",
-        "text analysis"
-      ],
-      "impact_type": "methodology_upgrade",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": true,
-      "discovered_date": "2026-11-11",
-      "scan_id": "20261111_0919"
-    },
-    {
-      "title": "[PDF] Informational Wedge, Backward Guidance, and Inflation",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7616939.pdf?abstractid=7616939&mirid=1",
-      "snippet": "allowing policy surprises and forward guidance to be priced rapidly into yield curves. NLP text indicators from Monetary Policy Statements is ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_7616939",
-      "relevance_score": 0.245,
-      "matched_keywords": [
-        "NLP",
-        "forward guidance"
-      ],
-      "impact_type": "tangential",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-11",
-      "scan_id": "20261111_0919"
     },
     {
       "title": "[PDF] Informativeness of the Federal Reserve Chair Communication's",
@@ -1638,21 +1429,6 @@
       "scan_id": "20261110_0922"
     },
     {
-      "title": "Highlights",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/bd15e040-e096-4920-bc52-4aa553a0a2cb-MECA.pdf?abstractid=7228019&mirid=1",
-      "snippet": "hawkish, dovish, and neutral sentences from central bank minutes and build a sentiment index that helps forecast future policy-rate decisions",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_7228019",
-      "relevance_score": 0.0,
-      "matched_keywords": [],
-      "impact_type": "methodology_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-12",
-      "scan_id": "20261112_0856"
-    },
-    {
       "title": "[PDF] Time-Varying Dictionary and the Predictive Power of FED Minutes",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID3312483_code2045216.pdf?abstractid=3312483",
       "snippet": "when Central Banks are hawkish and decreases when Central Banks are dovish. Other examples where textual data is used for macroeconomic analysis includes ...",
@@ -1683,24 +1459,113 @@
       "scan_id": "20261110_0922"
     },
     {
-      "title": "[PDF] Sentiment Analysis with Large Language Models Applied to the",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5120300.pdf?abstractid=5120300&mirid=1",
-      "snippet": "We present the application of Large Language Models (LLMs) to perform sentiment analysis on the Beige Book of the United States Federal Reserve.",
+      "title": "[PDF] Measuring Monetary Policy Surprises Using Text Mining: The Case",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID3368787_code1228461.pdf?abstractid=3347429&mirid=1",
+      "snippet": "Abstract. We propose a novel approach to measure monetary policy shocks using sentiment anal- ysis, which is free from specification errors compared to ...",
       "source": "SSRN",
       "source_type": "working_paper",
-      "id": "ssrn_5120300",
-      "relevance_score": 0.425,
+      "id": "ssrn_3347429",
+      "relevance_score": 0.388,
       "matched_keywords": [
-        "federal reserve",
-        "sentiment analysis",
+        "monetary policy surprise",
+        "monetary policy shock",
+        "monetary policy surprises"
+      ],
+      "impact_type": "methodology_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-11",
+      "scan_id": "20261111_0919"
+    },
+    {
+      "title": "Monetary Policy Nexus: Evidence from the FOMC Minutes",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5275876",
+      "snippet": "by D Kanelis · 2025 · Cited by 7 — Utilizing large language models (LLMs ) to analyze FOMC minutes from 1993 to 2022, we measure both mandate-related and financial stability- ... Read more",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_5275876",
+      "relevance_score": 0.375,
+      "matched_keywords": [
+        "FOMC",
         "large language model",
         "LLM"
       ],
-      "impact_type": "methodology_upgrade",
+      "impact_type": "tangential",
       "impact_description": "Tangentially related — may be useful for literature review",
       "already_cited": false,
-      "discovered_date": "2026-11-13",
-      "scan_id": "20261113_0959"
+      "discovered_date": "2026-11-11",
+      "scan_id": "20261111_0919"
+    },
+    {
+      "title": "Measuring Policy Tone in FOMC Statements with GraphRAG",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6163827.pdf?abstractid=6163827&mirid=1",
+      "snippet": "The Federal Open Market Committee ( FOMC ) post-meeting statement conveys assessments of policy and macro- financial conditions, and its tone can shape market ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_6163827",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "FOMC"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-11",
+      "scan_id": "20261111_0919"
+    },
+    {
+      "title": "[PDF] Central Bank Communication in a Small Open (Unorthodox",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7344804.pdf?abstractid=7344804&mirid=1",
+      "snippet": "We decompose i) the yield curve shocks into near-term policy stance, forward guidance and timing; and ii) the type of monetary shock into pure.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7344804",
+      "relevance_score": 0.283,
+      "matched_keywords": [
+        "central bank communication",
+        "forward guidance"
+      ],
+      "impact_type": "identification_strategy",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-11",
+      "scan_id": "20261111_0919"
+    },
+    {
+      "title": "[PDF] Deciphering Federal Reserve Communication via Text Analysis",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4135736_code694895.pdf?abstractid=4135736&mirid=1",
+      "snippet": "We construct a text-based measure of monetary policy stance and decompose it into expected and surprise components using intraday financial data ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_4135736",
+      "relevance_score": 0.317,
+      "matched_keywords": [
+        "federal reserve",
+        "text analysis"
+      ],
+      "impact_type": "methodology_upgrade",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": true,
+      "discovered_date": "2026-11-11",
+      "scan_id": "20261111_0919"
+    },
+    {
+      "title": "[PDF] Informational Wedge, Backward Guidance, and Inflation",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7616939.pdf?abstractid=7616939&mirid=1",
+      "snippet": "allowing policy surprises and forward guidance to be priced rapidly into yield curves. NLP text indicators from Monetary Policy Statements is ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7616939",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "NLP",
+        "forward guidance"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-11",
+      "scan_id": "20261111_0919"
     },
     {
       "title": "[2108.01026] US Spillovers of US Monetary Policy - arXiv",
@@ -1774,21 +1639,6 @@
       "scan_id": "20261111_0919"
     },
     {
-      "title": "[PDF] The Fed's Fine-Tune: Coarse Statements and Predictive  - SSRN",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/fedgfe103339.pdf?abstractid=6851101&mirid=1",
-      "snippet": "• Sentiment classification (BERT-Sentiment): Paragraph-level classification into monetary policy stances: Dovish, Hawkish, or Neutral. These labels pertain ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_6851101",
-      "relevance_score": 0.0,
-      "matched_keywords": [],
-      "impact_type": "methodology_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-13",
-      "scan_id": "20261113_0959"
-    },
-    {
       "title": "Central Bank Uncertainty and Long-Run Financial Volatility",
       "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7161818",
       "snippet": "sentiment measure, a phrase-based hawkish-dovish index, and an uncertainty ratio based on hedging language. Average LM net sentiment is 3.08% ...",
@@ -1819,6 +1669,56 @@
       "scan_id": "20261111_0919"
     },
     {
+      "title": "[PDF] Quantifying Semantic Shift in Financial NLP: Robust Metrics for",
+      "url": "https://arxiv.org/pdf/2510.00205",
+      "snippet": "Finbert-fomc: fine-tuned finbert model with sentiment focus method for enhancing sentiment analysis of fomc minutes.",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_2510.00205",
+      "relevance_score": 0.425,
+      "matched_keywords": [
+        "FOMC",
+        "sentiment analysis",
+        "NLP",
+        "FinBERT"
+      ],
+      "impact_type": "methodology_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-11",
+      "scan_id": "20261111_0919"
+    },
+    {
+      "title": "Unraveling the Dynamics of Mutual Fund Behavior",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/f261a80a-7d5f-40b0-b1c9-c4a229c02b5e-MECA.pdf?abstractid=6038625&mirid=1&type=2",
+      "snippet": "This paper examines whether and how European Central Bank (ECB) communication affects the portfolio decisions of European equity mutual fund managers.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_6038625",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-12",
+      "scan_id": "20261112_0856"
+    },
+    {
+      "title": "Highlights",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/bd15e040-e096-4920-bc52-4aa553a0a2cb-MECA.pdf?abstractid=7228019&mirid=1",
+      "snippet": "hawkish, dovish, and neutral sentences from central bank minutes and build a sentiment index that helps forecast future policy-rate decisions",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7228019",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "methodology_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-12",
+      "scan_id": "20261112_0856"
+    },
+    {
       "title": "Enhancing Regime Shift Detection Using Unstructured Data",
       "url": "https://arxiv.org/html/2605.30363v1",
       "snippet": "LLMs at scale to central-bank communication. From text to quantified insights: a large-scale LLM analysis of central bank communication.",
@@ -1835,24 +1735,6 @@
       "already_cited": false,
       "discovered_date": "2026-11-12",
       "scan_id": "20261112_0856"
-    },
-    {
-      "title": "[PDF] Can ChatGPT Predict Future Interest Rate Decisions? - SSRN",
-      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4572831_code5029259.pdf?abstractid=4572831&mirid=1&type=2",
-      "snippet": "LLMs and GPT models can offer predictive qualities of future interest rate decisions through their tex- tual processing and sentiment capabilities. processing ...",
-      "source": "SSRN",
-      "source_type": "working_paper",
-      "id": "ssrn_4572831",
-      "relevance_score": 0.283,
-      "matched_keywords": [
-        "LLM",
-        "GPT"
-      ],
-      "impact_type": "methodology_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-13",
-      "scan_id": "20261113_0959"
     },
     {
       "title": "[2609.32773] Forecasting Intraday USD/CAD Exchange Rate",
@@ -1948,6 +1830,130 @@
       "already_cited": false,
       "discovered_date": "2026-11-12",
       "scan_id": "20261112_0856"
+    },
+    {
+      "title": "An Assessment of CBRT Monetary Policy Stance in Turkey",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/6426138.pdf?abstractid=6426138&mirid=1",
+      "snippet": "A well-established body of work documents that policy statements, forward guidance , and rhetorical tone generate measurable market reactions that are ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_6426138",
+      "relevance_score": 0.142,
+      "matched_keywords": [
+        "forward guidance"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-13",
+      "scan_id": "20261113_0959"
+    },
+    {
+      "title": "[PDF] A Large-Scale LLM Analysis of Central Bank  - SSRN eLibrary",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/wpi2025109.pdf?abstractid=5289150&mirid=1",
+      "snippet": "ABSTRACT: This paper introduces a classification framework to analyze central bank communications across four dimensions: topic, communication stance, ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_5289150",
+      "relevance_score": 0.317,
+      "matched_keywords": [
+        "central bank communication",
+        "LLM"
+      ],
+      "impact_type": "directly_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-13",
+      "scan_id": "20261113_0959"
+    },
+    {
+      "title": "[PDF] The Central Bank Theater: Measuring the Narrative Dependency of",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7080398.pdf?abstractid=7080398&mirid=1",
+      "snippet": "monetary policy stance from FOMC statements with LLMs (arXiv 2603.14313); Assessing and mitigating miscalibration in LLM-based social science measurement (arXiv.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7080398",
+      "relevance_score": 0.317,
+      "matched_keywords": [
+        "FOMC",
+        "LLM"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-13",
+      "scan_id": "20261113_0959"
+    },
+    {
+      "title": "[PDF] Trillion Dollar Words: A New Financial Dataset, Task & Market",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4447632_code5348460.pdf?abstractid=4447632&mirid=1",
+      "snippet": "Monetary policy pronouncements by Federal Open Market Committee (FOMC) are a major driver of financial market returns. Work NLP in Finance the evolution of NLP,",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_4447632",
+      "relevance_score": 0.317,
+      "matched_keywords": [
+        "FOMC",
+        "NLP"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-13",
+      "scan_id": "20261113_0959"
+    },
+    {
+      "title": "[PDF] Sentiment Analysis with Large Language Models Applied to the",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5120300.pdf?abstractid=5120300&mirid=1",
+      "snippet": "We present the application of Large Language Models (LLMs) to perform sentiment analysis on the Beige Book of the United States Federal Reserve.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_5120300",
+      "relevance_score": 0.425,
+      "matched_keywords": [
+        "federal reserve",
+        "sentiment analysis",
+        "large language model",
+        "LLM"
+      ],
+      "impact_type": "methodology_upgrade",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-13",
+      "scan_id": "20261113_0959"
+    },
+    {
+      "title": "[PDF] The Fed's Fine-Tune: Coarse Statements and Predictive  - SSRN",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/fedgfe103339.pdf?abstractid=6851101&mirid=1",
+      "snippet": "• Sentiment classification (BERT-Sentiment): Paragraph-level classification into monetary policy stances: Dovish, Hawkish, or Neutral. These labels pertain ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_6851101",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "methodology_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-13",
+      "scan_id": "20261113_0959"
+    },
+    {
+      "title": "[PDF] Can ChatGPT Predict Future Interest Rate Decisions? - SSRN",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID4572831_code5029259.pdf?abstractid=4572831&mirid=1&type=2",
+      "snippet": "LLMs and GPT models can offer predictive qualities of future interest rate decisions through their tex- tual processing and sentiment capabilities. processing ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_4572831",
+      "relevance_score": 0.283,
+      "matched_keywords": [
+        "LLM",
+        "GPT"
+      ],
+      "impact_type": "methodology_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-13",
+      "scan_id": "20261113_0959"
     },
     {
       "title": "Quantitative Finance - arXiv",
@@ -2151,6 +2157,23 @@
       "scan_id": "20261121_0842"
     },
     {
+      "title": "[PDF] Central Bank Communication in a Small Open (Unorthodox",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7312020",
+      "snippet": "Abstract. This paper studies what central bank communication reveals and how it transmits in a small open economy. Using Hungarian central ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7312020",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "central bank communication"
+      ],
+      "impact_type": "directly_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-11-22",
+      "scan_id": "20261122_0833"
+    },
+    {
       "title": "[PDF] The Predictive Power of Central Bank Communication - SSRN",
       "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4595144&mirid=1",
       "snippet": "Using a Latent Dirichlet allocation model and dictionary-based sentiment analysis, we develop a Hawkish-Dovish Tone index to measure the bias of Banco de ...",
@@ -2185,26 +2208,6 @@
       "already_cited": false,
       "discovered_date": "2026-11-22",
       "scan_id": "20261122_0833"
-    },
-    {
-      "title": "[PDF] Quantifying Semantic Shift in Financial NLP: Robust Metrics for",
-      "url": "https://arxiv.org/pdf/2510.00205",
-      "snippet": "Finbert-fomc: fine-tuned finbert model with sentiment focus method for enhancing sentiment analysis of fomc minutes.",
-      "source": "arXiv",
-      "source_type": "working_paper",
-      "id": "arxiv_2510.00205",
-      "relevance_score": 0.425,
-      "matched_keywords": [
-        "FOMC",
-        "sentiment analysis",
-        "NLP",
-        "FinBERT"
-      ],
-      "impact_type": "methodology_related",
-      "impact_description": "Tangentially related — may be useful for literature review",
-      "already_cited": false,
-      "discovered_date": "2026-11-11",
-      "scan_id": "20261111_0919"
     },
     {
       "title": "A Three-Factor Hull–White Scenario Generator for Macro",
@@ -3007,9 +3010,214 @@
       "already_cited": false,
       "discovered_date": "2026-12-17",
       "scan_id": "20261217_0849"
+    },
+    {
+      "title": "Benchmarking Zero-Shot Performance of LLMs for Financial",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4458613",
+      "snippet": "by A Shah · 2023 · Cited by 31 — FOMC Communication Understanding or deciphering the monetary policy stance of the central banks is an important NLP task to understand ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_4458613",
+      "relevance_score": 0.375,
+      "matched_keywords": [
+        "FOMC",
+        "NLP",
+        "LLM"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": true,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "FOMC Communication and Interest Rate Sensitivity to News",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=3075842&mirid=1",
+      "snippet": "The aspect of central bank communications that has received the most attention is the use of forward guidance, since many studies have shown that it can ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_3075842",
+      "relevance_score": 0.375,
+      "matched_keywords": [
+        "FOMC",
+        "central bank communication",
+        "forward guidance"
+      ],
+      "impact_type": "directly_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "Central Bank Communication and House Price Expectations",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5275774.pdf?abstractid=5275774&mirid=1",
+      "snippet": "One forecast from the Federal Reserve is that the Federal. Funds Rate will increase to 1.1% in 2022, 2.1% in 2023, 3.1% in 2024 and 3% in the longer run.\" T3.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_5275774",
+      "relevance_score": 0.347,
+      "matched_keywords": [
+        "central bank communication",
+        "federal reserve"
+      ],
+      "impact_type": "directly_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "AI-Driven Multiscenario Interest Rate Forecasting in Banks",
+      "url": "https://arxiv.org/html/2608.12424v1",
+      "snippet": "A key application area of sentiment analysis lies in interpreting central bank communication, because monetary policy signals are often ...",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_2608.12424",
+      "relevance_score": 0.317,
+      "matched_keywords": [
+        "central bank communication",
+        "sentiment analysis"
+      ],
+      "impact_type": "methodology_upgrade",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "Artificial Intelligence in Financial Decision Making",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4235511",
+      "snippet": "by AH Huang · 2022 · Cited by 52 — FinBERT outperforms NB, SVM, RF, CNN, LSTM, and Google's original BERT on a variety of NLP tasks involving financial texts, including sentiment classification ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_4235511",
+      "relevance_score": 0.283,
+      "matched_keywords": [
+        "NLP",
+        "FinBERT"
+      ],
+      "impact_type": "methodology_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "Central Bank Communication and CBDC Implementation",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm/42c8f01f-f00e-46e2-9f14-dc73057ec1c9-MECA.pdf?abstractid=7077647&mirid=1",
+      "snippet": "Central banks discuss central bank digital currency (CBDC) far more often than they move from research to implementation. This paper asks whether public ...",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_7077647",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "central bank communication"
+      ],
+      "impact_type": "directly_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "Uncovering Asymmetry in the Central Bank Loss Function",
+      "url": "https://www.ssrn.com/abstract=4869459",
+      "snippet": "we extract the tone from the textual information in the central bank communication using both a lexicon-based approach and a language model.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "0c2f1580fb2c",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "central bank communication"
+      ],
+      "impact_type": "methodology_upgrade",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "FinBen: An Holistic Financial Benchmark for Large Language",
+      "url": "https://arxiv.org/html/2402.12659",
+      "snippet": "FOMC, “Examine the excerpt from a central bank's release below. Classify it as HAWKISH if it advocates for a tightening of monetary policy ...",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_2402.12659",
+      "relevance_score": 0.245,
+      "matched_keywords": [
+        "FOMC"
+      ],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "Evaluating Local Language Models: An Application to Bank Earnings Calls",
+      "url": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=4627143&mirid=1",
+      "snippet": "by TR Cook · 2023 · Cited by 28 — Using local LLMs, we analyze remarks in bank earnings calls in terms of topics discussed, overall sentiment, temporal orientation, and vagueness.",
+      "source": "SSRN",
+      "source_type": "working_paper",
+      "id": "ssrn_4627143",
+      "relevance_score": 0.2,
+      "matched_keywords": [
+        "LLM"
+      ],
+      "impact_type": "methodology_related",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "Quantum Computing for Financial Transformation: A Review of",
+      "url": "https://arxiv.org/html/2604.08180v1",
+      "snippet": "arXiv:2604.08180v1 [q-fin.CP] ... macro or policy surprise indicators. These features are typically normalised and dimension-reduced prior to quantum encoding, ensuring compatibility with NISQ-era hardware.",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_2604.08180",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "arXiv:2504.08085v1 [q-fin.MF] 10 Apr 2025",
+      "url": "https://arxiv.org/pdf/2504.08085",
+      "snippet": "We show the optimal policy in the CDS market covers not only equity losses upon default (as one would expect), but also losses due to restricted ...",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_2504.08085",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
+    },
+    {
+      "title": "arXiv:1009.2928v1 [q-fin.ST] 15 Sep 2010",
+      "url": "https://arxiv.org/pdf/1009.2928",
+      "snippet": "by JP Bouchaud · 2010 · Cited by 53 — We review the evidence that the erratic dynamics of markets is to a large extent of endogenous origin, i.e. determined by the trading ...",
+      "source": "arXiv",
+      "source_type": "working_paper",
+      "id": "arxiv_1009.2928",
+      "relevance_score": 0.0,
+      "matched_keywords": [],
+      "impact_type": "tangential",
+      "impact_description": "Tangentially related — may be useful for literature review",
+      "already_cited": false,
+      "discovered_date": "2026-12-18",
+      "scan_id": "20261218_0841"
     }
   ],
-  "last_scan": "2026-12-17 08:49",
+  "last_scan": "2026-12-18 08:41",
   "scan_history": [
     {
       "date": "2026-05-29 18:55",
@@ -3451,6 +3659,13 @@
       "high_relevance": 0,
       "medium_relevance": 2,
       "low_relevance": 0
+    },
+    {
+      "date": "2026-12-18 08:41",
+      "new_papers": 13,
+      "high_relevance": 1,
+      "medium_relevance": 4,
+      "low_relevance": 8
     }
   ]
 }

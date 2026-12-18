@@ -232,6 +232,25 @@ def _byline_key(snippet):
     return None
 
 
+def _word_prefix_count(ta, tb):
+    """Word-level prefix test between two normalized titles (2026-12-18).
+
+    Search engines truncate trailing words from result titles (SSRN 5681210
+    came back as 'MONETARY POLICY SHOCKS: A NEW HOPE LARGE LANGUAGE', losing
+    'MODELS' vs the DB's full title), so normalize_title equality can miss
+    the same paper. Splitting on non-alphanumerics makes ': a new hope —'
+    vs ' a new hope' comparable; returns the shared prefix word count if one
+    title is a word-level prefix of the other, else 0.
+    """
+    wa = [w for w in re.split(r'[^a-z0-9\u00C0-\u024F]+', ta) if w]
+    wb = [w for w in re.split(r'[^a-z0-9\u00C0-\u024F]+', tb) if w]
+    if len(wa) > len(wb):
+        wa, wb = wb, wa
+    if len(wa) < 6:
+        return 0
+    return len(wa) if wa == wb[:len(wa)] else 0
+
+
 def same_paper(p_a, p_b):
     """Evidence-based same-paper test for entries whose IDs differ
     (2026-12-16, dedup miss #7: SSRN hosts the same paper under multiple
@@ -247,12 +266,28 @@ def same_paper(p_a, p_b):
       (c) either snippet is empty (insufficient evidence to distinguish,
           title identity of a substantive title is strong enough).
     Titles shorter than 20 chars are too collision-prone to trust.
+
+    2026-12-18 (dedup miss #8, Fernández-Fuertes 5669212/5681210):
+    search-result truncation breaks title equality, so a word-level
+    prefix match (>= 8 words: strong enough evidence alone -- random
+    collision across distinct papers is negligible at that length;
+    6-7 words still require (a)/(b)/(c) evidence) now also qualifies
+    as a title match. Both titles must still be >= 20 chars.
     """
     ta, tb = normalize_title(p_a.get("title", "")), normalize_title(p_b.get("title", ""))
-    if not ta or len(ta) < 20 or ta != tb:
+    if not ta or len(ta) < 20 or not tb or len(tb) < 20:
+        return False
+    prefix_n = _word_prefix_count(ta, tb)
+    exact_title = ta == tb
+    if not exact_title and prefix_n == 0:
         return False
     sa = (p_a.get("snippet") or "").strip()
     sb = (p_b.get("snippet") or "").strip()
+    # Long word-prefix truncation (>= 8 words) is decisive on its own:
+    # both snippets are non-empty and the titles are distinct papers, so
+    # the truncated form cannot reproduce 8+ leading words by chance.
+    if not exact_title and prefix_n >= 8:
+        return True
     if not sa or not sb:
         return True  # (c)
     # (a) snippet prefix comparison, ignoring whitespace/case
@@ -621,47 +656,36 @@ def merge_title_duplicates(db):
     evidence rule -- title match + snippet/byline evidence, so genuinely
     different papers sharing a title are NOT merged.
 
+    2026-12-18: pairing is now global (not grouped by exact normalize_title
+    equality) because truncated result titles (Fernández-Fuertes 5681210
+    vs 5669212) land in different title groups and were never compared.
+
     Merge policy (same as 2026-11-24 id-migration): keep earliest
     discovered_date (preserves the original discovery/adjudication record),
     take max relevance_score, sticky already_cited, accumulate url_variants.
     """
-    title_groups = {}
-    for p in db["papers"]:
-        title_groups.setdefault(normalize_title(p.get("title", "")), []).append(p)
-    deduped, merged = [], 0
-    for group in title_groups.values():
-        if len(group) == 1:
-            deduped.append(group[0])
-            continue
-        # earliest discovered_date first so 'keep' preserves the original
-        # discovery/adjudication record
-        group.sort(key=lambda x: x.get("discovered_date", ""))
-        keep, drop = [], []
-        # pair-wise evidence test within the title group
-        for p in group:
-            if any(same_paper(p, k) for k in keep):
-                drop.append(p)
-            else:
-                keep.append(p)
-        merged += len(drop)
-        for k in keep:
-            related = [d for d in drop if same_paper(k, d)]
-            k_urls = set(k.get("url_variants", []))
-            for d in related:
-                if d.get("url") and d["url"] != k.get("url"):
-                    k_urls.add(d["url"])
-                if d.get("url_variants"):
-                    k_urls.update(d["url_variants"])
-            if k_urls:
-                k["url_variants"] = sorted(k_urls)
-            k["relevance_score"] = max([k.get("relevance_score", 0)]
-                                       + [d.get("relevance_score", 0) for d in related])
-            if any(d.get("already_cited") for d in related):
-                k["already_cited"] = True
-        deduped.extend(keep)
+    # earliest discovered_date first so 'keep' preserves the original
+    # discovery/adjudication record
+    ordered = sorted(db["papers"], key=lambda x: x.get("discovered_date", ""))
+    keep, merged = [], 0
+    for p in ordered:
+        match = next((k for k in keep if same_paper(p, k)), None)
+        if match is not None:
+            merged += 1
+            variant = p.get("url", "")
+            if variant and variant != match.get("url", ""):
+                variants = set(match.get("url_variants", []))
+                variants.add(variant)
+                match["url_variants"] = sorted(variants)
+            match["relevance_score"] = max(match.get("relevance_score", 0),
+                                           p.get("relevance_score", 0))
+            if p.get("already_cited"):
+                match["already_cited"] = True
+        else:
+            keep.append(p)
     if merged:
         print(f"   [title-migrate] merged {merged} same-paper entr{'y' if merged == 1 else 'ies'} under different URL keys")
-    db["papers"] = deduped
+    db["papers"] = keep
 
 
 def is_already_cited(title, snippet=""):
@@ -778,8 +802,13 @@ def run_scan():
         # Same-paper check against DB (2026-12-16): URL keys missed SSRN
         # duplicate abstract IDs; same_paper() requires title + snippet/
         # byline evidence so different papers sharing a title still pass.
+        # 2026-12-18: exact-title group lookup misses truncated result
+        # titles (Fernández-Fuertes 5681210 lost 'MODELS' vs DB 5669212),
+        # so fall back to a full-DB same_paper scan (~190 entries, µs each).
         db_matches = [d for d in db_by_title.get(normalize_title(p.get("title", "")), [])
                       if same_paper(p, d)]
+        if not db_matches:
+            db_matches = [d for d in db["papers"] if same_paper(p, d)][:1]
         if db_matches:
             existing = db_matches[0]
             variant = p.get("url", "")
