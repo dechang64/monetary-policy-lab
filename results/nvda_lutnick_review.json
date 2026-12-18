@@ -1,0 +1,112 @@
+{
+  "event": "Lutnick Senate Banking hearing (12/17) + NVDA event-window closeout review",
+  "review_run": "2026-12-18 09:22 Beijing (cron job 12/18; one day after the hearing to allow full-session coverage and official closes)",
+  "hearing": {
+    "witness": "Commerce Secretary Howard Lutnick",
+    "body": "Senate Banking Committee (Chair Tim Scott R-SC, Ranking Elizabeth Warren D-MA)",
+    "date_time": "2026-12-17, 9:00 a.m. ET start, adjourned ~12:25 p.m. ET (3+ hours)",
+    "context": "Third round of Congress scrutiny of the Huang affair / Megaspeed chip-smuggling scandal: 12/1 House closed-door (Huang), 12/3 Senate Banking public (Huang), 12/10 HPSCI classified (Huang). Lutnick's turn -- the cabinet member whose BIS owns the Entity List",
+    "key_points": {
+      "buck_passing": "Lutnick blamed Treasury Secretary Bessent and USTR Greer for the Megaspeed blacklisting delay -- they 'traded away' the affiliates rule (auto-extending Entity List restrictions to affiliates) in the China rare-earths trade deal; under oath he said Bessent 'was wrong' to blame Commerce and that documents will prove Commerce was not the hold-up. He also claimed he had no visibility into BIS investigations ('asking the governor what the detective in Brooklyn is investigating'). Scott said the committee will call Bessent and Greer to testify",
+      "timeline_revelations": "State Department asked Commerce to put Megaspeed on the Entity List on Sept 9, 2026 -- a vote on the matter was delayed (Lutnick cited Xi Jinping's state visit to Washington); Megaspeed was finally listed Nov 23. NVDA had put Megaspeed on its own internal no-sell list in June 2025 -- 18 months before the government listing",
+      "no_sell_vs_entity_list": "Lutnick claimed a corporate 'no-sell' list has the same effect as the Entity List ('there is no effective difference'). Rejected by BOTH parties: Sen. Rounds asked why it was listed then; Scott clarified the no-sell list is 'internal, non-public, non-enforceable corporate policy' while the Entity List is a government-enforced de facto ban with presumption of denial; Sen. Kennedy (R): 'anybody with a brain above a single-cell organism knows that's not true'; Sen. Gallego (D): 'We all know that's misleading. Now that's just BS'; Van Hollen hammered him on it",
+      "alice_huang_indictment": "Lutnick said Alice Huang and associate Kang Wei will be indicted 'very, very soon' for chip smuggling -- but only after the Senate noted the 'I expect' phrasing was cleared; AG Todd Blanche immediately distanced himself ('that's not knowledge I have') and said he did not authorize disclosure of any pending indictment",
+      "huang_investigation_stance": "Asked by Sen. Banks (R-IN) whether Jensen Huang should be investigated, Lutnick: 'Sure... trust but verify', later 'Sounds suspicious and worthy of investigation'. Contrast: Trump says an investigation 'exonerated' Huang; Blanche told ABC earlier this month DOJ has 'absolutely no evidence' that Nvidia or Huang committed crimes",
+      "concrete_measures_announced": [
+        "Commerce plans to extend the remote-access rule to data centers inside the U.S. within weeks (new export-control tightening on cloud diversion channels)",
+        "127,000 NVDA H200 chips went to China under licenses with a 25% cut Lutnick called a tariff (disclosure of existing licensed flow)",
+        "Megaspeed already on Entity List since 11/23 (the hearing was about why it took 18 months)"
+      ],
+      "legislative_agenda": "Chair Scott closed by saying he will introduce legislation to codify and enforce the affiliates rule alongside stronger know-your-customer requirements -- the first concrete export-control bill to emerge from the scandal",
+      "lutnick_conflicts": "Sen. Reed (D) pressed on Commerce's agreement with USA Rare Earths, which has connections to Lutnick's former firm Cantor Fitzgerald (now controlled by his sons): 'I think you're serving your own self-interest'. Lutnick called the allegation that his son's firm sold NVDA shares on inside knowledge 'completely wrong and false'",
+      "bipartisan_verdict": "Defiant-deflective-defensive: Lutnick attacked 'fake news' media reports, said he would 'not sit quietly while I am called soft on national security'. Both parties rejected the no-sell equivalence, both want the accountability chain (Bessent/Greer/Nvidia board) -- Democrats additionally target Lutnick's personal conflicts and Huang; Republicans focus on inter-agency blame and China hardness",
+      "follow_on_witnesses": "Scott and Warren sent letters to Nvidia: board chair Harvey Jones + GC Tim Teter to appear (Quartz: response requested by Dec 31; one secondary source cites Jan 29, 2027 for testimony -- date discrepancy noted, both recorded), plus public testimony from the three directors of the National Security & Export Control Oversight Committee established 11/17 (Suzanne Nora Johnson chair, Stephen Neal, John Dabiri); the other seven directors (Coxe, Hudson, Lora, Seawell, Shah, Stevens) asked for transcribed interviews; Commerce Under Secretary Jeffrey Kessler also summoned; Scott confirmed Bessent and Greer will be called. Teter's prior House interview 'conflicted in some key respects' with Huang's public account"
+    }
+  },
+  "prices": {
+    "daily_closes_1211_1217": {
+      "2026-12-11": {"sp500": 7066.17, "sp500_pct": 0.28, "nasdaq": 23588.1, "nasdaq_pct": 1.09, "vix": 23.25, "dgs10": 4.883, "nvda": 127.53, "nvda_pct": 1.56, "note": "Broadcom earnings lift (from cpi_nov26_review.json)"},
+      "2026-12-14": {"sp500": 6984.58, "sp500_pct": -1.15, "nasdaq": 23308.75, "nasdaq_pct": -1.18, "dow": 48499.55, "dow_pct": -1.01, "vix": 24.61, "dgs10": 4.859, "nvda": 123.62, "nvda_pct": -3.07, "nvda_intraday_low": 123.54, "note": "BofA PT cut $280->$180, Evercore revision, four-senator letter asking Commerce to suspend NVDA China-bound export licenses; first close below the 11/20 $124.50 low"},
+      "2026-12-15": {"sp500": 6893.46, "sp500_pct": -1.30, "nasdaq": 23106.43, "nasdaq_pct": -0.87, "dow": 47713.51, "dow_pct": -1.62, "vix": 25.40, "dgs10": 4.839, "nvda": 119.22, "nvda_pct": -3.56, "nvda_intraday_low": 119.11, "note": "S&P lowest close since Apr 13; NVDA new 52-wk low territory; NY AG board probe reported (subpoena sent in November, per CBS/NBC); NY: two losses in a row"},
+      "2026-12-16": {"sp500": 6974.08, "sp500_pct": 1.17, "nasdaq": 23448.50, "nasdaq_pct": 1.48, "dow": 47916.42, "dow_pct": 0.43, "vix": 23.77, "dgs10": 4.895, "nvda": 123.28, "nvda_pct": 3.41, "nvda_intraday_low": 118.25, "note": "Bloomberg (Wed) report: Anthropic in talks with Goldman Sachs / Apollo / Blackstone for ~$17B debt to buy NVDA chips -- first deal under NVDA's $500B financing framework; NVDA touched a fresh 52-wk low $118.25 intraday then closed +3.4%"},
+      "2026-12-17": {"sp500": 7196.60, "sp500_pct": 3.19, "nasdaq": 24420.18, "nasdaq_pct": 4.14, "dow": 48973.79, "dow_pct": 2.21, "dow_points": 1057.37, "russell": 2667.88, "russell_pct": 2.34, "vix": 20.09, "vix_chg": -3.68, "dgs10": 4.971, "dgs10_chg_bp": 7.6, "nvda": 137.77, "nvda_pct": 11.75, "nvda_chg": 14.49, "sp500_nvda_points": 40.7, "note": "S&P's biggest one-day gain since 11/23; NVDA biggest one-day gain of the whole event window; ARM +12.77%, GOOG +5.1%, MSFT +4.0%; quadruple witching Friday ahead; Micron FQ1 report after close"}
+    },
+    "week_1211_1217": {
+      "sp500_pct": 1.85, "nasdaq_pct": 3.53, "dow_pct": -0.04, "nvda_pct": 8.04, "nvda_vs_nasdaq_pp": 4.5,
+      "note": "Portfolio-Terminal week table (prev Friday close 12/11 base); NVDA weekly +8.04% (127.53->137.77) vs Nasdaq +3.53% = +4.5pp weekly OUT-performance -- the mirror image of the prior week's -5.6pp underperformance"
+    },
+    "cross_verification": {
+      "nvda_1217": "Motley Fool EOD table ($137.77, +11.75%, +$14.49) = Portfolio-Terminal (+11.75%, 40.7 S&P pts) = implied from 12/16 close 123.28 x 1.1175 = 137.76 ~ 137.77 -- three-source digit-exact",
+      "nvda_1216": "moomoo (123.280, +4.060, +3.41%) = financefeeds ($123.28, +3.4%) = Portfolio-Terminal (+3.41%, 11.4 pts) -- three-source digit-exact",
+      "nvda_1214": "Gotrade ($123.62, -3.07%, prev 127.53) = TradingKey = TipRanks ('dropped 3.07% on Monday to close at $123.62') = Portfolio-Terminal (-3.07%, 11.0 pts) -- four-source digit-exact",
+      "nvda_1215": "derived from moomoo 12/16 prev-close (119.220) and Portfolio-Terminal 12/15 page (-3.56%, 12.4 pts taken from S&P); intraday low 119.11 per newsbreak/tradingkey, close corroborated",
+      "indices": "Portfolio-Termimal pages 12/14-12/17 (Yahoo Finance closes, 1995-2026 series) chained day-by-day; cross-anchored: 12/16 Nasdaq 23,448.50 = 12/17 24,420.18/1.0414; week table on 12/17 page matches 12/11 closes from cpi_nov26_review.json (S&P 7,066.17 / Dow -0.04% week / Nasdaq +3.53% week) -- chained digit-exact",
+      "nvda_ir_status": "investor.nvidia.com stock-quote page returned 404 on this run (page moved); NVDA closes cross-anchored via Motley Fool + Portfolio-Terminal + moomoo + financefeeds instead (4 independent quotes, all digit-exact at 137.77/123.28)"
+    },
+    "sources": {
+      "closes_1214_1217": "portfolio-terminal.com/markets/stock-market-close/december-{14,15,16,17}-2026 (S&P/Nasdaq/Dow/Russell/VIX/10Y via Yahoo Finance; NVDA S&P-point contributions)",
+      "nvda_quotes": "fool.com Dec 17 EOD table; moomoo NVDA quote history; financefeeds.com 12/17 morning brief; heygotrade.com 12/14 wrap; tradingkey.com 12/14 analysis",
+      "hearing": "ABC News takeaways; Yahoo (rollup of Lutnick hearing key takeaways); Roll Call; Fortune liveblog; Forbes; Quartz; TechCrunch; virginiabusiness.com (Reuters syndication); explainx (secondary, used only for the Jan-29 date variant)",
+      "anthropic_report": "Bloomberg 12/16: 'Anthropic in Talks for $17 Billion Debt Deal to Buy NVIDIA Chips' (Goldman Sachs, Apollo, Blackstone in talks; early stage; would be the first transaction under NVDA's $500B financing framework) -- corroborated by 36kr, tikr.com, kalkine, mondeumcapital"
+    }
+  },
+  "beta_decomposition": {
+    "beta_basis": "52-week beta vs S&P 500 = 2.32 (same basis as the 12/10 HPSCI review; single-day bars are direction indicators, the beta-adjusted relative move is the standard read)",
+    "day_1217_hearing_day": {
+      "raw_pct": 11.75,
+      "sp500_pct": 3.19,
+      "beta_implied_pct": 7.40,
+      "relative_excess_pp": 4.35,
+      "read": "On the hearing day itself NVDA outperformed its beta-implied move by ~+4.3pp: the Lutnick grilling added NO incremental political discount -- the day's move was dominated by the Anthropic $17B demand signal (Bloomberg, prior afternoon) plus an oversold market-wide rebound (S&P's biggest day since 11/23). NVDA contributed 40.7 of the S&P's +222.5 points, i.e. 18% of the index's gain came from one stock"
+    },
+    "day_1214_1216_accumulation_phase": {
+      "raw_pct": [-3.07, -3.56, 3.41],
+      "sp500_pct": [-1.15, -1.30, 1.17],
+      "beta_implied_pct": [-2.67, -3.02, 2.71],
+      "relative_excess_pp": [-0.40, -0.55, 0.70],
+      "read": "Pre-hearing Mon-Tue the discount kept DEEPENING: two consecutive ~-3.1%/-3.6% days on a -1.15%/-1.30% market, each ~0.4-0.55pp worse than beta implies -- consistent with the 12/10 pattern (political discount accumulates between/before hearings, not on them). 12/16 flipped positive on the Bloomberg/Anthropic report (intraday low $118.25 was the event-window low)"
+    },
+    "week_cumulative_1211_1217": {
+      "nvda_pct": 8.04,
+      "nasdaq_pct": 3.53,
+      "beta_implied_vs_sp500_pct": 4.29,
+      "relative_excess_vs_sp500_pp": 3.75,
+      "relative_vs_nasdaq_pp": 4.5,
+      "read": "Full week: +8.04% vs Nasdaq +3.53% / beta-implied +4.29% -- NVDA beat both benchmarks by ~+3.8 to +4.5pp"
+    },
+    "event_window_check": {
+      "off_record_close_pct": -42.4,
+      "record_close": 239.24,
+      "record_date": "2026-10-06",
+      "from_1111_pre_affair_pct": -20.7,
+      "vs_1120_low": "137.77 is 9.7% above the 11/20 closing low of 125.53; the window intraday low was $118.25 (12/16), ~5.8% below that",
+      "read": "The rebound took NVDA back into the 12/4-12/9 close zone ($138.81/$132.82), still ~42% below the 10/6 record close -- the political discount did not vanish, it stopped compounding"
+    }
+  },
+  "political_discount_verdict": {
+    "verdict": "BLUNTING, and partially unwound -- but by DEMAND news, not by politics",
+    "reasoning": [
+      "Hearing-day pattern extended and inverted: 12/10 HPSCI showed 'no incremental hearing-day selling, discount accumulates across the week'; 12/17 Lutnick shows the same no-hearing-day-hit pattern PLUS a +4.35pp relative OUT-performance day -- three consecutive hearings (12/3, 12/10, 12/17) all show the same property: the hearing event itself is not where the market prices the risk",
+      "The actual unwinding driver was the Bloomberg/Anthropic $17B financing report (first concrete transaction under the $500B framework) -- a fundamental demand signal that repriced the whole power/AI chain (GEV +5%, Eaton +5%), easing the December 'who pays for AI data centers' worry that had been conflated with the political discount",
+      "Nothing at the hearing itself was incrementally negative for NVDA: the Alice Huang indictment preview points toward enforcement closure; Lutnick's 'Huang deserves investigation' stance was immediately undercut by AG Blanche (no DOJ evidence); the remote-access-rule extension to domestic data centers is a real tightening but was largely pre-telegraphed by the 12/10 HPSCI cloud-supply pledge; the 127k H200 licensed China flow + 25%-cut-as-tariff framing was even read by some desks as permission structure being acknowledged, and the Fool wrap explicitly cited 'developments related to U.S. semiconductor export restrictions... raising the prospect of additional sales to China' as a rally input",
+      "The risk that remains: the discount re-compounds in January. The Senate has set the next escalation point -- board testimony, Teter's contradictions with Huang's account, Bessent/Greer under oath, and the House flips to subpoena power on 1/3",
+      "One-day caveat: +11.75% on quadruple-witching eve with Micron earnings after the close is a crowded technical rebound; single-day bars are direction indicators only"
+    ]
+  },
+  "pattern_check_vs_1210": {
+    "1210_hypothesis": "Hearing-day itself added no incremental relative selling (HPSCI day -5.46% vs -6.7% beta-implied = +1.3pp relative out-performance); the political discount accumulated across the whole week (~-5.6pp weekly relative underperformance)",
+    "1217_confirmation": "CONFIRMED AND EXTENDED: hearing day +11.75% vs +7.40% beta-implied = +4.35pp relative out-performance; the week's discount deepening happened BEFORE the hearing (12/14-12/15, ~-0.4/-0.55pp daily vs beta) and the rebound happened at the hearing-day + the day before (Anthropic report). Across all three Huang/Lutnick hearings (12/3 -0.76% raw, 12/10 -5.46% raw, 12/17 +11.75% raw), the intra-day hearing slot never produced identifiable incremental selling beyond beta",
+    "interpretation": "The market prices congressional theatre as information-free unless it produces: (a) new enforcement facts (DoJ charges 12/8 DID price), (b) new legislative deadlines (1/3 subpoena flip DOES loom), or (c) new export-control tightening (remote-access rule extension is the only real one here). Grilling alone is now a known quantity -- three rounds of it have produced zero incremental single-day damage"
+  },
+  "next_events": [
+    "12/18 (today): quadruple witching; Micron FQ1 earnings reaction -- the AI-complex momentum test right after the rebound",
+    "12/21 (approx): December FOMC blackout begins",
+    "12/31: Scott/Warren deadline for Nvidia's outside lawyer to respond to testimony requests (Quartz); a secondary source (explainx) cites Jan 29, 2027 for the board testimony itself -- treat the exact deadline as pending confirmation",
+    "January: Senate Banking plans public testimony from board chair Harvey Jones, GC Tim Teter, and the three National Security & Export Control Oversight Committee directors (Johnson/Neal/Dabiri); seven other directors for transcribed interviews; Commerce Under Sec Kessler summoned; Bessent and Greer to be called",
+    "2027-01-03: House committees flip to Democratic control -- subpoena power arrives (the real escalation phase)",
+    "2027-01-13: December CPI (Kalshi median 0.0 m/m / 3.4 y/y, core 0.2 / 2.9)",
+    "2027-01-27/28: January FOMC -- ~70% another 25bp hike priced; rates x politics double-discount window for NVDA",
+    "January release: December monthly fund flows -- first hiking-regime out-of-sample test for the lab's flows framework"
+  ],
+  "data_discipline": "All 12/14-12/17 index closes, VIX and 10Y from portfolio-terminal.com per-day pages (Yahoo Finance closes, chained and cross-anchored against the 12/11 verified closes in cpi_nov26_review.json -- S&P 7,066.17, week tables match digit-exact). NVDA closes verified multi-source: 12/14 $123.62 four-source, 12/16 $123.28 three-source, 12/17 $137.77 three-source (Motley Fool EOD table + Portfolio-Terminal + implied from prior close x 1 + pct); 12/15 $119.22 from moomoo prior-close field corroborated by the -3.56% S&P-points entry on the 12/15 portfolio-terminal page and newsbreak's 'fell more than 3%' intraday description. investor.nvidia.com stock-quote returned 404 on this run -- NVDA IR was a preferred source in earlier reviews but is currently unavailable; the four-quote cross-anchoring substitutes with digit-exact agreement. Hearing facts from primary coverage (ABC/Yahoo/Roll Call/Fortune liveblog/Forbes/Quartz/Reuters syndications); the 'Jan 29, 2027' testimony deadline appears only in one secondary aggregator and is flagged as unconfirmed. Beta 2.32 is the same 52-week S&P basis used in the 12/10 review. No number in this file is from memory; every figure traces to a named source in this JSON."
+}

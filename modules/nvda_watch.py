@@ -39,7 +39,10 @@ EVENTS = [
     ("2026-12-09", "10-Q finally filed; FOMC day (+2.3%)"),
     ("2026-12-10", "HPSCI classified hearing (-5.46% on a -2.91% market day)"),
     ("2026-12-11", "Broadcom earnings lift; NVDA +1.56%"),
-    ("2026-12-17", "Lutnick (commerce secretary) public hearing"),
+    ("2026-12-14", "BofA PT cut; four-senator export-license letter (-3.07%)"),
+    ("2026-12-15", "NY AG board probe reported (-3.56%, new lows)"),
+    ("2026-12-16", "Bloomberg: Anthropic $17B for NVDA chips (+3.41%)"),
+    ("2026-12-17", "Lutnick Senate Banking hearing (+11.75%)"),
 ]
 SCENARIOS = [
     ("Compliant hearing", 0.375,
@@ -64,13 +67,19 @@ CHECKS = [
     "supply overhaul ('leakages'); ranking Dem Himes called the affair "
     "'a massive counterintelligence failure' -- Alice Huang's MSS links "
     "still unresolved",
-    "12/17 Lutnick (commerce secretary) public hearing: watch for a "
-    "concrete export-control legislative agenda; NYT reports bipartisan "
-    "consensus hardening on tighter controls",
-    "GINS: Nvidia recruiting ex-intelligence officers to track chip "
-    "diversion in-house (Business Insider)",
-    "Four-track investigations: SEC, DoJ, Commerce, multiple states "
-    "(Megaspeed et al.)",
+    "DONE 12/17 Lutnick Senate Banking hearing (3+ hrs): political "
+    "discount blunting confirmed -- Alice Huang + Kang Wei indictment "
+    "'very soon' per Lutnick (AG Blanche immediately distanced); "
+    "Commerce extends the remote-access rule to domestic data centers "
+    "within weeks; Chair Scott to introduce legislation codifying the "
+    "affiliates rule + know-your-customer requirements",
+    "Senate follow-on: Scott/Warner want board chair Harvey Jones + GC "
+    "Tim Teter (his House account conflicts with Huang's) + the three "
+    "export-control oversight directors publicly; Bessent and Greer to "
+    "be called; board response window per Quartz closes 12/31 (one "
+    "secondary source says Jan 29 testimony)",
+    "Five-track investigations now: SEC, DoJ, Commerce, multiple states "
+    "(Megaspeed et al.) + NY AG board probe (subpoena since November)",
     "1/3: House committees flip to Democratic control -- subpoena power "
     "arrives (the real escalation phase)",
     "1/27-28 FOMC: ~70% another hike -- rates x politics double-discount "
@@ -185,7 +194,7 @@ def render():
                    "study active.", icon="🟢")
     else:
         st.warning("Snapshot mode (data source unreachable from this "
-                   "host): bundled closes through 2026-11-30; the "
+                   "host): bundled closes through 2026-12-17; the "
                    "market-adjusted column is hidden rather than faked.",
                    icon="🟡")
 
@@ -195,7 +204,7 @@ def render():
     c1, c2, c3 = st.columns(3)
     c1.metric("Last close", f"${last:.2f}")
     c2.metric("Off window peak", f"{off_peak:.1f}%")
-    c3.metric("Next market event", "12/17 Lutnick hearing" if mode == "LIVE"
+    c3.metric("Next market event", "1/27-28 FOMC" if mode == "LIVE"
               else "see timeline")
 
     # ── timeline + price chart ──
@@ -314,6 +323,67 @@ def render():
     else:
         st.caption("Review JSON not found — run the review pipeline to "
                    "populate results/cpi_nov26_review.json.")
+
+    # ── Lutnick hearing review (12/17, added 12/18) — event-window
+    #    closeout; figures read from the review JSON ──
+    st.markdown("---")
+    st.markdown("## Lutnick hearing review (12/17) — event-window closeout")
+    lt_path = os.path.join(BASE, "results", "nvda_lutnick_review.json")
+    lt = {}
+    if os.path.exists(lt_path):
+        try:
+            lt = json.load(open(lt_path, encoding="utf-8"))
+        except Exception:
+            lt = {}
+    if lt:
+        p17 = (lt.get("prices", {}).get("daily_closes_1211_1217", {})
+               .get("2026-12-17", {}))
+        bd = lt.get("beta_decomposition", {})
+        d17 = bd.get("day_1217_hearing_day", {})
+        wk = bd.get("week_cumulative_1211_1217", {})
+        verdict = (lt.get("political_discount_verdict", {})
+                   .get("verdict", ""))
+        l1, l2, l3, l4 = st.columns(4)
+        l1.metric("12/17 hearing-day close",
+                  f"${p17.get('nvda', 0):.2f}" if p17.get("nvda") else "n/a",
+                  f"+{p17.get('nvda_pct')}%" if p17.get("nvda_pct") is not None else None)
+        l2.metric("β-implied (2.32 × S&P)",
+                  f"+{d17.get('beta_implied_pct', 0):.2f}%",
+                  f"S&P +{p17.get('sp500_pct')}%")
+        l3.metric("Relative excess",
+                  f"+{d17.get('relative_excess_pp', 0):.2f}pp",
+                  "no hearing-day discount added")
+        l4.metric("Week 12/11→12/17 vs Nasdaq",
+                  f"+{wk.get('relative_vs_nasdaq_pp', 0):.1f}pp",
+                  f"NVDA +{wk.get('nvda_pct', 0):.1f}% vs NDX +{wk.get('nasdaq_pct', 0):.2f}%")
+        if verdict:
+            st.markdown(f"**Verdict:** {verdict}")
+        kp = lt.get("hearing", {}).get("key_points", {})
+        bullets = [
+            ("Buck-passing", kp.get("buck_passing")),
+            ("Alice Huang indictment preview", kp.get("alice_huang_indictment")),
+            ("Huang investigation stance", kp.get("huang_investigation_stance")),
+            ("No-sell vs Entity List (both parties)", kp.get("no_sell_vs_entity_list")),
+            ("Legislative agenda", kp.get("legislative_agenda")),
+            ("Senate follow-on witnesses", kp.get("follow_on_witnesses")),
+        ]
+        for title, text in bullets:
+            if text:
+                st.markdown(f"- **{title}:** {text}")
+        pat = lt.get("pattern_check_vs_1210", {}).get("1217_confirmation", "")
+        if pat:
+            st.caption("Pattern check vs 12/10: " + pat)
+        st.caption("Figures from results/nvda_lutnick_review.json (closes "
+                   "cross-anchored: Portfolio-Terminal per-day pages / "
+                   "Motley Fool EOD / moomoo / financefeeds, digit-exact; "
+                   "hearing coverage: ABC / Roll Call / Fortune liveblog). "
+                   "Single-day bars are direction indicators; +11.75% lands "
+                   "on quadruple-witching eve with Micron earnings after the "
+                   "close — the beta-adjusted relative move is the "
+                   "lab's standard read.")
+    else:
+        st.caption("Review JSON not found — run the review pipeline to "
+                   "populate results/nvda_lutnick_review.json.")
 
     # ── credit stress line (added 12/15, after the Gao ZhiKai AI-bubble
     #    piece made the point explicit: an equity selloff becomes a credit
